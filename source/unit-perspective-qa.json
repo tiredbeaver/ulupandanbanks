@@ -1,0 +1,224 @@
+{
+  "version": "2 \u2014 unit perspective",
+  "environment": "Chromium 144 / WebGL2 SwiftShader under Xvfb. Packaged scripts and styles injected locally because environment policy blocks file:// navigation. Touch input is CDP-emulated.",
+  "browser_tests": [
+    {
+      "test": "WebGL2 viewer initializes with added perspective modules",
+      "pass": true
+    },
+    {
+      "test": "Unit-perspective button arms the fa\u00e7ade picker",
+      "pass": true
+    },
+    {
+      "test": "Real-surface ray picks find all seven residential blocks",
+      "pass": true
+    },
+    {
+      "test": "Fa\u00e7ade hover label and point marker appear",
+      "pass": true
+    },
+    {
+      "test": "Picked point projects back to the clicked pixel",
+      "pass": true
+    },
+    {
+      "test": "A real canvas click enters unit perspective",
+      "pass": true
+    },
+    {
+      "test": "Clicked height is retained without storey snapping",
+      "pass": true
+    },
+    {
+      "test": "Eye is positioned 0.6 m outside the clicked surface",
+      "pass": true
+    },
+    {
+      "test": "View reports approximate level, surface and nearby paired stacks",
+      "pass": true
+    },
+    {
+      "test": "Centre ray follows the actual first-person projection",
+      "pass": true
+    },
+    {
+      "test": "Mouse drag changes view direction without moving the eye",
+      "pass": true
+    },
+    {
+      "test": "Mouse wheel changes lens rather than moving camera",
+      "pass": true
+    },
+    {
+      "test": "Toolbar zoom controls operate the unit-view lens",
+      "pass": true
+    },
+    {
+      "test": "Field-of-view slider supports wide angle",
+      "pass": true
+    },
+    {
+      "test": "Reset lens restores 60-degree vertical field of view",
+      "pass": true
+    },
+    {
+      "test": "Level-horizon control sets pitch to zero",
+      "pass": true
+    },
+    {
+      "test": "Outward keyboard shortcut restores fa\u00e7ade-normal heading",
+      "pass": true
+    },
+    {
+      "test": "Choose another spot restores camera and display settings",
+      "pass": true
+    },
+    {
+      "test": "Cancel picking returns to ordinary orbit controls",
+      "pass": true
+    },
+    {
+      "test": "Picker respects the currently isolated block and height cut",
+      "pass": true
+    },
+    {
+      "test": "Entering restores all estate obstructions and neutral model styling",
+      "pass": true
+    },
+    {
+      "test": "Display filters are disabled while viewing from a fa\u00e7ade",
+      "pass": true
+    },
+    {
+      "test": "Reference drawer resizing does not move the fixed viewpoint",
+      "pass": true
+    },
+    {
+      "test": "Escape works from the lens slider and restores the previous full state",
+      "pass": true
+    },
+    {
+      "test": "Original isolation, clip, planting and anatomy UI settings are restored",
+      "pass": true
+    },
+    {
+      "test": "Roof clicks are rejected instead of entering a false unit view",
+      "pass": true
+    },
+    {
+      "test": "Empty-background clicks leave picking active",
+      "pass": true
+    },
+    {
+      "test": "Rear / street fa\u00e7ades are also pickable",
+      "pass": true
+    },
+    {
+      "test": "Camera presets exit unit perspective cleanly",
+      "pass": true
+    },
+    {
+      "test": "Save image exports a unit-view PNG with viewpoint-specific filename",
+      "pass": true,
+      "filename": "ulu-pandan-banks-unit-view-57A-L20.png"
+    },
+    {
+      "test": "Keyboard Enter selects the centre fa\u00e7ade",
+      "pass": true
+    },
+    {
+      "test": "Responsive mobile layout can arm and pick fa\u00e7ades",
+      "pass": true
+    },
+    {
+      "test": "Emulated touch tap enters the selected fa\u00e7ade viewpoint",
+      "pass": true
+    },
+    {
+      "test": "Emulated one-finger drag looks around without moving the eye",
+      "pass": true
+    },
+    {
+      "test": "Emulated pinch changes the lens without dollying the eye",
+      "pass": true
+    },
+    {
+      "test": "Mobile return button stays within the viewport",
+      "pass": true
+    },
+    {
+      "test": "Touch-layout return restores estate mode",
+      "pass": true
+    },
+    {
+      "test": "No JavaScript exceptions during export / touch checks",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "test": "No WebGL error after export / touch checks",
+      "pass": true
+    }
+  ],
+  "geometry_tests": [
+    {
+      "test": "Visible occluder is hit before the residential fa\u00e7ade",
+      "pass": true
+    },
+    {
+      "test": "Hidden planting no longer occludes",
+      "pass": true
+    },
+    {
+      "test": "Picking respects block isolation",
+      "pass": true
+    },
+    {
+      "test": "Picking respects the height cut",
+      "pass": true
+    },
+    {
+      "test": "Height clipping does not invent a pickable cut cap",
+      "pass": true
+    },
+    {
+      "test": "Ray misses are not treated as fa\u00e7ade hits",
+      "pass": true
+    },
+    {
+      "test": "Ray parallel to a box face remains finite",
+      "pass": true
+    },
+    {
+      "test": "Rotated fa\u00e7ade normal and intersection use the actual oriented box",
+      "pass": true
+    },
+    {
+      "test": "Concave-wing shell triangles are picked by triangle, not bounding box",
+      "pass": true
+    },
+    {
+      "test": "Curved roof plant uses the renderer tessellation and is categorised as roof",
+      "pass": true
+    }
+  ],
+  "final_render_check": {
+    "test": "Final unit-view render from an isolated low-rise block restores full estate and clears stale picking instructions",
+    "pass": true
+  },
+  "architecture_preservation": {
+    "model_js_identical_to_v1": true,
+    "data_js_identical_to_v1": true,
+    "all_original_reference_bytes_unchanged": true
+  },
+  "execution_notes": [
+    "The first browser run completed its 29 core checks and timed out later during preview work. Export, keyboard-centre selection and touch checks passed in a separate run.",
+    "Browser interaction checks disabled shadows to keep software rendering responsive; geometry and picking were not reduced."
+  ],
+  "limitations": [
+    "Direct file:// launch blocked by environment policy; local file paths separately validated.",
+    "Physical touch devices, Safari and Firefox not tested.",
+    "Views represent the reconstructed model only, not a surveyed real-world or interior outlook."
+  ]
+}

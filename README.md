@@ -1,5 +1,7 @@
 # Ulu Pandan Banks — interactive architectural reconstruction
 
+**Version 2: façade-point unit perspective.** The original architectural geometry and source materials are unchanged. The update adds surface picking and a fixed-position exterior camera.
+
 A self-contained HTML / CSS / JavaScript website reconstructed from the six supplied photographs of the architects' physical model and the three-page `Ulu Pandan Banks medium.pdf` extract.
 
 **This is a detailed source-based reconstruction, not an exact or independently verified replica.** The site layout and storey schedules are constrained by the supplied plan. Façade geometry is reconstructed using recurring motifs visible in the photographs; it is not a measured, window-by-window survey. Concealed façades, precise shaft allocation and unsupplied dimensions remain inferred.
@@ -7,7 +9,7 @@ A self-contained HTML / CSS / JavaScript website reconstructed from the six supp
 ## Open the website
 
 1. Extract the complete ZIP. Do not open `index.html` while it is still inside the archive.
-2. Open `Ulu_Pandan_Banks_Website/index.html` in a desktop browser with WebGL 2 and hardware acceleration enabled.
+2. Open `Ulu_Pandan_Banks_Unit_Perspective/index.html` in a desktop browser with WebGL 2 and hardware acceleration enabled.
 3. No installation, internet connection, API key, package manager or external library is required.
 
 The site uses local classic JavaScript files rather than modules or network requests. Its registered-plan texture is embedded so that the model and image export can work offline.
@@ -26,6 +28,36 @@ When a browser or organisation restricts local-file access, serve the extracted 
 - **Height cut** clips the exterior geometry at a selected storey datum; it does not reveal measured apartment interiors.
 - **Source material** contains all six original photographs, the original PDF, rendered pages, and fidelity notes. Click a source image to enlarge it.
 - **Save image** exports the model canvas as a PNG with block labels and a reconstruction watermark, not the entire interface.
+
+## Unit perspective mode — new in version 2
+
+Choose **Unit perspective → Choose a façade point** in the sidebar, then click any visible vertical residential façade. On small screens, open the menu first. While choosing, drag to orbit, right-drag to pan, and scroll to move closer. The hover marker identifies the block and approximate level. Windows, walls, façade frames, service-yard faces and exterior core / corridor faces are supported. Roofs, horizontal ledges, landscaping and non-residential structures are not unit viewpoints. If a tree or another structure hides a façade, orbit to reveal it before selecting it; the picker does not click through visible obstructions.
+
+The camera is placed **0.6 m outside the exact clicked surface**, retaining its model height without snapping to a floor or to a predefined unit centre. It initially faces outward with a **15-degree downward tilt**, so the nearby model is more likely to be visible. Its position remains fixed while you look around.
+
+| Control | In unit perspective |
+|---|---|
+| Drag / one-finger drag | Look around, including sideways and behind; no translation |
+| Arrow keys | Turn or tilt the view |
+| Mouse wheel / pinch / + and − | Change the lens, not your location |
+| Lens slider | Set vertical field of view from 35° to 90° |
+| Reset lens | Restore 60° vertical field of view |
+| Click the tilt readout | Level the horizon at 0° |
+| Face outward / O | Restore the outward heading and initial downward tilt |
+| Choose another spot | Return to the previous estate camera with picking still active |
+| Return to estate / Escape | Leave the mode and restore the previous estate view and settings |
+| A block button or camera preset | Leave unit perspective and open that block or preset |
+| Save image | Export a PNG with block, approximate level, height, bearing and lens annotations |
+
+Keyboard picking: focus the model canvas, use the ordinary orbit controls, and press **Enter** or **Space** to choose the façade at the centre reticle. Escape cancels. Standard keyboard navigation still works for the interface controls.
+
+### Obstructions and interpretation
+
+While looking out, **all estate blocks, roofs, trees and amenities are restored**, and isolation, height cuts, anatomy styling, selection tint and the plan overlay are temporarily removed. These controls are disabled until you leave unit perspective. This avoids presenting neighbouring blocks as absent simply because a block was isolated for selection. Your previous display settings and camera are restored on exit.
+
+The information card shows the approximate level, model height, facing direction, tilt and surface category. **“Near paired stacks” is a proximity label, not identification of a specific flat or room.** Core faces, terrace bands and areas below the first residential floor are identified separately. Metre heights and floor classification inherit the model's assumed floor heights and common ground datum.
+
+This is an **exterior view of the reconstructed model**, not a certified real-world outlook or an indoor window view. There is no simulated apartment interior or window reveal. Buildings and terrain beyond the existing model are not invented; views pointing outside its extent may show mostly an empty background. Rotate or tilt downward to inspect the modelled site. Camera movement is rotational only; there is no walk-through or collision-controlled navigation.
 
 ## What is included
 
@@ -71,12 +103,17 @@ The site plan itself describes proposed locations as indicative and subject to c
 - `js/engine.js`: dependency-free WebGL 2 renderer, instancing, lighting, shadows, camera maths and plan texture.
 - `js/model.js`: procedural architecture, façade details, planting and amenities.
 - `js/app.js`: interaction, inspection, source viewer and PNG export.
+- `js/picking.js`: visibility-aware BVH ray picker using the actual instanced and shell geometry.
+- `js/unit-perspective.js`: façade-point camera, mode lifecycle, viewpoint information and lens controls.
 - `js/data.js`: model data loaded by the browser.
 - `js/plan-texture.js`: embedded source-plan texture for offline operation.
 - `source/model-data.json`: human-readable geometry and schedules.
 - `source/sync-model-data.py`: validates basic schedules and writes JSON edits back to `js/data.js`.
 - `source/footprint-tracing-check.png`: traced-outline registration check.
-- `source/qa-results.json`: recorded browser smoke-test results and test limitations.
+- `source/qa-results.json`: original-version browser smoke tests.
+- `source/unit-perspective-qa.json`: version-2 desktop, emulated-touch and geometry test results and limitations.
+- `source/test-unit-picker.cjs`: reproducible geometry tests; run `node source/test-unit-picker.cjs` from this folder.
+- `preview-unit.png`: unit-perspective interface preview.
 - `assets/photos/`: the six original supplied photographs, in upload order.
 - `assets/plans/`: the original PDF, rendered reference pages and map raster.
 
@@ -86,9 +123,11 @@ Coordinates in the model data are pixels of the embedded plan. The world convers
 
 ## Testing and compatibility
 
-The generated code was exercised in Chromium using WebGL 2 / SwiftShader under Xvfb. Initialisation, finite vertex values, block selection/isolation, anatomy mode, height clipping, plan registration, origin-clean PNG canvas export and the source/fidelity drawer passed. No JavaScript runtime exceptions occurred in those checks. Details are in `source/qa-results.json`.
+Version 2 was checked in Chromium 144 with WebGL 2 / SwiftShader under Xvfb. Browser checks covered actual screen clicks on all seven blocks, pixel-to-surface registration, fixed-position mouse-look, lens adjustment, approximate level readouts, full-estate restoration, restoration of prior isolation / clipping / layer settings, roof and empty-background rejection, reference-drawer resizing, keyboard-centre selection, Escape, camera presets and PNG export. Mobile layout, touch tap, one-finger look and pinch zoom were tested using browser-emulated touch events. The final interface preview was rendered after the last UI patch. No JavaScript or WebGL errors occurred in the completed checks.
 
-The test environment prohibits browser URL navigation, so testing loaded the same HTML/CSS/JavaScript locally into a browser page. Asset paths were checked separately. Direct-file launch, touch-device behaviour and cross-browser compatibility have not been independently tested. Long pointer-navigation stress checks were not completed in software rendering. Hardware acceleration is recommended; software rendering can be slow for this detailed model. To reduce scene complexity, hide planting and amenities or isolate a block.
+Ten independent geometry tests exercise exact oriented-box and triangle intersection, nearest occluders, parallel rays, layer filtering, isolation, clipping and roof-plant tessellation. Test results are recorded in `source/unit-perspective-qa.json`. The first browser run completed its 29 core checks but hit an overall time limit during later preview work; export, keyboard-centre selection and touch were then tested successfully in a separate run. Software-rendered interaction checks disabled shadows for performance; this does not change scene geometry or picking.
+
+This environment blocks browser URL navigation. Tests loaded the packaged HTML, CSS and JavaScript locally into the browser, with relative asset paths validated separately. Direct-file launch, Safari, Firefox and physical touch hardware have not been independently tested. The site remains self-contained and contains no CDN or runtime network dependencies. Hardware acceleration is recommended. Unit perspective deliberately restores the full estate while active, so isolation cannot be used to reduce its scene complexity.
 
 ## Sources and rights
 

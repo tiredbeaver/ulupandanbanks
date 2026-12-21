@@ -95,7 +95,7 @@ window.UPB = window.UPB || {};
  class Renderer{
   constructor(canvas,scene){this.canvas=canvas;this.scene=scene;const gl=this.gl=canvas.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});if(!gl)throw Error('This viewer requires WebGL 2. Enable hardware acceleration or use a current browser.');
    this.main=program(gl,VS,FS);this.depth=program(gl,VS,DFS);this.uniforms=new Map();this.meshes=[];this.dpr=Math.min(devicePixelRatio||1,1.5);this.state={clip:180,isolate:0,selected:0,trees:true,amenities:true,roof:true,plan:false,mode:0,shadows:true,exposure:1.12};this.shadowDirty=true;
-   this.cam={target:[0,35,0],az:2.92,polar:1.02,distance:450,ortho:false};this.eye=[0,0,0];this.vp=M.identity();this.sun=V.norm([-.5,1,-.55]);this.light=M.mul(M.ortho(-245,245,-245,245,1,950),M.lookAt(V.mul(this.sun,430),[0,10,0]));
+   this.fp=null;this.viewTarget=[0,0,0];this.cam={target:[0,35,0],az:2.92,polar:1.02,distance:450,ortho:false};this.eye=[0,0,0];this.vp=M.identity();this.sun=V.norm([-.5,1,-.55]);this.light=M.mul(M.ortho(-245,245,-245,245,1,950),M.lookAt(V.mul(this.sun,430),[0,10,0]));
    this.upload(scene);this.setupTextures();gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);this.resize();
   }
   upload(scene){const gl=this.gl;for(let [name,all] of Object.entries(scene.instances)){if(!all.length)continue;let groups=new Map();for(let i=0;i<all.length;i+=19){let key=all[i+17];if(!groups.has(key))groups.set(key,[]);groups.get(key).push(...all.slice(i,i+19));}for(let [block,arr] of groups){let vao=gl.createVertexArray();gl.bindVertexArray(vao);let verts=primitive(name),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);for(let [i,n,off] of [[0,3,0],[1,3,3],[2,2,6]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,32,off*4)}let inst=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,inst);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);for(let [i,n,off] of [[3,3,0],[4,3,3],[5,3,6],[6,3,9],[7,3,12],[8,4,15]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,76,off*4);gl.vertexAttribDivisor(i,1)}this.meshes.push({vao,vertices:verts.length/8,count:arr.length/19,instanced:true,block});}}
@@ -110,14 +110,26 @@ window.UPB = window.UPB || {};
   uniformsFor(p,vp){let gl=this.gl,s=this.state;gl.useProgram(p);gl.uniformMatrix4fv(this.u(p,'uVP'),false,vp);gl.uniformMatrix4fv(this.u(p,'uLight'),false,this.light);gl.uniform1f(this.u(p,'uClip'),s.clip);gl.uniform1i(this.u(p,'uIsolate'),s.isolate);for(let [name,key] of [['uTrees','trees'],['uAmenities','amenities'],['uRoof','roof'],['uPlan','plan']])gl.uniform1i(this.u(p,name),s[key]);}
   drawMeshes(p){let gl=this.gl;for(let m of this.meshes){if(this.state.isolate&&m.block&&m.block!==this.state.isolate)continue;gl.bindVertexArray(m.vao);gl.uniform1i(this.u(p,'uInstanced'),m.instanced);if(m.instanced)gl.drawArraysInstanced(gl.TRIANGLES,0,m.vertices,m.count);else gl.drawArrays(gl.TRIANGLES,0,m.vertices)}gl.bindVertexArray(null)}
   resize(){const r=this.canvas.getBoundingClientRect(),w=Math.max(1,Math.round(r.width*this.dpr)),h=Math.max(1,Math.round(r.height*this.dpr));if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}this.request()}
-  cameraMatrix(){let c=this.cam,sp=Math.sin(c.polar),off=[c.distance*sp*Math.sin(c.az),c.distance*Math.cos(c.polar),c.distance*sp*Math.cos(c.az)];this.eye=V.add(c.target,off);let aspect=this.canvas.width/this.canvas.height,proj=c.ortho?M.ortho(-c.distance*aspect/2,c.distance*aspect/2,-c.distance/2,c.distance/2,.5,2000):M.perspective(42*Math.PI/180,aspect,.5,2000);this.vp=M.mul(proj,M.lookAt(this.eye,c.target));return this.vp}
+  cameraMatrix(){
+   const c=this.cam,aspect=this.canvas.width/this.canvas.height;let proj;
+   if(this.fp){
+    const f=this.fp,co=Math.cos(f.pitch),forward=[co*Math.sin(f.yaw),Math.sin(f.pitch),-co*Math.cos(f.yaw)];
+    this.eye=[...f.eye];this.viewTarget=V.add(this.eye,forward);
+    proj=M.perspective(f.fov*Math.PI/180,aspect,.06,2000);
+   }else{
+    const sp=Math.sin(c.polar),off=[c.distance*sp*Math.sin(c.az),c.distance*Math.cos(c.polar),c.distance*sp*Math.cos(c.az)];
+    this.eye=V.add(c.target,off);this.viewTarget=c.target;
+    proj=c.ortho?M.ortho(-c.distance*aspect/2,c.distance*aspect/2,-c.distance/2,c.distance/2,.5,2000):M.perspective(42*Math.PI/180,aspect,.5,2000);
+   }
+   this.vp=M.mul(proj,M.lookAt(this.eye,this.viewTarget));return this.vp;
+  }
   render(){this.pending=false;const gl=this.gl,s=this.state;this.cameraMatrix();if(this.shadowDirty&&s.shadows){gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowFBO);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.3,2.);this.uniformsFor(this.depth,this.light);this.drawMeshes(this.depth);gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);this.shadowDirty=false;}
-   gl.viewport(0,0,this.canvas.width,this.canvas.height);gl.clearColor(.918,.923,.896,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);this.uniformsFor(this.main,this.vp);gl.uniform3fv(this.u(this.main,'uEye'),this.eye);gl.uniform3fv(this.u(this.main,'uSun'),this.sun);gl.uniform1i(this.u(this.main,'uMode'),s.mode);gl.uniform1i(this.u(this.main,'uSelected'),s.selected);gl.uniform1i(this.u(this.main,'uShadows'),s.shadows);gl.uniform1f(this.u(this.main,'uExposure'),s.exposure);
+   gl.viewport(0,0,this.canvas.width,this.canvas.height);if(this.fp)gl.clearColor(.83,.88,.89,1);else gl.clearColor(.918,.923,.896,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);this.uniformsFor(this.main,this.vp);gl.uniform3fv(this.u(this.main,'uEye'),this.eye);gl.uniform3fv(this.u(this.main,'uSun'),this.sun);gl.uniform1i(this.u(this.main,'uMode'),s.mode);gl.uniform1i(this.u(this.main,'uSelected'),s.selected);gl.uniform1i(this.u(this.main,'uShadows'),s.shadows);gl.uniform1f(this.u(this.main,'uExposure'),s.exposure);
    for(let [i,tex,name] of [[0,this.depthTex,'uShadow'],[1,this.planTex,'uPlanTex'],[2,this.labelTex,'uLabels']]){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(this.u(this.main,name),i)}this.drawMeshes(this.main);if(this.onRender)this.onRender();
   }
   request(shadows=false){if(shadows)this.shadowDirty=true;if(!this.pending){this.pending=true;requestAnimationFrame(()=>this.render())}}
   project(p){let v=M.transform(this.vp,p),w=v[3];return {x:(v[0]/w*.5+.5)*this.canvas.clientWidth,y:(-.5*v[1]/w+.5)*this.canvas.clientHeight,z:v[2]/w,visible:w>0&&Math.abs(v[0]/w)<1.1&&Math.abs(v[1]/w)<1.1&&Math.abs(v[2]/w)<1.01}}
-  ray(px,py){let c=this.cam,forward=V.norm(V.sub(c.target,this.eye)),right=V.norm(V.cross(forward,[0,1,0])),up=V.cross(right,forward),aspect=this.canvas.clientWidth/this.canvas.clientHeight,nx=2*px/this.canvas.clientWidth-1,ny=1-2*py/this.canvas.clientHeight;if(c.ortho)return {origin:V.add(this.eye,V.add(V.mul(right,nx*c.distance*aspect/2),V.mul(up,ny*c.distance/2))),direction:forward};let t=Math.tan(21*Math.PI/180);return {origin:this.eye,direction:V.norm(V.add(forward,V.add(V.mul(right,nx*t*aspect),V.mul(up,ny*t))))}}
+  ray(px,py){let c=this.cam,forward=V.norm(V.sub(this.viewTarget,this.eye)),right=V.norm(V.cross(forward,[0,1,0])),up=V.cross(right,forward),aspect=this.canvas.clientWidth/this.canvas.clientHeight,nx=2*px/this.canvas.clientWidth-1,ny=1-2*py/this.canvas.clientHeight;if(c.ortho&&!this.fp)return {origin:V.add(this.eye,V.add(V.mul(right,nx*c.distance*aspect/2),V.mul(up,ny*c.distance/2))),direction:forward};let t=Math.tan((this.fp?this.fp.fov:42)*Math.PI/360);return {origin:this.eye,direction:V.norm(V.add(forward,V.add(V.mul(right,nx*t*aspect),V.mul(up,ny*t))))}}
  }
- Object.assign(U,{V,M,color,Scene,Renderer,earclip});
+ Object.assign(U,{V,M,color,Scene,Renderer,earclip,primitive});
 })(window.UPB);
