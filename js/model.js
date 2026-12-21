@@ -49,7 +49,13 @@
    const q=W(o.position),u=o.tangent,n=o.normal,w=o.width,h=o.height,sill=o.sill,front=o.kind==='W1';
    if(front&&dot(n,out)<.60)throw new Error('W1 window must face outward: '+o.id);
    if(!front&&Math.abs(dot(n,out))>.20)throw new Error('Standard gable window must not face a corridor: '+o.id);
-   const B=(x,y,ww,hh,dd,col,cat=3,mat=0,off=.08)=>scene.orientedBox([q[0]+u[0]*x+n[0]*off,y,q[1]+u[1]*x+n[1]*off],ww,hh,dd,u,n,col,cat,b,mat);
+   const B=(x,y,ww,hh,dd,col,cat=3,mat=0,off=.08)=>{
+    // Sidecar metadata for hover labels; no changes to geometry or GPU buffers.
+    const index=scene.instances.box.length/19;
+    scene.orientedBox([q[0]+u[0]*x+n[0]*off,y,q[1]+u[1]*x+n[1]*off],ww,hh,dd,u,n,col,cat,b,mat);
+    scene.unitByInstance=scene.unitByInstance||{box:[]};
+    scene.unitByInstance.box[index]=o.unit;
+   };
    for(let f=pair.firstResidential;f<=pair.storeys;f++){
     if(!valid(f))continue;let y=F(f),bottom=y+sill;
     B(0,bottom+h/2,w,h,.06,(f+index)%7===0?C.glass2:C.glass,2,1,.042);
@@ -139,6 +145,11 @@
   let bank=D.parkConnector.map(W);scene.strip(bank,7.0,-.20,.25,'#ded9c8',9);scene.strip(bank,2.2,.07,.035,'#8ba59a',9);scene.strip(bank.map(p=>[p[0],p[1]+2.2]),1.2,.07,.035,'#c9baa0',9);
   let bankEdge=[[0,59],[1280,457]].map(W);scene.strip(bankEdge,1.1,-1.10,1.25,'#b8b6a6',0);
   const roads=[D.drive,D.drive2,D.drive3];for(let r of roads){scene.strip(r.map(W),7.1,.035,.10,C.road,9,0,6);scene.strip(r.map(W),.14,.15,.02,'#e9e7d6',9)}
+  // Grey hardscape between Blocks 57A and 57D: driveway with a mini roundabout, per the supplied crop.
+  const roundaboutCenter=W([788,608]),roundaboutRx=19.8,roundaboutRz=14.8,roundabout=[];
+  for(let i=0;i<32;i++){let a=i/32*Math.PI*2;roundabout.push([roundaboutCenter[0]+Math.cos(a)*roundaboutRx,roundaboutCenter[1]+Math.sin(a)*roundaboutRz]);}
+  scene.polygon(roundabout,.035,.10,C.road,9,0,6);scene.strip(roundabout.concat([roundabout[0]]),.22,.15,.02,'#e9e7d6',9);
+  let dropConnector=[[734,650],[756,637],[774,621],[788,608]].map(W);scene.strip(dropConnector,8.8,.035,.10,C.road,9,0,6);scene.strip(dropConnector,.14,.15,.02,'#e9e7d6',9);
   let cw=D.commonwealth.map(W);scene.strip(cw,20.5,-.05,.10,'#a9ada7',9,0,6);scene.strip(cw,1.0,.07,.035,'#b6bc92',9);for(let side of [-1,1]){let aa=cw[0],bb=cw[1],dx=bb[0]-aa[0],dz=bb[1]-aa[1],l=Math.hypot(dx,dz),u=[dx/l,dz/l],v=[-u[1],u[0]];for(let t=0;t<l;t+=9){let x=aa[0]+u[0]*t+v[0]*side*5.2,z=aa[1]+u[1]*t+v[1]*side*5.2;scene.orientedBox([x,.09,z],3.5,.025,.14,u,v,'#e5e4d6',9)}}
   for(let [idx,path] of D.paths.entries()){
    let pts=path.map(W);scene.strip(pts,2.5,.05,.08,C.path,9);
@@ -168,7 +179,8 @@
    scene.cylinder([x,.11,z],5.6,.14,'#c3c0aa',10);for(let k=0;k<5;k++){let a=k*1.2,px=x+Math.cos(a)*3,pz=z+Math.sin(a)*3;scene.box([px,1.1,pz],[.09,2.2,.09],'#697368',10);scene.box([px+.65,2.1,pz],[1.4,.09,.09],'#697368',10);scene.box([px+1.3,1.1,pz],[.09,2.2,.09],'#697368',10);}}
  }}
  function landscaping(){let boundary=D.boundary.map(W),polys=D.pairs.map(p=>p._world.poly),paths=D.paths.map(p=>p.map(W)),road=[D.drive,D.drive2,D.drive3].map(p=>p.map(W)),cp=D.carpark.map(W),placements=[];
-  function allowed(x,z){let p=[x,z];if(!inside(p,boundary)||inside(p,cp))return false;if(polys.some(poly=>inside(p,poly)||edgeDistance(p,poly)<3.4))return false;if(paths.some(path=>path.slice(1).some((b,j)=>distanceSegment(p,path[j],b)<2.3)))return false;if(road.some(path=>path.slice(1).some((b,j)=>distanceSegment(p,path[j],b)<5.0)))return false;if(D.amenities.some(a=>{let q=W(a.pos);return Math.hypot(q[0]-x,q[1]-z)<8.5}))return false;if(placements.some(q=>Math.hypot(q[0]-x,q[1]-z)<4.8))return false;return true;}
+  const roundaboutCenter=W([788,608]),roundaboutRx=19.8,roundaboutRz=14.8,dropConnector=[[734,650],[756,637],[774,621],[788,608]].map(W);
+  function allowed(x,z){let p=[x,z];if(!inside(p,boundary)||inside(p,cp))return false;if(polys.some(poly=>inside(p,poly)||edgeDistance(p,poly)<3.4))return false;if(paths.some(path=>path.slice(1).some((b,j)=>distanceSegment(p,path[j],b)<2.3)))return false;if(road.some(path=>path.slice(1).some((b,j)=>distanceSegment(p,path[j],b)<5.0)))return false;if((((x-roundaboutCenter[0])/roundaboutRx)**2+((z-roundaboutCenter[1])/roundaboutRz)**2)<1.08)return false;if(dropConnector.slice(1).some((b,j)=>distanceSegment(p,dropConnector[j],b)<4.9))return false;if(D.amenities.some(a=>{let q=W(a.pos);return Math.hypot(q[0]-x,q[1]-z)<8.5}))return false;if(placements.some(q=>Math.hypot(q[0]-x,q[1]-z)<4.8))return false;return true;}
   for(let i=0;i<boundary.length;i++){let a=boundary[i],b=boundary[(i+1)%boundary.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let d=2;d<l;d+=5.8){let q=mix(a,b,d/l),cen=[0,0],dir=U.V.norm([cen[0]-q[0],0,cen[1]-q[1]]),x=q[0]+dir[0]*3,z=q[1]+dir[2]*3;if(allowed(x,z)){tree(x,z,0,6.1+random()*3.3);placements.push([x,z]);}}}
   for(let i=0;i<2600&&placements.length<285;i++){let x=-165+random()*327,z=-133+random()*268;if(allowed(x,z)){tree(x,z,0,5.2+random()*3.9);placements.push([x,z]);}}
   // Lower planting masses keep the canal edge continuous rather than replacing it with a flat lawn.

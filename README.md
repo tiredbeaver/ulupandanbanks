@@ -28,6 +28,7 @@ The newly supplied drawing is **Block 58C, 10th, 14th, 19th, 23rd, 27th and 31st
 - Removed generic side-window repetitions and invented small aperture rows on the lift cores. Common-corridor-facing flat walls are solid, retaining appropriate slab/joint detail instead of residential windows.
 - Created explicit opening schedules for all 31 paired wings. The 58C W1 positions are traced from the vector floor-plan labels and adjacent opening symbols, normalised to each wing, and fitted to the existing regularised façade edges. The shown three-/four-room arrangements inform the inferred repeats on other blocks.
 - Removed the previously modelled side openings at the outer main-bedroom gables. Those faces now render as solid wall throughout the estate.
+- Added the grey driveway and mini roundabout between Blocks 57A and 57D, replacing generic lawn rendering in that area.
 - Kept service-yard recesses, screens, air-conditioning representations and non-glazed stair louvres. These are not apartment windows. Bathroom ventilation is not established by a comprehensive measured opening schedule in this model; no generic glazed row is added to substitute for that missing detail.
 - Aligned the visible elevation frames/fins to the explicit windows instead of retaining an independent grid of apparent window frames.
 - Added **Source material → Windows**, containing the supplied drawing, its scope and legend, the five wing schedules, and links to the original PDF and editable trace.
@@ -82,7 +83,7 @@ The camera is placed **0.6 m outside the exact clicked surface**, retaining its 
 | Choose another spot | Return to the previous estate camera with picking still active |
 | Return to estate / Escape | Leave the mode and restore the previous estate view and settings |
 | A block button or camera preset | Leave unit perspective and open that block or preset |
-| Save image | Export a PNG with block, approximate level, height, bearing and lens annotations |
+| Save image | Export a PNG with block, assigned stack number, approximate level, height, bearing and lens annotations |
 
 Keyboard picking: focus the model canvas, use the ordinary orbit controls, and press **Enter** or **Space** to choose the façade at the centre reticle. Escape cancels. Standard keyboard navigation still works for the interface controls.
 
@@ -90,7 +91,7 @@ Keyboard picking: focus the model canvas, use the ordinary orbit controls, and p
 
 While looking out, **all estate blocks, roofs, trees and amenities are restored**, and isolation, height cuts, anatomy styling, selection tint and the plan overlay are temporarily removed. These controls are disabled until you leave unit perspective. This avoids presenting neighbouring blocks as absent simply because a block was isolated for selection. Your previous display settings and camera are restored on exit.
 
-The information card shows the approximate level, model height, facing direction, tilt and surface category. **“Near paired stacks” is a proximity label, not identification of a specific flat or room.** Core faces, terrace bands and areas below the first residential floor are identified separately. Metre heights and floor classification inherit the model's assumed floor heights and common ground datum.
+The hover tooltip now includes the individual stack number, for example **BLK 58C · #315 · approx. L23**, on identifiable residential façade points. The same stack number is retained in the information card and the exported PNG caption. Windows and their projecting frames carry their individual stack number from the explicit opening schedule. Solid-wall and yard points are matched to the 62 plan-derived individual flat outlines, rather than guessed from the order of paired-stack labels. Solid walls, frames and service-yard faces can be matched as well as windows. Shared cores, terrace bands, non-residential floors, roof/parapet bands and ambiguous shared boundaries show no assigned unit. The information card also shows the approximate level, model height, facing direction, tilt and surface category. Labels identify the stack in this reconstructed model, not a surveyed room or legal boundary. Metre heights and floor classification inherit the model's assumed floor heights and common ground datum.
 
 This is an **exterior view of the reconstructed model**, not a certified real-world outlook or an indoor window view. There is no simulated apartment interior or window reveal. Buildings and terrain beyond the existing model are not invented; views pointing outside its extent may show mostly an empty background. Rotate or tilt downward to inspect the modelled site. Camera movement is rotational only; there is no walk-through or collision-controlled navigation.
 
@@ -164,7 +165,7 @@ Coordinates in the model data are pixels of the embedded plan. The world convers
 
 ## Version-3 testing
 
-The completed revision passed **28 browser checks, 21 opening-layout/geometry checks and the 10 existing ray-picker regression checks**. Tests covered actual WebGL rendering, olive ink and transparent background, all seven selectable blocks, W1 counts on the supplied floors, removal of corridor glazing and side windows, the new source-reference tab and image dialog, clicking both glazing and solid walls into unit perspective, fixed-eye look-around, lens controls, PNG export, restoration of estate obstructions and prior settings, anatomy, plan overlay, height cuts and mobile layout. No uncaught JavaScript or pending WebGL errors were recorded.
+The earlier window-correction revision recorded **28 browser checks, 21 opening-layout/geometry checks and the 10 existing ray-picker regression checks** (historical results, not a new browser test of this tooltip update). Tests covered actual WebGL rendering, olive ink and transparent background, all seven selectable blocks, W1 counts on the supplied floors, removal of corridor glazing and side windows, the new source-reference tab and image dialog, clicking both glazing and solid walls into unit perspective, fixed-eye look-around, lens controls, PNG export, restoration of estate obstructions and prior settings, anatomy, plan overlay, height cuts and mobile layout. No uncaught JavaScript or pending WebGL errors were recorded.
 
 Chromium 144 / SwiftShader was run under Xvfb. The environment blocks navigation to local file URLs, so the actual packaged HTML/CSS/JS were injected into the browser and local images embedded for the tests; all packaged relative paths were separately checked. Direct-file launch, other browsers and physical touch hardware were not independently verified. The original six-photo assets, PDFs, model footprints, height schedules and unit-perspective modules were checked for preservation. See `source/window-correction-qa.json` for the full results and limitations.
 
@@ -179,3 +180,15 @@ This environment blocks browser URL navigation. Tests loaded the packaged HTML, 
 ## Sources and rights
 
 The user's six photographs, three-page estate PDF and additional one-page window-reference PDF were used as architectural references. The uploaded logo is used only for the viewer branding. Original photographs and PDF bytes are retained for comparison. This reconstruction does not assert ownership of the photographs, brochure or underlying architectural design, and is not an official HDB product. Obtain any required permission before public redistribution of source materials or design imagery. No external font files, trackers, analytics, web services or third-party runtime libraries are included.
+
+## Unit-number hover update
+
+This revision adds individual stack numbers to Unit Perspective Mode hover tooltips. It preserves the previous driveway/mini-roundabout geometry, solid side walls, outward-only W1 window schedule, olive logo and camera controls.
+
+Current revision validation is recorded separately in `source/unit-tooltip-qa.json`. Older QA files describe inherited revisions, not new tests of this change. Run the new assignment regression suite with `node source/test-unit-tooltip.cjs`.
+
+### Validation of this update
+
+The new tests check all 5,050 rendered window assignments, 234 solid-wall sample points, tagged frame identity, shared / non-residential exclusions, hover text updates and tooltip bounds. The previous opening-layout and geometry-picker suites are also rerun. Full browser rendering could not be re-tested in this environment: Chromium failed to create a WebGL 2 context (BindToCurrentSequence failure), and direct page navigation is restricted. The hover callback tests use DOM test doubles and are not a claim of a successful new WebGL screenshot or cross-browser certification.
+
+Current automated results: **53 passed checks** (22 new stack/tooltip checks, 21 existing window-layout checks, 10 existing ray-picker checks). Render buffers, terrain, landscaping, structures and labels have identical hashes to the preceding driveway update; only unit-identity metadata and interface text are added.

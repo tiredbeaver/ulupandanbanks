@@ -35,7 +35,7 @@
      const p=all.slice(i,i+3),axes=[all.slice(i+3,i+6),all.slice(i+6,i+9),all.slice(i+9,i+12)];
      const sq=axes.map(a=>V.dot(a,a));if(sq.some(x=>x<EPS))continue;
      const half=p.map((_,k)=>.5*axes.reduce((s,a)=>s+Math.abs(a[k]),0));
-     this.items.push({type,p,axes,sq,lo:p.map((v,k)=>v-half[k]),hi:p.map((v,k)=>v+half[k]),cat:all[i+16],block:all[i+17]});
+     this.items.push({type,p,axes,sq,lo:p.map((v,k)=>v-half[k]),hi:p.map((v,k)=>v+half[k]),cat:all[i+16],block:all[i+17],unit:scene.unitByInstance?.[type]?.[i/19]??null});
     }
    }
    const a=scene.static;
@@ -61,7 +61,7 @@
     if(best&&t>=best.distance)return;
     // Surfaces are double-sided in the renderer. Use the normal facing the viewer.
     let normal=V.norm(n);if(V.dot(normal,ray.direction)>0)normal=V.mul(normal,-1);
-    best={point,normal,distance:t,block:item.block,category:item.cat};
+    best={point,normal,distance:t,block:item.block,category:item.cat,unit:item.unit??null};
    };
    if(item.type==='triangle'){
     accept(triangleT(ray.origin,ray.direction,...item.verts),item.normal);return best;

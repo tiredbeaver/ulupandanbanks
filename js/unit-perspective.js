@@ -30,6 +30,37 @@
    this.renderer.cameraMatrix();
    return this.ensurePicker().cast(this.renderer.ray(x,y),this.renderer.state,{minDistance:this.renderer.fp?.06:.5});
   }
+  unitAt(hit,pair){
+   // The 62 individual plan outlines retain the correct stack numbering on
+   // rotated / mirrored wings. Do not guess from the paired label's order.
+   // Projecting to the closest outline also covers solid walls and yard faces;
+   // both are selectable even though there is no window at the hovered point.
+   // Windows and their projecting frames carry the explicit schedule's unit
+   // through the ray picker, including trim extending beyond a flat outline.
+   if([2,3].includes(hit.category)&&pair.units.includes(hit.unit))return hit.unit;
+   const point=[hit.point[0],hit.point[2]];
+   this.unitRegions=this.unitRegions||new Map();
+   const ranked=[];
+   for(const unit of pair.units){
+    if(!this.unitRegions.has(unit)){
+     const outline=D.unitOutlines?.[unit];
+     this.unitRegions.set(unit,Array.isArray(outline)&&outline.length>=3?outline.map(p=>this.model.W(p)):null);
+    }
+    const poly=this.unitRegions.get(unit);if(!poly)return null;
+    let distance=this.model.inside(point,poly)?0:Infinity;
+    for(let i=0;i<poly.length;i++){
+     const a=poly[i],b=poly[(i+1)%poly.length],dx=b[0]-a[0],dz=b[1]-a[1];
+     const t=clamp(((point[0]-a[0])*dx+(point[1]-a[1])*dz)/(dx*dx+dz*dz||1),0,1);
+     distance=Math.min(distance,Math.hypot(point[0]-a[0]-t*dx,point[1]-a[1]-t*dz));
+    }
+    ranked.push({unit,distance});
+   }
+   ranked.sort((a,b)=>a.distance-b.distance);
+   // Avoid assigning a flat to an ambiguous shared edge or a remote surface.
+   if(!ranked.length||ranked[0].distance>3.2||
+      (ranked[1]&&ranked[1].distance-ranked[0].distance<.075))return null;
+   return ranked[0].unit;
+  }
   describe(hit){
    const name=Object.entries(D.blocks).find(([,b])=>b.id===hit.block)?.[0];if(!name)return null;
    const level=hit.point[1]<D.assumptions.groundFloorHeight?1:Math.floor((hit.point[1]-D.assumptions.groundFloorHeight)/D.assumptions.typicalFloorHeight)+2;
@@ -47,10 +78,16 @@
     if(d<distance){distance=d;nearest=p;}
    }
    const pair=distance<3.2&&hit.category!==4?nearest:null;
-   let location=pair?`Near paired stacks ${pair.units.join(' / ')}`:'Common / core face · no flat assigned';
+   let unit=null,location=pair?`Near paired stacks ${pair.units.join(' / ')} · no flat assigned`:'Common / core face · no flat assigned';
    if(pair&&pair.storeys>20&&[17,34].includes(actualLevel))location='Sky-terrace band · no flat assigned';
    else if(pair&&actualLevel<pair.firstResidential)location='Below residential floors · no flat assigned';
-   return {block:name,level:actualLevel,height:hit.point[1],pair:pair?pair.units:null,location,surface:names[hit.category]||'Exterior face'};
+   else if(pair&&hit.point[1]>=this.model.top(pair.storeys))location='Roof / parapet band · no flat assigned';
+   else if(hit.category===6)location='Terrace edge · no flat assigned';
+   else if(pair&&[1,2,3,5].includes(hit.category)){
+    unit=this.unitAt(hit,pair);
+    if(unit!==null)location=`Unit #${unit} · stack mapped from plan`;
+   }
+   return {block:name,unit,level:actualLevel,height:hit.point[1],pair:pair?pair.units:null,location,surface:names[hit.category]||'Exterior face'};
   }
   hover(x,y){
    if(this.phase!=='pick')return;this.hoverPosition=[x,y];if(this.hoverFrame)return;
@@ -59,10 +96,13 @@
     const [px,py]=this.hoverPosition,hit=this.at(px,py);this.hoverHit=hit;
     const el=$('unitHover'),marker=$('unitMarker'),ok=this.valid(hit);
     const desc=ok?this.describe(hit):null;
-    el.textContent=ok?`BLK ${desc.block} · approx. L${desc.level} · click to look out`:hit?.block?'Choose a vertical façade, not a roof or ledge':'Point at a residential façade';
+    el.textContent=ok?`BLK ${desc.block} · ${desc.unit!==null?'#'+desc.unit:'no unit assigned'} · approx. L${desc.level} · click to look out`:hit?.block?'Choose a vertical façade, not a roof or ledge':'Point at a residential façade';
+    el.dataset.unit=desc?.unit!==null&&desc?.unit!==undefined?String(desc.unit):'';
     el.hidden=false;el.classList.toggle('valid',ok);
     const w=this.renderer.canvas.clientWidth,h=this.renderer.canvas.clientHeight;
-    el.style.left=clamp(px+18,8,Math.max(8,w-276))+'px';el.style.top=clamp(py+20,70,h-55)+'px';
+    el.style.maxWidth=Math.max(0,Math.min(320,w-16))+'px';
+    el.style.left=clamp(px+18,8,Math.max(8,w-el.offsetWidth-8))+'px';
+    el.style.top=clamp(py+20,8,Math.max(8,h-el.offsetHeight-8))+'px';
     marker.hidden=!ok;marker.style.left=px+'px';marker.style.top=py+'px';
    });
   }
@@ -162,7 +202,7 @@
   exportCaption(){
    if(this.phase!=='view')return null;
    const f=this.renderer.fp,bearing=((f.yaw*180/Math.PI)%360+360)%360;
-   return `BLK ${this.spot.block} / approx. L${this.spot.level} / ${this.spot.height.toFixed(1)} m / bearing ${Math.round(bearing)%360}° / vertical FOV ${Math.round(f.fov)}°`;
+   return `BLK ${this.spot.block}${this.spot.unit!==null?' / #'+this.spot.unit:''} / approx. L${this.spot.level} / ${this.spot.height.toFixed(1)} m / bearing ${Math.round(bearing)%360}° / vertical FOV ${Math.round(f.fov)}°`;
   }
  }
  U.UnitPerspective=UnitPerspective;

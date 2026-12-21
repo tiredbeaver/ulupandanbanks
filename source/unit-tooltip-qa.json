@@ -1,0 +1,42 @@
+{
+  "revision": "unit-number-hover",
+  "feature": "Individual stack numbers such as #315 in Unit Perspective Mode hover tooltips, viewpoint cards and exported captions.",
+  "automatedChecks": {
+    "newUnitAndTooltipChecks": 22,
+    "existingWindowGeometryChecks": 21,
+    "existingRayPickerChecks": 10,
+    "total": 53,
+    "passed": true
+  },
+  "coverage": {
+    "renderedWindowAssignments": 5050,
+    "solidWallSamples": 234,
+    "individualStackOutlines": 62
+  },
+  "geometryPreservation": {
+    "pass": true,
+    "description": "All rendered primitive buffers, triangles, labels and geometry statistics match the previous driveway update exactly. Unit sidecar metadata does not change the rendered estate.",
+    "instances": "e2e104aa08afc49734a6bcf4defbf3920e34ad38f4ed01c17720b0cb791eb24a",
+    "staticGeometry": "dee338a7727299baa584c8642be48a849acb40ef06744eca019b0652326deb67",
+    "labels": "ab3ad451d8c57071a09e183bbcdc99abb8e2053d9b689bc061072411a95769ed",
+    "statistics": {
+      "boxes": 79811,
+      "trees": 329,
+      "fullHeightWindows": 5050,
+      "standardSideWindows": 0,
+      "corridorWindows": 0
+    }
+  },
+  "assets": {
+    "unchangedInheritedFiles": 15,
+    "missingHTMLReferences": [],
+    "modelDataUnchanged": true
+  },
+  "browserRendering": {
+    "status": "not verified in this revision",
+    "attempted": true,
+    "reason": "Chromium could not create a WebGL 2 context (BindToCurrentSequence failed). Direct page navigation is restricted in this environment.",
+    "tooltipTests": "Actual hover callback tested with DOM test doubles; not an end-to-end WebGL browser render."
+  },
+  "scope": "Windows/frames use explicit geometry identity. Untagged walls and yards use individual plan-derived outlines. Shared cores, terrace bands, non-residential floors, roof bands and ambiguous outline boundaries remain unassigned."
+}

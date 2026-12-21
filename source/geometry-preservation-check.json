@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "description": "All rendered primitive buffers, triangles, labels and geometry statistics match the previous driveway update exactly. Unit sidecar metadata does not change the rendered estate.",
+  "instances": "e2e104aa08afc49734a6bcf4defbf3920e34ad38f4ed01c17720b0cb791eb24a",
+  "staticGeometry": "dee338a7727299baa584c8642be48a849acb40ef06744eca019b0652326deb67",
+  "labels": "ab3ad451d8c57071a09e183bbcdc99abb8e2053d9b689bc061072411a95769ed",
+  "statistics": {
+    "boxes": 79811,
+    "trees": 329,
+    "fullHeightWindows": 5050,
+    "standardSideWindows": 0,
+    "corridorWindows": 0
+  }
+}

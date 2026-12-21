@@ -1,0 +1,96 @@
+{
+  "revision": "unit-number-hover",
+  "passed": 22,
+  "checks": [
+    {
+      "test": "Individual footprints are present for all 62 stacks",
+      "pass": true
+    },
+    {
+      "test": "All 5,050 modelled window openings resolve to their scheduled individual stack",
+      "pass": true
+    },
+    {
+      "test": "Solid wall below each of the 234 window groups retains its stack number",
+      "pass": true
+    },
+    {
+      "test": "Rotated and mirrored pairs retain individual assignments, including 313 and 315",
+      "pass": true
+    },
+    {
+      "test": "Frame and fin points at scheduled window edges retain the unit label",
+      "pass": true
+    },
+    {
+      "test": "Every glazing instance carries its individual unit without changing draw buffers",
+      "pass": true
+    },
+    {
+      "test": "Actual geometry ray hits preserve tagged window / frame unit identity",
+      "pass": true
+    },
+    {
+      "test": "Common cores / corridors never receive a residential unit label",
+      "pass": true
+    },
+    {
+      "test": "Sky terraces at levels 17 and 34 remain unassigned",
+      "pass": true
+    },
+    {
+      "test": "Terrace edges remain unassigned even outside standard terrace levels",
+      "pass": true
+    },
+    {
+      "test": "Ground floors and delayed residential starts receive no false unit number",
+      "pass": true
+    },
+    {
+      "test": "Roof / parapet bands do not inherit the highest residential unit number",
+      "pass": true
+    },
+    {
+      "test": "Shared unit boundaries do not arbitrarily select one stack",
+      "pass": true
+    },
+    {
+      "test": "Missing individual outlines produce no guessed unit number",
+      "pass": true
+    },
+    {
+      "test": "PNG annotation includes the same assigned unit number",
+      "pass": true
+    },
+    {
+      "test": "Window-removal and corridor-glazing corrections are retained",
+      "pass": true
+    },
+    {
+      "test": "Actual hover callback shows BLK 58C / #315 / approximate L23",
+      "pass": true
+    },
+    {
+      "test": "Moving hover to the adjacent stack changes the number to #313",
+      "pass": true
+    },
+    {
+      "test": "Hover over a common core clears the previously displayed unit number",
+      "pass": true
+    },
+    {
+      "test": "Tooltip placement is clamped inside the viewport using its measured size",
+      "pass": true
+    },
+    {
+      "test": "Moving off a residential facade does not retain a stale unit number",
+      "pass": true
+    },
+    {
+      "test": "Hover updates are inactive outside picking mode",
+      "pass": true
+    }
+  ],
+  "openingAssignmentsChecked": 5050,
+  "wallPointsChecked": 234
+}
