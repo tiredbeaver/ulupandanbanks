@@ -1,0 +1,57 @@
+[
+  {
+    "file": "js/model.js",
+    "sha256": "6421a210046446115853e7ea1d5745629dfc3db49150d5ae5ca7475a76f6a61b",
+    "unchanged": true
+  },
+  {
+    "file": "js/data.js",
+    "sha256": "c98a6aebe2623902dbc00713e923f5aa27612217352f3ff541bf699bab62542b",
+    "unchanged": true
+  },
+  {
+    "file": "js/plan-texture.js",
+    "sha256": "1dd52c92ad2aa0c1ac014bea9a69db9575e21d0f6f6583db6ca7019d9abfdf47",
+    "unchanged": true
+  },
+  {
+    "file": "assets/branding/logo-olive.svg",
+    "sha256": "5d3ae5cf751a22d8bdbae7825b2c95b4f447ba4bd99abcdb1a7f551a112759b5",
+    "unchanged": true
+  },
+  {
+    "file": "source/model-data.json",
+    "sha256": "9b86be59b31b0cda68c822b12f954ae7914f0b43fba872d2c543a96c3678160f",
+    "unchanged": true
+  },
+  {
+    "file": "assets/photos/photo-6.jpg",
+    "sha256": "11080d7d7d5cf0bd014eb4e6ab072f7ddcb1df19e653ed8cd784ce2964be248b",
+    "unchanged": true
+  },
+  {
+    "file": "assets/photos/photo-1.jpg",
+    "sha256": "6f32094dfa7512a250feb8efa77814035703c9db151c2445ecc334b8452a65cc",
+    "unchanged": true
+  },
+  {
+    "file": "assets/photos/photo-2.jpg",
+    "sha256": "8fd12048008dc11a58feb90a4a4cb260b8ab2f05d321d631623385aa3defdeda",
+    "unchanged": true
+  },
+  {
+    "file": "assets/photos/photo-4.jpg",
+    "sha256": "d8c95c7da977cf554b793ea8dc36e193d5783ee17e8485892157e8609050011b",
+    "unchanged": true
+  },
+  {
+    "file": "assets/photos/photo-5.jpg",
+    "sha256": "255e28f2896fc1bcb8b702ec4e067552ca01881c003de3572624c3ea67ac2e04",
+    "unchanged": true
+  },
+  {
+    "file": "assets/photos/photo-3.jpg",
+    "sha256": "d9df3af3545e962b4e5c2b45f0f986276c1abdcdcc98f6bfb7ce70e163f2aa41",
+    "unchanged": true
+  }
+]

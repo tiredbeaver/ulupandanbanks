@@ -1,0 +1,9 @@
+{
+  "htmlAssetsChecked": 15,
+  "missing": [],
+  "fontBinaries": 0,
+  "sourcePDFUnmodified": true,
+  "sourcePDFSHA256": "37edbab5c1e813dd140989c2a6cc2ea246659717eba07b60c739b7795c51f203",
+  "editableDataMatchesBrowser": true,
+  "javascriptSyntax": "all files passed node --check"
+}

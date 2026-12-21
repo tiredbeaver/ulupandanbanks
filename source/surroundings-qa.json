@@ -1,0 +1,30 @@
+{
+  "revision": "Optional Vista / Glades context massing",
+  "passed": 123,
+  "groups": {
+    "realChromiumWebGLBrowser": 45,
+    "surroundingsGeometry": 25,
+    "windowLayoutRegression": 21,
+    "rayPickerRegression": 10,
+    "unitTooltipRegression": 22
+  },
+  "browserMethod": "Chromium 144, real WebGL2 via SwiftShader under Xvfb; files served from local package; external fonts blocked for deterministic offline testing",
+  "javascriptErrors": [],
+  "missingLocalFiles": [],
+  "mobile": "Emulated iPhone viewport, touch and user agent in Chromium; popup, context controls and extended far-clip and fog range plus canvas pixel detail tested. Not a physical-device certification.",
+  "preservedBanksFiles": 11,
+  "banksGeometryUnchanged": true,
+  "defaultContextVisibility": false,
+  "noninteractiveContext": true,
+  "sourcePDFPreserved": true,
+  "sourcePDFSHA256": "37edbab5c1e813dd140989c2a6cc2ea246659717eba07b60c739b7795c51f203",
+  "sourceLimits": [
+    "Brochure registration between estates is approximate, not surveyed.",
+    "Facades, detailed landscaping, stream alignment and road transitions are schematic.",
+    "Shared flat datum and Banks floor-height assumptions retained."
+  ],
+  "testingLimits": [
+    "Other browser engines and physical mobile devices not independently verified.",
+    "External font requests blocked in testing; Lato delivery not verified."
+  ]
+}

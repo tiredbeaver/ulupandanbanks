@@ -50,7 +50,7 @@
    if(entering)this.showMobileNotice();
   }
   hideHover(){this.hoverHit=null;$('unitHover').hidden=true;$('unitMarker').hidden=true;}
-  valid(hit){return !!hit&&hit.block>0&&hit.category>=1&&hit.category<=6&&Math.abs(hit.normal[1])<.65;}
+  valid(hit){return !!hit&&hit.block>0&&hit.block<100&&hit.category>=1&&hit.category<=6&&Math.abs(hit.normal[1])<.65;}
   at(x,y){
    this.renderer.cameraMatrix();
    return this.ensurePicker().cast(this.renderer.ray(x,y),this.renderer.state,{minDistance:this.renderer.fp?.06:.5});
@@ -121,7 +121,7 @@
     const [px,py]=this.hoverPosition,hit=this.at(px,py);this.hoverHit=hit;
     const el=$('unitHover'),marker=$('unitMarker'),ok=this.valid(hit);
     const desc=ok?this.describe(hit):null;
-    el.textContent=ok?`BLK ${desc.block} · ${desc.unit!==null?'#'+desc.unit:'no unit assigned'} · approx. L${desc.level} · click to look out`:hit?.block?'Choose a vertical façade, not a roof or ledge':'Point at a residential façade';
+    el.textContent=ok?`BLK ${desc.block} · ${desc.unit!==null?'#'+desc.unit:'no unit assigned'} · approx. L${desc.level} · click to look out`:hit?.block>=100?'Surrounding project · context only. Choose a Banks façade':hit?.block?'Choose a vertical façade, not a roof or ledge':'Point at a residential façade';
     el.dataset.unit=desc?.unit!==null&&desc?.unit!==undefined?String(desc.unit):'';
     el.hidden=false;el.classList.toggle('valid',ok);
     const w=this.renderer.canvas.clientWidth,h=this.renderer.canvas.clientHeight;
@@ -134,7 +134,7 @@
   tryPick(x,y){
    if(this.phase!=='pick')return false;const hit=this.at(x,y);
    if(!this.valid(hit)){
-    this.toast(hit?.block?'Choose a vertical façade, not a roof or horizontal ledge.':'No residential façade at that point. Orbit or zoom to an unobstructed face.');return false;
+    this.toast(hit?.block>=100?'Surrounding projects are context only. Choose an Ulu Pandan Banks façade.':hit?.block?'Choose a vertical façade, not a roof or horizontal ledge.':'No residential façade at that point. Orbit or zoom to an unobstructed face.');return false;
    }
    this.enter(hit);return true;
   }
@@ -239,6 +239,7 @@
    this.renderer.canvas.setAttribute('aria-label',view?'Unit perspective. Drag or use arrow keys to look around. Scroll changes the lens, not the camera position. Escape returns to the estate.':pick?'Choose a façade point. Drag to orbit, then click a vertical residential façade. Keyboard: arrows to orbit, Enter selects the centre, Escape cancels.':'Ulu Pandan Banks 3D model. Drag to orbit, right-drag to pan, scroll to zoom.');
    document.querySelector('.navigation-hint').innerHTML=view?'<span>Drag <b>look around</b></span><i></i><span>Scroll <b>lens</b></span><i></i><span>Esc <b>return</b></span>':this.navigationHTML;
    if(view){
+    $('unitHUDNote').textContent=this.renderer.state.surroundings?'*Approximate heights; camera 0.6 m outside the clicked face. Vista, Glades and the retained park are visible as approximate context. The wider city is not reconstructed.':'*Approximate heights; camera 0.6 m outside the clicked face. Full Banks estate shown. Vista, Glades and the retained park are hidden; enable Show surrounding projects to include them.';
     $('viewName').textContent='Unit perspective';$('viewSub').textContent='FIXED EXTERIOR CAMERA';
     $('unitBlock').textContent=`Block ${this.spot.block}`;
     $('unitLocation').textContent=`${this.spot.location} · Approx. level ${this.spot.level}`;

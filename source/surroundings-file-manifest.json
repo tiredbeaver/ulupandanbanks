@@ -1,0 +1,386 @@
+{
+  "README.md": {
+    "bytes": 7933,
+    "sha256": "cac942418bc563368ac16c4b37972ece3033f59fb58d5149bd19b509607f4750"
+  },
+  "assets/branding/logo-olive.svg": {
+    "bytes": 14187,
+    "sha256": "5d3ae5cf751a22d8bdbae7825b2c95b4f447ba4bd99abcdb1a7f551a112759b5"
+  },
+  "assets/branding/original-logo.webp": {
+    "bytes": 10212,
+    "sha256": "43a69dad4c80c4c286ff73abc5eb7ee4f16afcfd45fa7ae94d311bd1ed2209c5"
+  },
+  "assets/photos/photo-1.jpg": {
+    "bytes": 282251,
+    "sha256": "6f32094dfa7512a250feb8efa77814035703c9db151c2445ecc334b8452a65cc"
+  },
+  "assets/photos/photo-2.jpg": {
+    "bytes": 276497,
+    "sha256": "8fd12048008dc11a58feb90a4a4cb260b8ab2f05d321d631623385aa3defdeda"
+  },
+  "assets/photos/photo-3.jpg": {
+    "bytes": 277669,
+    "sha256": "d9df3af3545e962b4e5c2b45f0f986276c1abdcdcc98f6bfb7ce70e163f2aa41"
+  },
+  "assets/photos/photo-4.jpg": {
+    "bytes": 267156,
+    "sha256": "d8c95c7da977cf554b793ea8dc36e193d5783ee17e8485892157e8609050011b"
+  },
+  "assets/photos/photo-5.jpg": {
+    "bytes": 321508,
+    "sha256": "255e28f2896fc1bcb8b702ec4e067552ca01881c003de3572624c3ea67ac2e04"
+  },
+  "assets/photos/photo-6.jpg": {
+    "bytes": 325379,
+    "sha256": "11080d7d7d5cf0bd014eb4e6ab072f7ddcb1df19e653ed8cd784ce2964be248b"
+  },
+  "assets/plans/Ulu-Pandan-Banks-source.pdf": {
+    "bytes": 1112207,
+    "sha256": "6f2ee128da33b85c0786bfb7d1b358dee20c9b380b6956b2a8595d82537c1a18"
+  },
+  "assets/plans/Ulu-Pandan-Banks-window-reference.pdf": {
+    "bytes": 139483,
+    "sha256": "31e594dd115e55c9f7c7e95180e471d48888442e3e107a8ab78229530f2ea4e9"
+  },
+  "assets/plans/page-1.jpg": {
+    "bytes": 900203,
+    "sha256": "a613fd783ed899e2950b1d3797abf47529a142e555b3df0b233b6fdb1a93c44a"
+  },
+  "assets/plans/page-2.jpg": {
+    "bytes": 412180,
+    "sha256": "73160a9a3bfd13e3999ad57a7bd238d6a81d48e2c322e3be375525ec64e7e26c"
+  },
+  "assets/plans/page-3.jpg": {
+    "bytes": 265926,
+    "sha256": "2ed1b26349b0b11ae4a8285c92ee6f2c5adc6b13a5b9227615c0c1033fb1293e"
+  },
+  "assets/plans/plan-map.png": {
+    "bytes": 2200934,
+    "sha256": "1d23069049d0ee59c357bf521fa3d3f1d5a95a212bda83392aaafc36c8034031"
+  },
+  "assets/plans/surrounding-projects-massing.pdf": {
+    "bytes": 8147325,
+    "sha256": "37edbab5c1e813dd140989c2a6cc2ea246659717eba07b60c739b7795c51f203"
+  },
+  "assets/plans/surroundings/page-1.jpg": {
+    "bytes": 357405,
+    "sha256": "819f85283a335c6cdf6db5250c732fd51e0ab9710345f77f7f24fca682396983"
+  },
+  "assets/plans/surroundings/page-2.jpg": {
+    "bytes": 214059,
+    "sha256": "e4b1def496eba677801ec53a70db664bb8405c8bcbbf4dd01f24fc2dd07228fd"
+  },
+  "assets/plans/surroundings/page-3.jpg": {
+    "bytes": 174250,
+    "sha256": "c7c95e20cc4c652d9759f54bdd98dfbd330a65379df611a4104257ce26fd493c"
+  },
+  "assets/plans/surroundings/page-4.jpg": {
+    "bytes": 387389,
+    "sha256": "96d4702b3f454132c41d19793fea398f1c1bbdf30bd7db644bb67b02d4ba4173"
+  },
+  "assets/plans/surroundings/page-5.jpg": {
+    "bytes": 218575,
+    "sha256": "7b92beeaf455f64933fbbe7cfe4d4b25d463fd813264a6495f29ac38aa7fa07d"
+  },
+  "assets/plans/window-reference.png": {
+    "bytes": 304273,
+    "sha256": "b56ce9ebea05a47646e1e0e3afb933fdc4c9c29d259fb2487cc6f0f5fa377a3f"
+  },
+  "css/style.css": {
+    "bytes": 25693,
+    "sha256": "dfb68fd3d8eb896cf8e5aa3f29c468cd185ce2c0d8b75c9b7e250b1a1e9531ae"
+  },
+  "index.html": {
+    "bytes": 16295,
+    "sha256": "a16e69d7b65cb7b36445a0b23baec968f9ec5c52ab52cdca43b05e8cb55cd970"
+  },
+  "js/app.js": {
+    "bytes": 31915,
+    "sha256": "06df20407f2062a20cc546911b554ac1ef0b9a53db1415f5624e9156ea17af16"
+  },
+  "js/data.js": {
+    "bytes": 120583,
+    "sha256": "c98a6aebe2623902dbc00713e923f5aa27612217352f3ff541bf699bab62542b"
+  },
+  "js/engine.js": {
+    "bytes": 20848,
+    "sha256": "8e527da552870852c813b4b58bcd643595d59245a33db0552fcc733b579c3ee3"
+  },
+  "js/model.js": {
+    "bytes": 21446,
+    "sha256": "6421a210046446115853e7ea1d5745629dfc3db49150d5ae5ca7475a76f6a61b"
+  },
+  "js/picking.js": {
+    "bytes": 5688,
+    "sha256": "997136c6425523435befce568efc91978310ae3fa90498b999f3cff2fddb42b5"
+  },
+  "js/plan-texture.js": {
+    "bytes": 2934630,
+    "sha256": "1dd52c92ad2aa0c1ac014bea9a69db9575e21d0f6f6583db6ca7019d9abfdf47"
+  },
+  "js/surroundings-data.js": {
+    "bytes": 23385,
+    "sha256": "1c6555acf0e6115d7875d6d2447424975afeb81047a6c4e73403a2e98d8b7d24"
+  },
+  "js/surroundings.js": {
+    "bytes": 15914,
+    "sha256": "29102011eb80b69b823ad473c101c320400fda6117fd1baa995f53d49ef97cae"
+  },
+  "js/unit-perspective.js": {
+    "bytes": 17347,
+    "sha256": "b05d2c842c4020f4b4de3b8c30a98ec4011df2f56aa3dbcafcfc88c824e8f002"
+  },
+  "preview-banks-only.png": {
+    "bytes": 827771,
+    "sha256": "baeb6a4e4c181f211b8fd373700680d9b6ad61fd50f5d41572e89a8190f49f2c"
+  },
+  "preview-corridor.png": {
+    "bytes": 888096,
+    "sha256": "bc051b997480e2e7d6ec339fff7779520339114ae632b69995c072ade97ab613"
+  },
+  "preview-hud-desktop.png": {
+    "bytes": 22430,
+    "sha256": "2c1ce20b13279fddd0fd014717c69bf5f75a51d618d650e9b9bcfa5d1e2d1b16"
+  },
+  "preview-hud-mobile.png": {
+    "bytes": 94093,
+    "sha256": "72f3900fecff1b5f2803dcc740acabd7ab885bddc0da7172b7f17f79f4bdb1be"
+  },
+  "preview-neighbourhood-mobile.png": {
+    "bytes": 101859,
+    "sha256": "fff6c352f1a93c355c3977f34d7997e4bb0ae406d4da7dc246f896f292f42e02"
+  },
+  "preview-neighbourhood-plan.png": {
+    "bytes": 717001,
+    "sha256": "8db025e09b78a6c2a861815b5ed8e5a1176e37938ca87ee6a1bc7b768682fd1b"
+  },
+  "preview.png": {
+    "bytes": 571823,
+    "sha256": "fa0f5efe4e9b9e10e2f59d72359c39e054db1fe1c714e92a66a4aa452ca917d3"
+  },
+  "source/context-geometry-audit.json": {
+    "bytes": 102485,
+    "sha256": "1701504101f048f6c454f1f81eaf31b231ece00337e6fa8e76a96cbdb1d134ea"
+  },
+  "source/footprint-tracing-check.png": {
+    "bytes": 2207240,
+    "sha256": "e5ad4ecda743e76ae39de0a1ec9621c72fafa736f5e9ce9f9027cf500dd4a5bf"
+  },
+  "source/geometry-preservation-check.json": {
+    "bytes": 614,
+    "sha256": "06518795b7a68facfe62b5e58e152b8c279a9eef18ae77273127b6151add123f"
+  },
+  "source/glades-tracing-check.png": {
+    "bytes": 1905473,
+    "sha256": "9916395bffa58c9a2bd043ed553764a4aab1fe74bc342fe301cdf0b969d3317b"
+  },
+  "source/history/README-streamlined-HUD.md": {
+    "bytes": 30556,
+    "sha256": "5c0f12a2612cab95a3ccfe5754d32e7630163dedb95a5eac5abf6b240592db33"
+  },
+  "source/hud-mobile-lato-regression.json": {
+    "bytes": 3191,
+    "sha256": "6ba73986d4a122bf70213d5bcfda8c271896e3996a9554dc735f1b254d0f8f73"
+  },
+  "source/hud-picker-regression.txt": {
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  "source/hud-preservation-check.json": {
+    "bytes": 3717,
+    "sha256": "c64e89ac341464bccb858aa86e064c4861d797705b931af08f6e92ac4438e1fe"
+  },
+  "source/hud-tooltip-regression.txt": {
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  "source/hud-window-regression.txt": {
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  "source/mobile-lato-picker-regression.json": {
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  "source/mobile-lato-qa.json": {
+    "bytes": 4438,
+    "sha256": "e01bad62c4a7220bd5caca674f48755a6fc4ec8b1ec2305bc9166cf5c8dbf6b3"
+  },
+  "source/mobile-lato-tooltip-regression.txt": {
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  "source/mobile-lato-ui-tests.json": {
+    "bytes": 3191,
+    "sha256": "6ba73986d4a122bf70213d5bcfda8c271896e3996a9554dc735f1b254d0f8f73"
+  },
+  "source/mobile-lato-window-regression.txt": {
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  "source/model-data.json": {
+    "bytes": 278992,
+    "sha256": "9b86be59b31b0cda68c822b12f954ae7914f0b43fba872d2c543a96c3678160f"
+  },
+  "source/qa-results.json": {
+    "bytes": 1872,
+    "sha256": "dd9afae2271f1a0730a8b2ddbcef2f18d9b3fdc1750746d3f243c290510e32f4"
+  },
+  "source/streamlined-hud-picker-regression.txt": {
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  "source/streamlined-hud-qa.json": {
+    "bytes": 4607,
+    "sha256": "929e6814d082369dae119678aec98090c5acbdc287cdf148034d1dac44705b1c"
+  },
+  "source/streamlined-hud-tooltip-regression.txt": {
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  "source/streamlined-hud-ui-tests.json": {
+    "bytes": 5204,
+    "sha256": "23951047e1a125c3adec37fa7eaf7b1290a4fa1b49ad31a623946dfe5e55fbcf"
+  },
+  "source/streamlined-hud-window-regression.txt": {
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  "source/surroundings-browser-test-log.txt": {
+    "bytes": 2309,
+    "sha256": "8987104be5fbdfb2a7b8630b2664df95f74e47b40adbae037f88b31f8e8ae8ff"
+  },
+  "source/surroundings-browser-tests.json": {
+    "bytes": 4859,
+    "sha256": "07fbf6887b3ebd0d48ee8ee222c00c25dd955d4ad209ddc483db90677494d3db"
+  },
+  "source/surroundings-data.json": {
+    "bytes": 104369,
+    "sha256": "a9934b7c7ed84a58373d47bbae71febd6666d3218499692f910b2602c8562d88"
+  },
+  "source/surroundings-geometry-test-log.txt": {
+    "bytes": 1341,
+    "sha256": "f7a86976b350d55d467e20382796e97d47a7d43c089e60e4b32d1d6ec13db955"
+  },
+  "source/surroundings-geometry-tests.json": {
+    "bytes": 3067,
+    "sha256": "5103eef9e56883d667d7620599a1ccbaf8570fd28c6be061544e9e53a3622713"
+  },
+  "source/surroundings-package-check.json": {
+    "bytes": 280,
+    "sha256": "799f6509a0e26ab017f5550350eb0583670d42377ab9ed257f579365e85cff5d"
+  },
+  "source/surroundings-picker-regression.txt": {
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  "source/surroundings-preservation-check.json": {
+    "bytes": 1662,
+    "sha256": "b41bf6ae823b78ab8322eb81a36958c454cd630801c04c399241c1d3779013ba"
+  },
+  "source/surroundings-qa.json": {
+    "bytes": 1384,
+    "sha256": "a898b1fedfee96337f47153c7be649fe7f74944e0ee5f1fe1cb4bc1bceda1b28"
+  },
+  "source/surroundings-registration-check.json": {
+    "bytes": 203,
+    "sha256": "b202d54a25c9d05f70234ebd84f03408af9aeb7341c459adfe97ebd2437536e1"
+  },
+  "source/surroundings-tooltip-regression.txt": {
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  "source/surroundings-window-regression.txt": {
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  "source/sync-model-data.py": {
+    "bytes": 3113,
+    "sha256": "2a66468863ff6be62268597cc8ac627fa837ff0bc1188848cf9339a7c8a68022"
+  },
+  "source/sync-surroundings-data.py": {
+    "bytes": 1045,
+    "sha256": "5663d1ef987695b493c2a94b6c99bac3932c65ddf4e6d3c10d4b61ec9faf2829"
+  },
+  "source/test-mobile-lato.py": {
+    "bytes": 10611,
+    "sha256": "5bf93ffd93da5f39ddbc8a58ed568f3e26f178c11b1d8e34f3e9bcd70ed2155e"
+  },
+  "source/test-surroundings-browser.py": {
+    "bytes": 13998,
+    "sha256": "241af9264bd609d7ee6bab52e5df004502f955e60c4c63487c45cd3c77b69098"
+  },
+  "source/test-surroundings.cjs": {
+    "bytes": 6299,
+    "sha256": "44a9b11e7dd01c36f962506b837dcbe476b6f3d06b01190bfdd5c35504a81ba5"
+  },
+  "source/test-unit-hud.py": {
+    "bytes": 15975,
+    "sha256": "69ab164cdec28f34d86eaacff1c24a2603c2ec6b67bdabb47de838969d2f3b98"
+  },
+  "source/test-unit-picker.cjs": {
+    "bytes": 2711,
+    "sha256": "96e331664e92f2c5b5b01251b1a0df04dc762c6c46c006bbc08c5002a49fa02a"
+  },
+  "source/test-unit-tooltip.cjs": {
+    "bytes": 9508,
+    "sha256": "584c2f4c3bc07b1d64d5fe51ab6d68865bb7381c50025245ec90aacaeb7d750f"
+  },
+  "source/test-window-layout.cjs": {
+    "bytes": 4924,
+    "sha256": "29835d02a134a292e30d48e1d4573719b4114dfbcf7cd262e04468c4bf262ea5"
+  },
+  "source/tooltip-picker-regression.json": {
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  "source/tooltip-window-regression.txt": {
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  "source/unit-hud-qa.json": {
+    "bytes": 1730,
+    "sha256": "7713a16101888cc5c472ecc0d2eaa468f2c559c5be1e6f52b31385ea6ac0840b"
+  },
+  "source/unit-hud-ui-tests.json": {
+    "bytes": 4243,
+    "sha256": "96fa134fb4a547c42105827b4c151b97dac50c62d7904ec09a6663ef8c68b2a2"
+  },
+  "source/unit-perspective-qa.json": {
+    "bytes": 6357,
+    "sha256": "ac634507ecedeec7b6d4c3c97aa6d881d68ab7394567833dce642dc142119afc"
+  },
+  "source/unit-tooltip-geometry-tests.json": {
+    "bytes": 2662,
+    "sha256": "8408bb104b8871330e1402385976ac3db3ae1134aefb71fb32b57b765a0c67de"
+  },
+  "source/unit-tooltip-qa.json": {
+    "bytes": 1858,
+    "sha256": "84045355f3cecf951bfe4e87fd733e5ee338ea60ef880414cb14c837a42ecc79"
+  },
+  "source/vista-tracing-check.png": {
+    "bytes": 834783,
+    "sha256": "80933a169dda5db33d1990b715eb937ca91ed23bcf1d4017bdf7fa2ea9e44e16"
+  },
+  "source/window-correction-qa.json": {
+    "bytes": 6844,
+    "sha256": "22b2df0fa6dd3d46c41b96948b4b263cd12ed17c221b8ff54ac9ebe147266ed6"
+  },
+  "source/window-geometry-tests.json": {
+    "bytes": 2602,
+    "sha256": "53fbbe58d7c9a3a81bec720752a937cc4e537bdf19fd076824e3f689db25579f"
+  },
+  "source/window-layout-summary.json": {
+    "bytes": 5776,
+    "sha256": "a48989d43c4f30105be15f7c3ae50efa213f9001d791757359fac5cd71ddd139"
+  },
+  "source/window-reference-trace.json": {
+    "bytes": 19615,
+    "sha256": "be1a06dfd3d686769de82ecd373fa6fdbaf16e84dc122f246dd561d24df2cd39"
+  },
+  "start-local-server.py": {
+    "bytes": 971,
+    "sha256": "ae68135532cc60f802ffa61eaa770fa872d74fa8979af78cb1ec6ede0990b863"
+  }
+}

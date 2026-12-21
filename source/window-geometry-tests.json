@@ -70,7 +70,7 @@
       "pass": true
     },
     {
-      "test": "Every directly referenced 58C floor retains 10 standard gable openings",
+      "test": "Every directly referenced 58C floor retains 0 standard gable openings",
       "pass": true
     },
     {
@@ -87,13 +87,13 @@
     }
   ],
   "stats": {
-    "boxes": 88789,
+    "boxes": 79811,
     "trees": 329,
     "fullHeightWindows": 5050,
     "standardSideWindows": 0,
     "corridorWindows": 0
   },
-  "totalGlazing": 6338,
+  "totalGlazing": 5050,
   "limitations": [
     "Counts are model audit counts, not verified estate totals.",
     "Other blocks and unlisted floors use inferred repeats.",

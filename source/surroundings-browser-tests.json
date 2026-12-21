@@ -1,0 +1,205 @@
+{
+  "method": "Chromium 144, real WebGL2 via SwiftShader under Xvfb; files served from local package; external fonts blocked for deterministic offline testing",
+  "tests": [
+    {
+      "test": "Full viewer starts with real WebGL",
+      "pass": true
+    },
+    {
+      "test": "Context checkbox and renderer both start off",
+      "pass": true
+    },
+    {
+      "test": "Context labels are initially hidden",
+      "pass": true
+    },
+    {
+      "test": "Only seven Banks blocks are offered for inspection",
+      "pass": true
+    },
+    {
+      "test": "Fit all projects is disabled while hidden",
+      "pass": true
+    },
+    {
+      "test": "Original window corrections remain",
+      "pass": true
+    },
+    {
+      "test": "Olive logo and Lato styling are retained",
+      "pass": true
+    },
+    {
+      "test": "Sidebar toggle enables context",
+      "pass": true
+    },
+    {
+      "test": "Fit all becomes available",
+      "pass": true
+    },
+    {
+      "test": "Neighbourhood preset frames context",
+      "pass": true
+    },
+    {
+      "test": "Neighbouring labels are non-interactive DIVs",
+      "pass": true
+    },
+    {
+      "test": "All five context-block labels fit in the overview",
+      "pass": true
+    },
+    {
+      "test": "Context source tab exposes all five supplied PDF pages",
+      "pass": true
+    },
+    {
+      "test": "Context source tab discloses approximate registration",
+      "pass": true
+    },
+    {
+      "test": "Real screen ray reaches a context fa\u00e7ade",
+      "pass": true,
+      "sample": {
+        "x": 631,
+        "y": 492,
+        "block": 101
+      }
+    },
+    {
+      "test": "Hover over context says context only and no unit number",
+      "pass": true
+    },
+    {
+      "test": "Clicking context cannot enter a unit view",
+      "pass": true
+    },
+    {
+      "test": "A real Banks #315 window remains pickable with context",
+      "pass": true
+    },
+    {
+      "test": "Banks hover tooltip still identifies #315",
+      "pass": true
+    },
+    {
+      "test": "Banks click enters the fixed-eye unit view",
+      "pass": true
+    },
+    {
+      "test": "Enabled context stays visible in the unit view",
+      "pass": true
+    },
+    {
+      "test": "Streamlined HUD still merges approximate level into unitLocation",
+      "pass": true
+    },
+    {
+      "test": "HUD minimises without changing the camera",
+      "pass": true
+    },
+    {
+      "test": "HUD restores without changing the camera",
+      "pass": true
+    },
+    {
+      "test": "Context can be hidden in a unit view without moving the eye",
+      "pass": true
+    },
+    {
+      "test": "Unit note warns that context is hidden",
+      "pass": true
+    },
+    {
+      "test": "Context can be re-enabled without moving the eye",
+      "pass": true
+    },
+    {
+      "test": "PNG export works with context included",
+      "pass": true
+    },
+    {
+      "test": "Exit preserves the chosen context visibility",
+      "pass": true
+    },
+    {
+      "test": "Context is also non-selectable in normal estate mode",
+      "pass": true
+    },
+    {
+      "test": "Banks isolation does not turn off context",
+      "pass": true
+    },
+    {
+      "test": "Banks height cut leaves context enabled",
+      "pass": true
+    },
+    {
+      "test": "Reset returns to Banks-only default",
+      "pass": true
+    },
+    {
+      "test": "No pending WebGL errors",
+      "pass": true
+    },
+    {
+      "test": "Full viewer starts with real WebGL",
+      "pass": true
+    },
+    {
+      "test": "Mobile can enable and frame the contextual projects",
+      "pass": true
+    },
+    {
+      "test": "Mobile page has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "test": "Mobile fit-all keeps every context wing inside the depth range",
+      "pass": true
+    },
+    {
+      "test": "Mobile far plane extends beyond the full neighbourhood",
+      "pass": true
+    },
+    {
+      "test": "Mobile canvas contains visible model detail, not a fogged-out board",
+      "pass": true,
+      "sample": {
+        "darkPixels": 74452,
+        "fogOffset": 319.22534883720937,
+        "distance": 969.2253488372094,
+        "farPlane": 2069.2253488372094,
+        "canvas": [
+          430,
+          867
+        ],
+        "gl": 0
+      }
+    },
+    {
+      "test": "Mobile zoom-out increases distance instead of clamping inward",
+      "pass": true
+    },
+    {
+      "test": "Existing mobile unit-perspective notice still appears",
+      "pass": true
+    },
+    {
+      "test": "Mobile notice dismissal retains picking mode and context",
+      "pass": true
+    },
+    {
+      "test": "Mobile WebGL has no pending errors",
+      "pass": true
+    },
+    {
+      "test": "No uncaught JavaScript errors or missing local files",
+      "pass": true,
+      "errors": [],
+      "missing": []
+    }
+  ],
+  "errors": [],
+  "missingFiles": []
+}

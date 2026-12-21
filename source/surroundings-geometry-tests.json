@@ -1,0 +1,116 @@
+{
+  "version": "1.0-surrounding-massing",
+  "passed": 25,
+  "tests": [
+    {
+      "test": "Surroundings default to hidden in data and renderer",
+      "pass": true
+    },
+    {
+      "test": "Banks instances remain byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "Banks static geometry remains byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "Banks window and unit schedules remain unchanged",
+      "pass": true
+    },
+    {
+      "test": "No new selectable bounds were introduced",
+      "pass": true
+    },
+    {
+      "test": "Five context blocks in two projects",
+      "pass": true
+    },
+    {
+      "test": "23 traced context wings cover 44 flat stacks",
+      "pass": true
+    },
+    {
+      "test": "Vista storeys: 64A 45, 65A 34, 65B 45",
+      "pass": true
+    },
+    {
+      "test": "Glades contains 34/43-storey stepped wings in both blocks",
+      "pass": true
+    },
+    {
+      "test": "Context sky terraces follow levels 18 / 35, not Banks 17 / 34",
+      "pass": true
+    },
+    {
+      "test": "Source unit schedules reconcile to 890 Vista flats and 732 Glades flats",
+      "pass": true
+    },
+    {
+      "test": "Vista carpark 61 has five levels; Glades carpark 55 has four",
+      "pass": true
+    },
+    {
+      "test": "Core accents use red for Vista and green for Glades",
+      "pass": true
+    },
+    {
+      "test": "Vista is west of Banks; Glades is east",
+      "pass": true
+    },
+    {
+      "test": "Retained park is a separate planted context feature",
+      "pass": true
+    },
+    {
+      "test": "Every appended instance is tagged as context",
+      "pass": true
+    },
+    {
+      "test": "Every appended triangle is tagged as context",
+      "pass": true
+    },
+    {
+      "test": "All geometry values are finite",
+      "pass": true
+    },
+    {
+      "test": "Context labels are non-interactive, not block / stack controls",
+      "pass": true
+    },
+    {
+      "test": "Re-adding context is idempotent",
+      "pass": true
+    },
+    {
+      "test": "All 23 context wings can obstruct rays when shown",
+      "pass": true,
+      "sampledWings": 23
+    },
+    {
+      "test": "Hidden context never obstructs a ray",
+      "pass": true
+    },
+    {
+      "test": "Context remains uncut and visible during Banks isolation",
+      "pass": true
+    },
+    {
+      "test": "UnitPerspective.valid rejects every context surface",
+      "pass": true
+    },
+    {
+      "test": "Banks vertical faces remain valid",
+      "pass": true
+    }
+  ],
+  "stats": {
+    "contextInstances": 55873,
+    "contextTriangles": 12280,
+    "contextTrees": 499
+  },
+  "limitations": [
+    "Non-interactive contextual massing. Footprints and storey distributions are source-derived. Horizontal registration between independently drawn brochures is approximate, not surveyed. Red/green core accents follow the user brief. Typical storeys use the existing Banks 3.0m assumption.",
+    "Plan boundaries and street geometry do not join exactly; connecting road/landscape transitions are schematic."
+  ]
+}

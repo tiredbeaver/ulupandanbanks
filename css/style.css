@@ -45,3 +45,6 @@ button,input,select,textarea,dialog{font-family:var(--font-sans)}
  .unit-hud.is-minimised .unit-hud-toggle{flex-basis:44px}
  .unit-hud.is-minimised .unit-exit{min-height:44px}
 }
+
+/* Optional neighbourhood context: no interactive labels or unit targets. */
+.surroundings-status{font-size:10px;color:#687e63;line-height:1.5;margin:8px 0 10px}.context-key{display:flex;gap:16px;font-size:9px;color:#7b8277}.context-key span{display:flex;align-items:center;gap:5px}.context-key i{display:inline-block;width:4px;height:13px;border-radius:1px}.context-key .vista{background:#a35442}.context-key .glades{background:#42745b}.context-note{font-size:9px;color:#8a917e;line-height:1.65;margin:10px 0}.context-actions{display:flex;align-items:center;gap:14px}.context-actions .button{font-size:10px;padding:8px 10px}.model-label.context{pointer-events:none;font-weight:400;font-size:8px;letter-spacing:.5px;background:rgba(248,247,236,.92);color:#5e6556;border-color:#b1b99d}.model-label.context:after{border-color:#b1b99d}.source-tabs{overflow-x:auto;scrollbar-width:thin}.source-tabs button{flex-shrink:0}.source-context-table{font-size:10px}.source-context-table td:first-child{white-space:nowrap}

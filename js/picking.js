@@ -23,9 +23,9 @@
   if(v< -1e-7||u+v>1.0000001)return Infinity;
   const t=V.dot(e2,q)*inv;return t>1e-5?t:Infinity;
  }
- function visible(item,s){return !(s.isolate&&item.block&&item.block!==s.isolate)&&
+ function visible(item,s){return !(item.block>=100&&!s.surroundings)&&!(s.isolate&&item.block>0&&item.block<100&&item.block!==s.isolate)&&
    !(item.cat===8&&!s.trees)&&!((item.cat===10||item.cat===13)&&!s.amenities)&&
-   !(item.cat===7&&!s.roof)&&!(item.cat===12&&!s.plan)&&item.lo[1]<=s.clip+1e-6;}
+   !(item.cat===7&&!s.roof)&&!(item.cat===12&&!s.plan)&&(item.block>=100||item.lo[1]<=s.clip+1e-6);}
  class GeometryPicker{
   constructor(scene){
    const start=performance.now();this.items=[];this.primitives={};
@@ -57,7 +57,7 @@
    let best=null;
    const accept=(t,n)=>{
     if(t<minDistance||t>=limit||!Number.isFinite(t))return;
-    const point=V.add(ray.origin,V.mul(ray.direction,t));if(point[1]>state.clip+1e-6)return;
+    const point=V.add(ray.origin,V.mul(ray.direction,t));if(item.block<100&&point[1]>state.clip+1e-6)return;
     if(best&&t>=best.distance)return;
     // Surfaces are double-sided in the renderer. Use the normal facing the viewer.
     let normal=V.norm(n);if(V.dot(normal,ray.direction)>0)normal=V.mul(normal,-1);
