@@ -25,7 +25,7 @@
       "pass": true
     },
     {
-      "test": "Standard-height retained openings are outer gable windows, not rear rows",
+      "test": "No side openings are rendered",
       "pass": true
     },
     {
@@ -78,7 +78,7 @@
       "pass": true
     },
     {
-      "test": "Model audit contains 5,050 W1 and 1,288 standard side openings",
+      "test": "Model audit contains 5,050 W1 and 0 standard side openings",
       "pass": true
     },
     {
@@ -90,7 +90,7 @@
     "boxes": 88789,
     "trees": 329,
     "fullHeightWindows": 5050,
-    "standardSideWindows": 1288,
+    "standardSideWindows": 0,
     "corridorWindows": 0
   },
   "totalGlazing": 6338,

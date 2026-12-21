@@ -12,7 +12,7 @@ check('W1 group counts follow the 4-room / 3-room reference templates',data.pair
 check('Block 58C has 38 W1 groups in its complete typical-floor layout',data.pairs.filter(p=>p.block==='58C').reduce((n,p)=>n+p.windows.filter(o=>o.kind==='W1').length,0)===38);
 check('All listed reference floors are explicit',JSON.stringify(data.windowReference.floors)===JSON.stringify([10,14,19,23,27,31]));
 check('No W1 opening faces a common corridor',data.pairs.every(p=>p.windows.filter(o=>o.kind==='W1').every(o=>dot(o.normal,p.outward)>.60)));
-check('Standard-height retained openings are outer gable windows, not rear rows',data.pairs.every(p=>p.windows.filter(o=>o.kind==='standard').every(o=>Math.abs(dot(o.normal,p.outward))<.2&&o.face==='outer gable')));
+check('No side openings are rendered',data.pairs.every(p=>p.windows.filter(o=>o.kind==='standard').length===0));
 check('W1 openings retain the source approximate 0.30m parapet',data.pairs.every(p=>p.windows.filter(o=>o.kind==='W1').every(o=>o.sill===.3)));
 check('Opening IDs are unique',(()=>{let a=data.pairs.flatMap(p=>p.windows.map(o=>o.id));return new Set(a).size===a.length})());
 check('Every opening belongs to a unit in its paired wing',data.pairs.every(p=>p.windows.every(o=>p.units.includes(o.unit))));
@@ -27,9 +27,9 @@ check('Every generated glazing instance is linked to a scheduled opening',(()=>{
 check('No residential glazing appears on the sky-terrace levels',audit.every(o=>o.level!==17&&o.level!==34));
 check('Per-block first-residential and roof schedules are respected',audit.every(o=>{let p=data.pairs.find(p=>p.block===o.block&&p.units.join('/')===o.pair);return o.level>=p.firstResidential&&o.level<=p.storeys}));
 check('Every directly referenced 58C floor contains 38 W1 openings',data.windowReference.floors.every(level=>audit.filter(o=>o.block==='58C'&&o.level===level&&o.kind==='W1').length===38));
-check('Every directly referenced 58C floor retains 10 standard gable openings',data.windowReference.floors.every(level=>audit.filter(o=>o.block==='58C'&&o.level===level&&o.kind==='standard').length===10));
+check('Every directly referenced 58C floor retains 0 standard gable openings',data.windowReference.floors.every(level=>audit.filter(o=>o.block==='58C'&&o.level===level&&o.kind==='standard').length===0));
 check('Inferred repeats are not presented as fully surveyed openings',data.pairs.filter(p=>p.block!=='58C').every(p=>p.windows.every(o=>o.sourceStatus.includes('inferred'))));
-check('Model audit contains 5,050 W1 and 1,288 standard side openings',scene.stats.fullHeightWindows===5050&&scene.stats.standardSideWindows===1288);
+check('Model audit contains 5,050 W1 and 0 standard side openings',scene.stats.fullHeightWindows===5050&&scene.stats.standardSideWindows===0);
 check('All corridor-facing glazing has been removed',scene.stats.corridorWindows===0);
 const report={tests:results,stats:scene.stats,totalGlazing:audit.length,limitations:['Counts are model audit counts, not verified estate totals.','Other blocks and unlisted floors use inferred repeats.','The pre-existing footprint and assumed heights limit positional precision.']};
 if(process.argv.includes('--write'))fs.writeFileSync(path.join(root,'source/window-geometry-tests.json'),JSON.stringify(report,null,2));

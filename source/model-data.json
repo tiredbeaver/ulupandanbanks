@@ -1,6 +1,6 @@
 {
   "title": "Ulu Pandan Banks",
-  "version": "3.0-window-plan-correction",
+  "version": "3.1-no-side-windows",
   "source": "Six user-supplied model photographs and Ulu Pandan Banks medium.pdf (3 pages); Ulu Pandan Banks window reference.pdf (1 page, printed page 80); supplied logo.",
   "map": {
     "width": 1280,
@@ -15,7 +15,7 @@
     "typicalFloorHeight": 3.0,
     "groundFloorHeight": 4.2,
     "datum": "Common flat datum; terrain levels not supplied",
-    "facade": "Full-height window groups follow the supplied Block 58C floor-plan topology. No residential glazing is generated on corridor-facing faces. Other blocks/floors use inferred repeated 3-/4-room layouts; dimensions are schematic.",
+    "facade": "Only explicit outward W1 full-height window groups are generated. No residential glazing is generated on corridor-facing faces or side gables. The previously rendered squarish side windows are removed and treated as solid wall per user correction. Other blocks/floors use inferred repeated 3-/4-room layouts; dimensions are schematic.",
     "core": "Common-core positions traced from plan; lift/stair shaft allocation and internal equipment inferred."
   },
   "blocks": {
@@ -661,60 +661,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58A-275-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 275,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            98.8384,
-            239.2632
-          ],
-          "tangent": [
-            0.0424215,
-            -0.9990998
-          ],
-          "normal": [
-            -0.9990998,
-            -0.0424215
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            24
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58A-273-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 273,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            186.0432,
-            242.5976
-          ],
-          "tangent": [
-            -0.0424689,
-            0.9990978
-          ],
-          "normal": [
-            0.9990978,
-            0.0424689
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            12
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -1082,60 +1028,6 @@
             9
           ],
           "templateIndex": 7,
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58A-277-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 277,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            101.4616,
-            171.1668
-          ],
-          "tangent": [
-            0.0432109,
-            -0.999066
-          ],
-          "normal": [
-            -0.999066,
-            -0.0432109
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            27
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58A-279-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 279,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            189.042,
-            174.7412
-          ],
-          "tangent": [
-            -0.0437856,
-            0.999041
-          ],
-          "normal": [
-            0.999041,
-            0.0437856
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            10
-          ],
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
         }
@@ -1511,60 +1403,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58A-281-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 281,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            232.0556,
-            187.4816
-          ],
-          "tangent": [
-            0.4122142,
-            -0.911087
-          ],
-          "normal": [
-            -0.911087,
-            -0.4122142
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            0
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58A-283-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 283,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            312.0428,
-            223.5128
-          ],
-          "tangent": [
-            -0.4122313,
-            0.9110792
-          ],
-          "normal": [
-            0.9110792,
-            0.4122313
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            12
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -1840,60 +1678,6 @@
             11
           ],
           "templateIndex": 4,
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58A-287-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 287,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            224.6228,
-            256.1128
-          ],
-          "tangent": [
-            0.4138402,
-            -0.9103495
-          ],
-          "normal": [
-            -0.9103495,
-            -0.4138402
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            18
-          ],
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58A-285-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 285,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            284.4904,
-            283.4696
-          ],
-          "tangent": [
-            -0.3192144,
-            0.9476825
-          ],
-          "normal": [
-            0.9476825,
-            0.3192144
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            10
-          ],
           "referenceGroup": "317-319",
           "sourceStatus": "inferred repeated layout"
         }
@@ -2269,60 +2053,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58B-289-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 289,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            442.974,
-            275.6168
-          ],
-          "tangent": [
-            -0.1858495,
-            -0.9825782
-          ],
-          "normal": [
-            -0.9825782,
-            0.1858495
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            27
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58B-291-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 291,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            530.1712,
-            258.8844
-          ],
-          "tangent": [
-            0.1851195,
-            0.982716
-          ],
-          "normal": [
-            0.982716,
-            -0.1851195
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            10
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -2696,60 +2426,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58B-295-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 295,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            455.232,
-            342.708
-          ],
-          "tangent": [
-            -0.1871121,
-            -0.9823386
-          ],
-          "normal": [
-            -0.9823386,
-            0.1871121
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            25
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58B-293-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 293,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            542.2396,
-            326.746
-          ],
-          "tangent": [
-            0.1875224,
-            0.9822603
-          ],
-          "normal": [
-            0.9822603,
-            -0.1875224
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            12
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -3117,60 +2793,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58B-299-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 299,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            323.4392,
-            302.7172
-          ],
-          "tangent": [
-            0.3641876,
-            -0.9313256
-          ],
-          "normal": [
-            -0.9313256,
-            -0.3641876
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            24
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58B-297-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 297,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            404.9696,
-            334.5336
-          ],
-          "tangent": [
-            -0.3646588,
-            0.9311412
-          ],
-          "normal": [
-            0.9311412,
-            0.3646588
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            12
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -3452,60 +3074,6 @@
             7
           ],
           "templateIndex": 5,
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58B-301-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 301,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            348.128,
-            241.8652
-          ],
-          "tangent": [
-            0.3589791,
-            -0.9333456
-          ],
-          "normal": [
-            -0.9333456,
-            -0.3589791
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            0
-          ],
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "58B-303-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 303,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            409.8372,
-            265.8744
-          ],
-          "tangent": [
-            -0.3590739,
-            0.9333091
-          ],
-          "normal": [
-            0.9333091,
-            0.3590739
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            8
-          ],
           "referenceGroup": "317-319",
           "sourceStatus": "inferred repeated layout"
         }
@@ -3881,60 +3449,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57B-223-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 223,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            580.454,
-            396.4604
-          ],
-          "tangent": [
-            0.0788793,
-            -0.9968842
-          ],
-          "normal": [
-            -0.9968842,
-            -0.0788793
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            26
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57B-221-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 221,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            668.0616,
-            402.5792
-          ],
-          "tangent": [
-            -0.078324,
-            0.996928
-          ],
-          "normal": [
-            0.996928,
-            0.078324
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            12
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -4308,60 +3822,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57B-225-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 225,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            585.4528,
-            328.6612
-          ],
-          "tangent": [
-            0.0699621,
-            -0.9975496
-          ],
-          "normal": [
-            -0.9975496,
-            -0.0699621
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            7
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57B-227-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 227,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            672.5592,
-            335.3324
-          ],
-          "tangent": [
-            -0.0702588,
-            0.9975288
-          ],
-          "normal": [
-            0.9975288,
-            0.0702588
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            19
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -4731,60 +4191,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57B-229-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 229,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            719.6752,
-            355.8672
-          ],
-          "tangent": [
-            0.5925175,
-            -0.8055576
-          ],
-          "normal": [
-            -0.8055576,
-            -0.5925175
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            0
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57B-231-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 231,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            790.4116,
-            408.0152
-          ],
-          "tangent": [
-            -0.5923485,
-            0.8056819
-          ],
-          "normal": [
-            0.8056819,
-            0.5923485
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            13
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -5064,60 +4470,6 @@
             12
           ],
           "templateIndex": 4,
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57B-235-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 235,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            697.1424,
-            421.9284
-          ],
-          "tangent": [
-            0.5925427,
-            -0.805539
-          ],
-          "normal": [
-            -0.805539,
-            -0.5925427
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            19
-          ],
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57B-233-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 233,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            751.438,
-            460.5472
-          ],
-          "tangent": [
-            -0.5925336,
-            0.8055457
-          ],
-          "normal": [
-            0.8055457,
-            0.5925336
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            11
-          ],
           "referenceGroup": "317-319",
           "sourceStatus": "inferred repeated layout"
         }
@@ -5483,60 +4835,6 @@
             9
           ],
           "templateIndex": 7,
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57C-237-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 237,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            896.4476,
-            471.41
-          ],
-          "tangent": [
-            -0.0476382,
-            -0.9988647
-          ],
-          "normal": [
-            -0.9988647,
-            0.0476382
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            26
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57C-239-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 239,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            984.5476,
-            467.4116
-          ],
-          "tangent": [
-            0.0479325,
-            0.9988506
-          ],
-          "normal": [
-            0.9988506,
-            -0.0479325
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            10
-          ],
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
         }
@@ -5906,60 +5204,6 @@
             13
           ],
           "templateIndex": 7,
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57C-243-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 243,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            899.9588,
-            539.628
-          ],
-          "tangent": [
-            -0.0495792,
-            -0.9987702
-          ],
-          "normal": [
-            -0.9987702,
-            0.0495792
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            24
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57C-241-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 241,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            987.5532,
-            535.484
-          ],
-          "tangent": [
-            0.0499376,
-            0.9987523
-          ],
-          "normal": [
-            0.9987523,
-            -0.0499376
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            12
-          ],
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
         }
@@ -6343,33 +5587,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57C-245-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 245,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            851.1704,
-            524.5552
-          ],
-          "tangent": [
-            -0.4888467,
-            0.8723697
-          ],
-          "normal": [
-            0.8723697,
-            0.4888467
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            19
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -6645,60 +5862,6 @@
             7
           ],
           "templateIndex": 5,
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57C-249-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 249,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            807.196,
-            425.3024
-          ],
-          "tangent": [
-            0.4893112,
-            -0.8721093
-          ],
-          "normal": [
-            -0.8721093,
-            -0.4893112
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            0
-          ],
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57C-251-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 251,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            864.5144,
-            456.1856
-          ],
-          "tangent": [
-            -0.4892155,
-            0.872163
-          ],
-          "normal": [
-            0.872163,
-            0.4892155
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            8
-          ],
           "referenceGroup": "317-319",
           "sourceStatus": "inferred repeated layout"
         }
@@ -7050,60 +6213,6 @@
           "templateIndex": 5,
           "referenceGroup": "305-307",
           "sourceStatus": "58C plan topology"
-        },
-        {
-          "id": "58C-307-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 307,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            197.384,
-            402.0408
-          ],
-          "tangent": [
-            0.768281,
-            -0.6401128
-          ],
-          "normal": [
-            -0.6401128,
-            -0.768281
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            23
-          ],
-          "referenceGroup": "305-307",
-          "sourceStatus": "58C plan topology; dimensions inferred"
-        },
-        {
-          "id": "58C-305-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 305,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            246.0156,
-            467.062
-          ],
-          "tangent": [
-            -0.7682213,
-            0.6401844
-          ],
-          "normal": [
-            0.6401844,
-            0.7682213
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            14
-          ],
-          "referenceGroup": "305-307",
-          "sourceStatus": "58C plan topology; dimensions inferred"
         }
       ],
       "windowTemplate": "305-307"
@@ -7495,60 +6604,6 @@
           "templateIndex": 7,
           "referenceGroup": "309-311",
           "sourceStatus": "58C plan topology"
-        },
-        {
-          "id": "58C-309-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 309,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            248.574,
-            360.0604
-          ],
-          "tangent": [
-            0.7651173,
-            -0.6438909
-          ],
-          "normal": [
-            -0.6438909,
-            -0.7651173
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            31
-          ],
-          "referenceGroup": "309-311",
-          "sourceStatus": "58C plan topology; dimensions inferred"
-        },
-        {
-          "id": "58C-311-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 311,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            305.3272,
-            417.6708
-          ],
-          "tangent": [
-            -0.764956,
-            0.6440826
-          ],
-          "normal": [
-            0.6440826,
-            0.764956
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            15
-          ],
-          "referenceGroup": "309-311",
-          "sourceStatus": "58C plan topology; dimensions inferred"
         }
       ],
       "windowTemplate": "309-311"
@@ -7918,60 +6973,6 @@
           "templateIndex": 7,
           "referenceGroup": "313-315",
           "sourceStatus": "58C plan topology"
-        },
-        {
-          "id": "58C-313-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 313,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            364.9488,
-            444.4916
-          ],
-          "tangent": [
-            -0.0424825,
-            -0.9990972
-          ],
-          "normal": [
-            -0.9990972,
-            0.0424825
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            27
-          ],
-          "referenceGroup": "313-315",
-          "sourceStatus": "58C plan topology; dimensions inferred"
-        },
-        {
-          "id": "58C-315-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 315,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            453.064,
-            441.8236
-          ],
-          "tangent": [
-            0.0420439,
-            0.9991158
-          ],
-          "normal": [
-            0.9991158,
-            -0.0420439
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            10
-          ],
-          "referenceGroup": "313-315",
-          "sourceStatus": "58C plan topology; dimensions inferred"
         }
       ],
       "windowTemplate": "313-315"
@@ -8259,60 +7260,6 @@
           "templateIndex": 4,
           "referenceGroup": "317-319",
           "sourceStatus": "58C plan topology"
-        },
-        {
-          "id": "58C-319-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 319,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            378.9824,
-            518.7448
-          ],
-          "tangent": [
-            -0.0429445,
-            -0.9990775
-          ],
-          "normal": [
-            -0.9990775,
-            0.0429445
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            18
-          ],
-          "referenceGroup": "317-319",
-          "sourceStatus": "58C plan topology; dimensions inferred"
-        },
-        {
-          "id": "58C-317-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 317,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            444.0576,
-            516.16
-          ],
-          "tangent": [
-            0.0423716,
-            0.9991019
-          ],
-          "normal": [
-            0.9991019,
-            -0.0423716
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            10
-          ],
-          "referenceGroup": "317-319",
-          "sourceStatus": "58C plan topology; dimensions inferred"
         }
       ],
       "windowTemplate": "317-319"
@@ -8686,60 +7633,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "58C plan topology"
-        },
-        {
-          "id": "58C-323-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 323,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            269.8928,
-            480.0784
-          ],
-          "tangent": [
-            0.4066042,
-            -0.9136044
-          ],
-          "normal": [
-            -0.9136044,
-            -0.4066042
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            26
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "58C plan topology; dimensions inferred"
-        },
-        {
-          "id": "58C-321-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 321,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            349.4144,
-            516.8604
-          ],
-          "tangent": [
-            -0.4057476,
-            0.9139852
-          ],
-          "normal": [
-            0.9139852,
-            0.4057476
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            12
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "58C plan topology; dimensions inferred"
         }
       ],
       "windowTemplate": "321-323"
@@ -9103,60 +7996,6 @@
             13
           ],
           "templateIndex": 7,
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57A-203-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 203,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            470.9496,
-            590.4688
-          ],
-          "tangent": [
-            -0.0350406,
-            -0.9993859
-          ],
-          "normal": [
-            -0.9993859,
-            0.0350406
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            23
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57A-201-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 201,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            559.0384,
-            587.2188
-          ],
-          "tangent": [
-            0.034434,
-            0.999407
-          ],
-          "normal": [
-            0.999407,
-            -0.034434
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            12
-          ],
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
         }
@@ -9536,33 +8375,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57A-207-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 207,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            556.0432,
-            511.1416
-          ],
-          "tangent": [
-            0.0258077,
-            0.9996669
-          ],
-          "normal": [
-            0.9996669,
-            -0.0258077
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            14
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -9932,60 +8744,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57A-209-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 209,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            573.8444,
-            515.2488
-          ],
-          "tangent": [
-            0.4060696,
-            -0.9138422
-          ],
-          "normal": [
-            -0.9138422,
-            -0.4060696
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            0
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57A-211-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 211,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            654.3004,
-            551.7692
-          ],
-          "tangent": [
-            -0.4062886,
-            0.9137448
-          ],
-          "normal": [
-            0.9137448,
-            0.4062886
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            13
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -10289,60 +9047,6 @@
             13
           ],
           "templateIndex": 5,
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57A-213-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 213,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            684.876,
-            579.9596
-          ],
-          "tangent": [
-            0.764669,
-            -0.6444233
-          ],
-          "normal": [
-            -0.6444233,
-            -0.764669
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            3
-          ],
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57A-215-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 215,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            724.9436,
-            625.5768
-          ],
-          "tangent": [
-            -0.7641023,
-            0.645095
-          ],
-          "normal": [
-            0.645095,
-            0.7641023
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            14
-          ],
           "referenceGroup": "317-319",
           "sourceStatus": "inferred repeated layout"
         }
@@ -10712,60 +9416,6 @@
             18
           ],
           "templateIndex": 5,
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57A-219-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 219,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            617.6864,
-            614.8188
-          ],
-          "tangent": [
-            0.7682817,
-            -0.6401119
-          ],
-          "normal": [
-            -0.6401119,
-            -0.7682817
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            0
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57A-217-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 217,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            674.8276,
-            682.2044
-          ],
-          "tangent": [
-            -0.768447,
-            0.6399134
-          ],
-          "normal": [
-            0.6399134,
-            0.768447
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            17
-          ],
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
         }
@@ -11139,60 +9789,6 @@
             14
           ],
           "templateIndex": 7,
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57D-255-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 255,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            724.9112,
-            732.0992
-          ],
-          "tangent": [
-            0.3911885,
-            -0.9203106
-          ],
-          "normal": [
-            -0.9203106,
-            -0.3911885
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            26
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57D-253-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 253,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            805.904,
-            764.9308
-          ],
-          "tangent": [
-            -0.3912615,
-            0.9202796
-          ],
-          "normal": [
-            0.9202796,
-            0.3912615
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            13
-          ],
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
         }
@@ -11580,60 +10176,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57D-257-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 257,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            756.6708,
-            656.5452
-          ],
-          "tangent": [
-            0.391191,
-            -0.9203095
-          ],
-          "normal": [
-            -0.9203095,
-            -0.391191
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            0
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57D-259-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 259,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            835.9672,
-            695.1952
-          ],
-          "tangent": [
-            -0.3920665,
-            0.9199369
-          ],
-          "normal": [
-            0.9199369,
-            0.3920665
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            12
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -12003,60 +10545,6 @@
           "templateIndex": 7,
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57D-261-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 261,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            900.542,
-            692.1696
-          ],
-          "tangent": [
-            -0.4856429,
-            -0.8741573
-          ],
-          "normal": [
-            -0.8741573,
-            0.4856429
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            23
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57D-263-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 263,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            978.6196,
-            649.7084
-          ],
-          "tangent": [
-            0.4858485,
-            0.874043
-          ],
-          "normal": [
-            0.874043,
-            -0.4858485
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            7
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
         }
       ],
       "windowTemplate": "321-323"
@@ -12340,60 +10828,6 @@
             12
           ],
           "templateIndex": 4,
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57D-267-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 267,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            946.6176,
-            752.9104
-          ],
-          "tangent": [
-            -0.4839399,
-            -0.8751013
-          ],
-          "normal": [
-            -0.8751013,
-            0.4839399
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            19
-          ],
-          "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57D-265-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 265,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            1004.4116,
-            720.5696
-          ],
-          "tangent": [
-            0.4838893,
-            0.8751292
-          ],
-          "normal": [
-            0.8751292,
-            -0.4838893
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            11
-          ],
           "referenceGroup": "317-319",
           "sourceStatus": "inferred repeated layout"
         }
@@ -12755,60 +11189,6 @@
             12
           ],
           "templateIndex": 7,
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57D-271-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 271,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            832.46,
-            769.244
-          ],
-          "tangent": [
-            -0.0527434,
-            -0.9986081
-          ],
-          "normal": [
-            -0.9986081,
-            0.0527434
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            21
-          ],
-          "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
-        },
-        {
-          "id": "57D-269-STANDARD-SIDE",
-          "kind": "standard",
-          "unit": 269,
-          "room": "main bedroom",
-          "face": "outer gable",
-          "position": [
-            920.028,
-            764.0504
-          ],
-          "tangent": [
-            0.0529006,
-            0.9985998
-          ],
-          "normal": [
-            0.9985998,
-            -0.0529006
-          ],
-          "width": 1.52,
-          "sill": 0.9,
-          "height": 1.25,
-          "edgeIndices": [
-            11
-          ],
           "referenceGroup": "321-323",
           "sourceStatus": "inferred repeated layout"
         }
@@ -16908,7 +15288,7 @@
       31
     ],
     "legend": "W1: full-height window, approximately 300 mm parapet; other windows are standard-height unless indicated.",
-    "scope": "58C shown storeys: source-based opening topology. Other floors and blocks: inferred repeated templates. Window dimensions remain schematic on the pre-existing regularised footprint."
+    "scope": "58C shown storeys: source-based W1 opening topology. Side windows have been intentionally omitted in the model per user correction, so only the outward W1 groups are rendered. Other floors and blocks: inferred repeated templates. Window dimensions remain schematic on the pre-existing regularised footprint."
   },
   "windowTemplates": {
     "source": {
@@ -16925,7 +15305,7 @@
         31
       ],
       "legend": "W1: full-height window, approximately 300 mm parapet; other windows are standard-height unless indicated.",
-      "scope": "58C shown storeys: source-based opening topology. Other floors and blocks: inferred repeated templates. Window dimensions remain schematic on the pre-existing regularised footprint."
+      "scope": "58C shown storeys: source-based W1 opening topology. Side windows omitted in model per user correction. Other floors and blocks: inferred repeated templates. Window dimensions remain schematic on the pre-existing regularised footprint."
     },
     "templates": {
       "305-307": [
@@ -17279,7 +15659,8 @@
           ],
           "room": "main bedroom"
         }
-      ]
+      ],
+      "scope": "58C shown storeys: source-based W1 opening topology. Side windows omitted in model per user correction. Other floors and blocks: inferred repeated templates. Window dimensions remain schematic on the pre-existing regularised footprint."
     },
     "placement": "Each window group is projected onto an outward face of the existing footprint; its width is clipped to the available face and separated from adjacent openings. No glazing fallback by wall length exists."
   }

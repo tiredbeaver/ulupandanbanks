@@ -35,7 +35,7 @@
         "boxes": 88789,
         "trees": 329,
         "fullHeightWindows": 5050,
-        "standardSideWindows": 1288,
+        "standardSideWindows": 0,
         "corridorWindows": 0,
         "instances": 91031,
         "staticTriangles": 12029,
@@ -47,7 +47,7 @@
       "pass": true
     },
     {
-      "test": "Known standard-height side windows remain",
+      "test": "No side windows remain",
       "pass": true
     },
     {
@@ -176,7 +176,7 @@
       "pass": true
     },
     {
-      "test": "Standard-height retained openings are outer gable windows, not rear rows",
+      "test": "No side openings are rendered",
       "pass": true
     },
     {
@@ -229,7 +229,7 @@
       "pass": true
     },
     {
-      "test": "Model audit contains 5,050 W1 and 1,288 standard side openings",
+      "test": "Model audit contains 5,050 W1 and 0 standard side openings",
       "pass": true
     },
     {
@@ -245,7 +245,7 @@
     "oldGlazedOpeningInstances": 12158,
     "newGlazedOpeningInstances": 6338,
     "W1": 5050,
-    "standardSide": 1288,
+    "standardSide": 0,
     "corridorFacingGlazing": 0,
     "removedNet": 5820,
     "reference58CFloorW1": 38

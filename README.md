@@ -20,14 +20,14 @@ When a browser or organisation restricts local-file access, serve the extracted 
 
 The newly supplied drawing is **Block 58C, 10th, 14th, 19th, 23rd, 27th and 31st storey floor plan**, printed page 80. It is not a complete elevation or every-floor drawing set.
 
-**W1 denotes a full-height window with an approximately 300 mm parapet. It does not denote every kind of window.** The legend explicitly says other windows are standard-height unless indicated otherwise. The drawing has 38 W1 groups: eight each in pairs 305/307, 309/311, 313/315 and 321/323; six in pair 317/319. Unlabelled standard-height main-bedroom side windows are also visible.
+**W1 denotes a full-height window with an approximately 300 mm parapet.** The drawing has 38 W1 groups: eight each in pairs 305/307, 309/311, 313/315 and 321/323; six in pair 317/319. In this latest correction, the previously modelled squarish side windows are removed and replaced by solid wall, following the user instruction.
 
 ### Changes made
 
 - Removed the old rule that generated glazing on both sides of a paired wing from the length of each wall. There is now **no automatic glazing fallback**.
 - Removed generic side-window repetitions and invented small aperture rows on the lift cores. Common-corridor-facing flat walls are solid, retaining appropriate slab/joint detail instead of residential windows.
 - Created explicit opening schedules for all 31 paired wings. The 58C W1 positions are traced from the vector floor-plan labels and adjacent opening symbols, normalised to each wing, and fitted to the existing regularised façade edges. The shown three-/four-room arrangements inform the inferred repeats on other blocks.
-- Retained a standard-height side opening at the outer main-bedroom gable where the footprint supports it. Two ambiguous gables (one each in 57C 245/247 and 57A 205/207) do not receive an invented replacement aperture. Those source footprints have no clear side face suitable for the repeated template.
+- Removed the previously modelled side openings at the outer main-bedroom gables. Those faces now render as solid wall throughout the estate.
 - Kept service-yard recesses, screens, air-conditioning representations and non-glazed stair louvres. These are not apartment windows. Bathroom ventilation is not established by a comprehensive measured opening schedule in this model; no generic glazed row is added to substitute for that missing detail.
 - Aligned the visible elevation frames/fins to the explicit windows instead of retaining an independent grid of apparent window frames.
 - Added **Source material → Windows**, containing the supplied drawing, its scope and legend, the five wing schedules, and links to the original PDF and editable trace.
@@ -35,7 +35,7 @@ The newly supplied drawing is **Block 58C, 10th, 14th, 19th, 23rd, 27th and 31st
 
 ### What is and is not source-verified
 
-The supplied drawing directly supports the **opening topology for the listed 58C floors** and the absence of bedroom/living-room windows on its common-corridor-facing kitchen walls. Repeating that topology on other occupied 58C floors and on other blocks is an inference. Alternative floors, exact opening widths, pane/mullion counts, standard-height window heights, internal layouts and complete ventilation schedules are not verified.
+The supplied drawing directly supports the **opening topology for the listed 58C floors** and the absence of bedroom/living-room windows on its common-corridor-facing kitchen walls. Following the latest correction, the model now uses only the outward W1 groups and treats the former side openings as solid wall. Repeating that topology on other occupied 58C floors and on other blocks is an inference. Alternative floors, exact opening widths, pane/mullion counts, internal layouts and complete ventilation schedules are not verified.
 
 The update preserves the existing site footprints and storey schedules rather than pretending that the new sheet supplies complete estate CAD. Window groups are projected onto those schematic façades and clipped to available face lengths; small deviations from the drawing remain where the original low-resolution footprint was regularised. W1 sill height follows the approximate 0.30 m note. A 2.40 m opening height below the assumed 3.0 m storey is a model assumption; the standard side-window sill/height are also assumed.
 
@@ -164,7 +164,7 @@ Coordinates in the model data are pixels of the embedded plan. The world convers
 
 ## Version-3 testing
 
-The completed revision passed **28 browser checks, 21 opening-layout/geometry checks and the 10 existing ray-picker regression checks**. Tests covered actual WebGL rendering, olive ink and transparent background, all seven selectable blocks, W1 counts on the supplied floors, removal of corridor glazing, standard side windows, the new source-reference tab and image dialog, clicking both glazing and solid walls into unit perspective, fixed-eye look-around, lens controls, PNG export, restoration of estate obstructions and prior settings, anatomy, plan overlay, height cuts and mobile layout. No uncaught JavaScript or pending WebGL errors were recorded.
+The completed revision passed **28 browser checks, 21 opening-layout/geometry checks and the 10 existing ray-picker regression checks**. Tests covered actual WebGL rendering, olive ink and transparent background, all seven selectable blocks, W1 counts on the supplied floors, removal of corridor glazing and side windows, the new source-reference tab and image dialog, clicking both glazing and solid walls into unit perspective, fixed-eye look-around, lens controls, PNG export, restoration of estate obstructions and prior settings, anatomy, plan overlay, height cuts and mobile layout. No uncaught JavaScript or pending WebGL errors were recorded.
 
 Chromium 144 / SwiftShader was run under Xvfb. The environment blocks navigation to local file URLs, so the actual packaged HTML/CSS/JS were injected into the browser and local images embedded for the tests; all packaged relative paths were separately checked. Direct-file launch, other browsers and physical touch hardware were not independently verified. The original six-photo assets, PDFs, model footprints, height schedules and unit-perspective modules were checked for preservation. See `source/window-correction-qa.json` for the full results and limitations.
 
