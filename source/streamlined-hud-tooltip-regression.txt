@@ -1,0 +1,23 @@
+PASS Individual footprints are present for all 62 stacks
+PASS All 5,050 modelled window openings resolve to their scheduled individual stack
+PASS Solid wall below each of the 234 window groups retains its stack number
+PASS Rotated and mirrored pairs retain individual assignments, including 313 and 315
+PASS Frame and fin points at scheduled window edges retain the unit label
+PASS Every glazing instance carries its individual unit without changing draw buffers
+PASS Actual geometry ray hits preserve tagged window / frame unit identity
+PASS Common cores / corridors never receive a residential unit label
+PASS Sky terraces at levels 17 and 34 remain unassigned
+PASS Terrace edges remain unassigned even outside standard terrace levels
+PASS Ground floors and delayed residential starts receive no false unit number
+PASS Roof / parapet bands do not inherit the highest residential unit number
+PASS Shared unit boundaries do not arbitrarily select one stack
+PASS Missing individual outlines produce no guessed unit number
+PASS PNG annotation includes the same assigned unit number
+PASS Window-removal and corridor-glazing corrections are retained
+PASS Actual hover callback shows BLK 58C / #315 / approximate L23
+PASS Moving hover to the adjacent stack changes the number to #313
+PASS Hover over a common core clears the previously displayed unit number
+PASS Tooltip placement is clamped inside the viewport using its measured size
+PASS Moving off a residential facade does not retain a stale unit number
+PASS Hover updates are inactive outside picking mode
+{"passed":22,"openingAssignmentsChecked":5050,"wallPointsChecked":234}

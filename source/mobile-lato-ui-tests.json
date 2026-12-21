@@ -1,0 +1,127 @@
+{
+  "method": "Chromium UI harness: actual packaged HTML/CSS/UnitPerspective, native dialogs, emulated devices and a renderer stub. No full WebGL rendering was performed.",
+  "passed": 27,
+  "total": 27,
+  "tests": [
+    {
+      "test": "Mobile advisory is initially closed",
+      "pass": true
+    },
+    {
+      "test": "No NEW badge remains beside Unit perspective",
+      "pass": true
+    },
+    {
+      "test": "All interface typography uses the Lato font stack",
+      "pass": true,
+      "mismatches": []
+    },
+    {
+      "test": "Lato web-font stylesheet is present and requests swap loading",
+      "pass": true
+    },
+    {
+      "test": "Desktop enters picking mode without the mobile notice",
+      "pass": true
+    },
+    {
+      "test": "A narrow desktop window does not trigger the mobile notice",
+      "pass": true
+    },
+    {
+      "test": "An iPhone receives the mobile notice on mode entry",
+      "pass": true
+    },
+    {
+      "test": "The popup contains the exact requested message",
+      "pass": true
+    },
+    {
+      "test": "Dialog has an accessible name and description",
+      "pass": true
+    },
+    {
+      "test": "Keyboard focus starts on OK inside the modal",
+      "pass": true
+    },
+    {
+      "test": "Popup fits the portrait mobile viewport",
+      "pass": true
+    },
+    {
+      "test": "OK dismisses the notice without leaving picking mode",
+      "pass": true
+    },
+    {
+      "test": "Closing the notice returns focus to the model canvas",
+      "pass": true
+    },
+    {
+      "test": "Choosing another spot does not show the notice again",
+      "pass": true
+    },
+    {
+      "test": "A fresh entry into the mode shows the notice again",
+      "pass": true
+    },
+    {
+      "test": "Escape dismisses the advisory and leaves picking active",
+      "pass": true
+    },
+    {
+      "test": "Exiting mode also closes an open advisory",
+      "pass": true
+    },
+    {
+      "test": "Landscape phone still receives a fitting popup",
+      "pass": true
+    },
+    {
+      "test": "Android phone device detection",
+      "pass": true
+    },
+    {
+      "test": "Android tablet device detection",
+      "pass": true
+    },
+    {
+      "test": "iPad mobile user agent device detection",
+      "pass": true
+    },
+    {
+      "test": "iPad desktop-style user agent device detection",
+      "pass": true
+    },
+    {
+      "test": "Mac laptop device detection",
+      "pass": true
+    },
+    {
+      "test": "Windows touchscreen laptop device detection",
+      "pass": true
+    },
+    {
+      "test": "Linux desktop device detection",
+      "pass": true
+    },
+    {
+      "test": "Mobile client hint is supported",
+      "pass": true
+    },
+    {
+      "test": "No uncaught JavaScript exceptions in the native-dialog UI checks",
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "fontLoadDiagnostic": {
+    "stylesheetActive": false,
+    "faces": []
+  },
+  "optionalFontRequestFailures": [],
+  "limitations": [
+    "Device checks use emulation/user-agent simulation, not physical phones.",
+    "Typography configuration is tested separately from actual remote font availability.",
+    "WebGL was unavailable in the build environment."
+  ]
+}

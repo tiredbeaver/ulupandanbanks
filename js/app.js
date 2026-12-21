@@ -110,13 +110,13 @@
  function reset(){clearSelection();$('slice').value=45;setSlice(45);setView('canal');}
  function setSlice(v){renderer.state.clip=v===45?180:model.F(v);$('sliceValue').textContent=v===45?'Full model':`Cut below level ${v}`;renderer.request(true)}
  function saveImage(){if(!renderer)return;try{renderer.render();let out=document.createElement('canvas'),scale=1;out.width=renderer.canvas.width;out.height=renderer.canvas.height;let ctx=out.getContext('2d');ctx.drawImage(renderer.canvas,0,0);let ratio=out.width/renderer.canvas.clientWidth;
-  if($('labels').checked){ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${11*ratio}px Arial`;for(let {label,el}of labelElements){if(label.kind!=='block'||el.hidden)continue;let p=renderer.project(label.position),text='BLK '+label.text,w=ctx.measureText(text).width+14*ratio,x=p.x*ratio,y=p.y*ratio-9*ratio;ctx.fillStyle='#faf7eb';ctx.fillRect(x-w/2,y-9*ratio,w,18*ratio);ctx.fillStyle='#685e49';ctx.fillText(text,x,y);}}
-  ctx.textAlign='left';ctx.font=`${11*ratio}px Arial`;
+  if($('labels').checked){ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${11*ratio}px "Lato", Arial, sans-serif`;for(let {label,el}of labelElements){if(label.kind!=='block'||el.hidden)continue;let p=renderer.project(label.position),text='BLK '+label.text,w=ctx.measureText(text).width+14*ratio,x=p.x*ratio,y=p.y*ratio-9*ratio;ctx.fillStyle='#faf7eb';ctx.fillRect(x-w/2,y-9*ratio,w,18*ratio);ctx.fillStyle='#685e49';ctx.fillText(text,x,y);}}
+  ctx.textAlign='left';ctx.font=`${11*ratio}px "Lato", Arial, sans-serif`;
   const unitCaption=unitMode.exportCaption();
   if(unitCaption){
    const width=Math.min(out.width-28*ratio,660*ratio);ctx.fillStyle='rgba(241,244,232,.96)';ctx.fillRect(14*ratio,out.height-76*ratio,width,60*ratio);ctx.fillStyle='#385c45';
    ctx.fillText('ULU PANDAN BANKS / UNIT PERSPECTIVE',24*ratio,out.height-59*ratio,width-20*ratio);ctx.fillText(unitCaption,24*ratio,out.height-42*ratio,width-20*ratio);
-   ctx.font=`${9*ratio}px Arial`;ctx.fillText('Exterior model camera; approximate height. Surroundings beyond this model are not reconstructed.',24*ratio,out.height-26*ratio,width-20*ratio);
+   ctx.font=`${9*ratio}px "Lato", Arial, sans-serif`;ctx.fillText('Exterior model camera; approximate height. Surroundings beyond this model are not reconstructed.',24*ratio,out.height-26*ratio,width-20*ratio);
   }else{ctx.fillStyle='rgba(241,244,232,.92)';ctx.fillRect(18*ratio,out.height-50*ratio,370*ratio,30*ratio);ctx.fillStyle='#65765b';ctx.fillText('ULU PANDAN BANKS  /  Source-based reconstruction',29*ratio,out.height-34*ratio);}
   out.toBlob(blob=>{if(!blob){toast('Image export was not available.');return}let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=unitMode.phase==='view'?`ulu-pandan-banks-unit-view-${unitMode.spot.block}-L${unitMode.spot.level}.png`:`ulu-pandan-banks-${selected||'precinct'}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Model image saved.');},'image/png');}catch(e){toast('Image export failed: '+e.message)}}
  function boot(){try{

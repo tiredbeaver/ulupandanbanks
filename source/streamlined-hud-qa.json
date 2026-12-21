@@ -1,0 +1,138 @@
+{
+  "update": "Merged approximate level into unitLocation; removed unitSurface from the HUD.",
+  "changes": [
+    "Removed separate unitLevel badge and its unused CSS.",
+    "Appended Approx. level N to the existing unitLocation text.",
+    "Removed unitSurface markup, text assignment and unused CSS.",
+    "Adjusted location spacing and wrapping for the shorter HUD."
+  ],
+  "uiChecks": {
+    "passed": 46,
+    "total": 46,
+    "report": "streamlined-hud-ui-tests.json"
+  },
+  "nodeChecks": {
+    "windowLayout": 21,
+    "rayPicker": 10,
+    "unitTooltip": 22
+  },
+  "syntax": "All eight production JavaScript files passed node --check.",
+  "preservation": [
+    {
+      "path": "js/data.js",
+      "sha256": "c98a6aebe2623902dbc00713e923f5aa27612217352f3ff541bf699bab62542b",
+      "unchanged": true
+    },
+    {
+      "path": "js/engine.js",
+      "sha256": "9ac72bb785c635637b2720faa0a77155ae4ba7e674c530a796e8d9af5f8f34a7",
+      "unchanged": true
+    },
+    {
+      "path": "js/model.js",
+      "sha256": "6421a210046446115853e7ea1d5745629dfc3db49150d5ae5ca7475a76f6a61b",
+      "unchanged": true
+    },
+    {
+      "path": "js/picking.js",
+      "sha256": "57fc4d31e3c5614896788ec13230e39b1635adfd10f7a845039f2f721227752e",
+      "unchanged": true
+    },
+    {
+      "path": "js/plan-texture.js",
+      "sha256": "1dd52c92ad2aa0c1ac014bea9a69db9575e21d0f6f6583db6ca7019d9abfdf47",
+      "unchanged": true
+    },
+    {
+      "path": "js/app.js",
+      "sha256": "5bc70f939b442ecf4da9497ec34d9e4832d28b011ba77a265e8997ffd607a4f6",
+      "unchanged": true
+    },
+    {
+      "path": "source/model-data.json",
+      "sha256": "9b86be59b31b0cda68c822b12f954ae7914f0b43fba872d2c543a96c3678160f",
+      "unchanged": true
+    },
+    {
+      "path": "assets/photos/photo-6.jpg",
+      "sha256": "11080d7d7d5cf0bd014eb4e6ab072f7ddcb1df19e653ed8cd784ce2964be248b",
+      "unchanged": true
+    },
+    {
+      "path": "assets/photos/photo-1.jpg",
+      "sha256": "6f32094dfa7512a250feb8efa77814035703c9db151c2445ecc334b8452a65cc",
+      "unchanged": true
+    },
+    {
+      "path": "assets/photos/photo-2.jpg",
+      "sha256": "8fd12048008dc11a58feb90a4a4cb260b8ab2f05d321d631623385aa3defdeda",
+      "unchanged": true
+    },
+    {
+      "path": "assets/photos/photo-4.jpg",
+      "sha256": "d8c95c7da977cf554b793ea8dc36e193d5783ee17e8485892157e8609050011b",
+      "unchanged": true
+    },
+    {
+      "path": "assets/photos/photo-5.jpg",
+      "sha256": "255e28f2896fc1bcb8b702ec4e067552ca01881c003de3572624c3ea67ac2e04",
+      "unchanged": true
+    },
+    {
+      "path": "assets/photos/photo-3.jpg",
+      "sha256": "d9df3af3545e962b4e5c2b45f0f986276c1abdcdcc98f6bfb7ce70e163f2aa41",
+      "unchanged": true
+    },
+    {
+      "path": "assets/branding/logo-olive.svg",
+      "sha256": "5d3ae5cf751a22d8bdbae7825b2c95b4f447ba4bd99abcdb1a7f551a112759b5",
+      "unchanged": true
+    },
+    {
+      "path": "assets/branding/original-logo.webp",
+      "sha256": "43a69dad4c80c4c286ff73abc5eb7ee4f16afcfd45fa7ae94d311bd1ed2209c5",
+      "unchanged": true
+    },
+    {
+      "path": "assets/plans/page-2.jpg",
+      "sha256": "73160a9a3bfd13e3999ad57a7bd238d6a81d48e2c322e3be375525ec64e7e26c",
+      "unchanged": true
+    },
+    {
+      "path": "assets/plans/Ulu-Pandan-Banks-window-reference.pdf",
+      "sha256": "31e594dd115e55c9f7c7e95180e471d48888442e3e107a8ab78229530f2ea4e9",
+      "unchanged": true
+    },
+    {
+      "path": "assets/plans/Ulu-Pandan-Banks-source.pdf",
+      "sha256": "6f2ee128da33b85c0786bfb7d1b358dee20c9b380b6956b2a8595d82537c1a18",
+      "unchanged": true
+    },
+    {
+      "path": "assets/plans/page-3.jpg",
+      "sha256": "2ed1b26349b0b11ae4a8285c92ee6f2c5adc6b13a5b9227615c0c1033fb1293e",
+      "unchanged": true
+    },
+    {
+      "path": "assets/plans/plan-map.png",
+      "sha256": "1d23069049d0ee59c357bf521fa3d3f1d5a95a212bda83392aaafc36c8034031",
+      "unchanged": true
+    },
+    {
+      "path": "assets/plans/page-1.jpg",
+      "sha256": "a613fd783ed899e2950b1d3797abf47529a142e555b3df0b233b6fdb1a93c44a",
+      "unchanged": true
+    },
+    {
+      "path": "assets/plans/window-reference.png",
+      "sha256": "b56ce9ebea05a47646e1e0e3afb933fdc4c9c29d259fb2487cc6f0f5fa377a3f",
+      "unchanged": true
+    }
+  ],
+  "limitations": [
+    "Renderer is stubbed; these checks do not validate the 3D drawing pipeline.",
+    "Touch tests use emulation, not physical hardware.",
+    "Remote fonts are blocked deliberately; Lato configuration, not network download, is checked."
+  ],
+  "screenshots": "Fresh interface-only captures; no full-scene WebGL rendering is certified."
+}

@@ -1,0 +1,49 @@
+{
+  "change": "Minimise/restore toggle for unitHUD",
+  "base": "Ulu_Pandan_Banks_Mobile_Lato",
+  "implementation": {
+    "toggle": "unitHUDToggle",
+    "collapsible": [
+      "unitHUDDetails",
+      "unitHUDNote"
+    ],
+    "retainedAction": "unitExit",
+    "state": "UnitPerspective.hudMinimised",
+    "default": "Expanded for each new viewpoint",
+    "cameraChanges": "None"
+  },
+  "tests": {
+    "hudInterface": {
+      "passed": 37,
+      "total": 37,
+      "report": "unit-hud-ui-tests.json"
+    },
+    "mobileAdvisoryAndFontConfiguration": {
+      "passed": 27,
+      "total": 27,
+      "report": "hud-mobile-lato-regression.json"
+    },
+    "windowGeometry": {
+      "passed": 21,
+      "report": "hud-window-regression.txt"
+    },
+    "rayPicker": {
+      "passed": 10,
+      "report": "hud-picker-regression.txt"
+    },
+    "unitTooltips": {
+      "passed": 22,
+      "report": "hud-tooltip-regression.txt"
+    },
+    "javascriptSyntax": "All bundled JS files passed node --check",
+    "htmlStructure": "No duplicate IDs; all aria-controls targets and static local file references exist",
+    "unchangedProtectedFiles": 22
+  },
+  "scope": "HUD checks use the actual HTML, CSS, model data and UnitPerspective class in Chromium with a renderer stub; keyboard and emulated touch events were exercised. Existing geometry and tooltip checks ran in Node.js.",
+  "limitations": [
+    "No fresh full-scene WebGL render is claimed for this UI-only revision.",
+    "Mobile tests use emulation, not physical hardware.",
+    "Lato network availability was not retested; the existing font configuration is preserved."
+  ],
+  "previewNote": "preview.png and preview-corridor.png are historical renders, not current HUD screenshots."
+}

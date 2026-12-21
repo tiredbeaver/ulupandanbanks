@@ -1,6 +1,52 @@
 # Ulu Pandan Banks — interactive architectural reconstruction
 
-**Version 3: floor-plan-based window correction and olive-green branding.** Includes the complete estate viewer and the previously added unit-perspective mode.
+## Latest update — streamlined unit HUD
+
+The approximate level is now part of `unitLocation`, for example:
+`Unit #315 · stack mapped from plan · Approx. level 23`.
+The separate `unitLevel` badge and the `unitSurface` row have been removed.
+The combined location text wraps when space is narrow. Unassigned/shared areas
+still retain their existing location description and approximate level.
+
+Minimise/restore, exit, camera controls, mobile notice, Lato configuration, olive
+logo, unit-number tooltips and all model geometry are unchanged.
+
+**Open:** extract the entire ZIP, then open `index.html` inside this folder.
+The existing `start-local-server.py` remains available for browsers that restrict
+local-file access.
+
+**Validation of this update:** 46/46 Chromium HUD interaction checks passed,
+including the combined location/level text, absence of the removed elements,
+new-storey updates, shared-core viewpoints, desktop/mobile layout and
+minimise/restore. Node.js regressions passed: 21 window-layout checks, 10
+ray-picker checks and 22 unit-tooltip checks. All production JavaScript passed
+syntax checking. Source geometry and reference assets are SHA-256 identical
+to the previous Minimisable HUD build.
+
+The HUD tests use the real HTML/CSS, model and controller with an inert renderer;
+they do not certify fresh full-scene WebGL rendering. Touch is emulated and remote
+font requests are blocked during UI testing. See
+`source/streamlined-hud-qa.json` and `source/streamlined-hud-ui-tests.json`.
+To repeat the UI tests: `python source/test-unit-hud.py`.
+
+Fresh interface-only previews are in `preview-hud-desktop.png` and
+`preview-hud-mobile.png`. Other previews and the earlier revision notes and test
+reports below are retained as history.
+
+---
+
+
+**Mobile-notice and Lato update.** Includes all earlier model corrections, unit-number hover tooltips, unit-perspective controls and olive-green branding.
+
+## Latest interface changes
+
+- On phones and tablets, opening Unit Perspective Mode shows: **“The perspective view is best viewed from a laptop/desktop computer. Thanks!”**
+- Press **OK** (or Escape with a keyboard) to dismiss the notice and continue selecting a façade point. It appears once per entry into the mode, not when choosing another spot. Desktop browsers do not receive the notice, including at a narrow window width.
+- The **NEW** badge beside **Unit perspective** has been removed.
+- Lato is now the font for all interface text, headings, form controls, hover tooltips, dialogs and exported PNG captions. Original reference photographs/PDFs retain their source typography.
+- Lato is requested from Google Fonts using a non-render-blocking stylesheet. No font binaries are packaged. If offline or font requests are blocked, an installed Lato font or an Arial/sans-serif fallback is used; the 3D viewer continues to work offline.
+
+This revision does not alter estate geometry, unit assignments, window schedules or landscaping. Earlier QA reports in `source/` are historical; `source/mobile-lato-qa.json` records this revision's checks.
 
 A self-contained HTML / CSS / JavaScript website reconstructed from the six supplied photographs of the architects' physical model, the three-page `Ulu Pandan Banks medium.pdf` extract, and the additional one-page `Ulu Pandan Banks window reference.pdf`. The header and favicon use an olive-green rendering of the supplied logo.
 
@@ -9,10 +55,10 @@ A self-contained HTML / CSS / JavaScript website reconstructed from the six supp
 ## Open the website
 
 1. Extract the complete ZIP. Do not open `index.html` while it is still inside the archive.
-2. Open `Ulu_Pandan_Banks_Window_Corrected/index.html` in a desktop browser with WebGL 2 and hardware acceleration enabled.
-3. No installation, internet connection, API key, package manager or external library is required.
+2. Open `Ulu_Pandan_Banks_Mobile_Lato/index.html` in a desktop browser with WebGL 2 and hardware acceleration enabled.
+3. The model requires no installation, API key, package manager, external library or internet connection. The optional Lato web font needs a network connection unless it is already installed or available in the browser cache.
 
-The site uses local classic JavaScript files rather than modules or network requests. Its registered-plan texture is embedded so that the model and image export can work offline.
+The viewer uses local classic JavaScript files rather than remote modules or model-data requests. The only external requests added in this revision are for the optional Lato stylesheet/font from Google Fonts. Its registered-plan texture is embedded so that the model and image export can work offline.
 
 When a browser or organisation restricts local-file access, serve the extracted directory locally. With Python 3 installed, run `python start-local-server.py` from this directory; alternatively run `python -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000`. A browser policy may still prohibit local addresses. Stop a local server with Ctrl+C. A static web host can serve the directory unchanged.
 
@@ -40,7 +86,7 @@ The supplied drawing directly supports the **opening topology for the listed 58C
 
 The update preserves the existing site footprints and storey schedules rather than pretending that the new sheet supplies complete estate CAD. Window groups are projected onto those schematic façades and clipped to available face lengths; small deviations from the drawing remain where the original low-resolution footprint was regularised. W1 sill height follows the approximate 0.30 m note. A 2.40 m opening height below the assumed 3.0 m storey is a model assumption; the standard side-window sill/height are also assumed.
 
-The renderer now contains **6,338 residential glazed opening instances**, down from **12,158** in version 2: 5,050 W1 instances and 1,288 retained standard side-window instances. **Zero** generated residential-glazing instances face the common corridors. These are **model audit counts, not an independently established count of the estate's real windows**. They exclude screens, ventilation louvres and mullions.
+The current renderer contains **5,050 residential glazed opening instances**, all W1. The 1,288 standard side-window instances present in version 3 were subsequently removed at the user’s instruction; side walls are solid. **Zero** generated residential-glazing instances face the common corridors. These are **model audit counts, not an independently established count of the estate's real windows**. They exclude screens, ventilation louvres and mullions.
 
 ### Preserved functionality
 
@@ -192,3 +238,65 @@ Current revision validation is recorded separately in `source/unit-tooltip-qa.js
 The new tests check all 5,050 rendered window assignments, 234 solid-wall sample points, tagged frame identity, shared / non-residential exclusions, hover text updates and tooltip bounds. The previous opening-layout and geometry-picker suites are also rerun. Full browser rendering could not be re-tested in this environment: Chromium failed to create a WebGL 2 context (BindToCurrentSequence failure), and direct page navigation is restricted. The hover callback tests use DOM test doubles and are not a claim of a successful new WebGL screenshot or cross-browser certification.
 
 Current automated results: **53 passed checks** (22 new stack/tooltip checks, 21 existing window-layout checks, 10 existing ray-picker checks). Render buffers, terrain, landscaping, structures and labels have identical hashes to the preceding driveway update; only unit-identity metadata and interface text are added.
+
+
+## Current revision validation: mobile notice and Lato
+
+27 native-dialog/interface checks and 53 existing window, ray-picker and unit-tooltip
+regressions passed (80 checks in total). The UI harness uses the real HTML, CSS and
+UnitPerspective class with a minimal renderer stub; it does not certify full WebGL
+rendering. The supplied model geometry/data, picker, renderer and reference assets
+were verified byte-for-byte unchanged. All JavaScript syntax and local HTML asset
+paths were checked.
+
+Chromium could not initialise WebGL 2 in this build environment, so a fresh full
+3D-rendering test was unavailable. Remote Lato retrieval was blocked by network/DNS
+restrictions here: the typography declarations and offline fallback were checked,
+not an actual Google Fonts download. Phones/tablets were emulated, not physical
+hardware.
+
+`preview.png` and `preview-corridor.png` are historical model snapshots from earlier
+versions; they are not fresh renders of the revised typography. The current
+validation report is `source/mobile-lato-qa.json`. To rerun the popup/typography
+tests locally with Python, Playwright and Chromium installed, run
+`python source/test-mobile-lato.py`.
+
+
+## Unit HUD minimise / restore update
+
+In Unit Perspective Mode, use the minus button at the top-right of the viewpoint
+card to minimise it. The compact card keeps only **Return to estate** and a small
+restore icon. The restore icon returns to the full layout, with the same viewpoint,
+unit, viewing direction and lens setting. No other model controls are hidden or
+changed by this toggle.
+
+The toggle supports mouse, keyboard (Tab, Enter or Space), and touch. Its accessible
+name and `aria-expanded` state follow the visible layout. Hidden controls leave the
+keyboard tab order. A new viewpoint starts with the full card; leaving perspective
+mode resets the card. The existing exit button and Escape behaviour are unchanged.
+
+Implementation: `unitHUDToggle` controls `unitHUDDetails` and `unitHUDNote` in
+`index.html`; `UnitPerspective.setHUDMinimised()` and `updateHUD()` update visibility
+and accessibility state. Styles are at the end of `css/style.css`. All geometry,
+window schedules, unit assignments, mobile advisory, Lato configuration and branding
+are carried over unchanged from the Mobile Lato build.
+
+Historical `preview.png` and `preview-corridor.png` are not updated HUD screenshots.
+Current test results and their scope are recorded in `source/unit-hud-qa.json`.
+
+### Validation of this HUD update
+
+37/37 HUD interaction checks passed in Chromium, including mouse, keyboard,
+emulated touch, collapse/restore, focus, compact exit, and camera/lens preservation.
+The 27 existing mobile-advisory and Lato-configuration checks also passed. Node.js
+regressions passed: 21 window-layout checks, 10 ray-picker checks and 22 unit-tooltip
+checks. All bundled JavaScript passed syntax checking.
+
+These UI checks use the real packaged markup, styles, model and UnitPerspective
+controller with an inert renderer. They do not constitute a fresh full-scene WebGL
+render. Touch devices were emulated and font downloads were not retested.
+
+To reproduce the HUD checks with Python, Playwright and Chromium installed:
+`python source/test-unit-hud.py`. See `source/unit-hud-qa.json` for scope and
+`source/hud-preservation-check.json` for SHA-256 checks of unchanged model files
+and reference assets.

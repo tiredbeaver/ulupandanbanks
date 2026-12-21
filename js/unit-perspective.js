@@ -8,21 +8,46 @@
  class UnitPerspective{
   constructor({renderer,model,toast,cancelAnimation}){
    this.renderer=renderer;this.model=model;this.toast=toast;this.cancelAnimation=cancelAnimation;
-   this.phase='off';this.picker=null;this.spot=null;this.saved=null;this.lastHover=0;this.hoverFrame=0;
+   this.phase='off';this.picker=null;this.spot=null;this.saved=null;this.lastHover=0;this.hoverFrame=0;this.hudMinimised=false;
    this.navigationHTML=document.querySelector('.navigation-hint').innerHTML;
    $('unitModeButton').onclick=()=>this.phase==='off'?this.arm():this.exit();
    $('unitCancelPick').onclick=()=>this.exit();$('unitExit').onclick=()=>this.exit();
+   $('unitHUDToggle').onclick=()=>this.setHUDMinimised(!this.hudMinimised);
    $('unitRepick').onclick=()=>this.repick();$('unitOutward').onclick=()=>this.faceOutward();
    $('unitFov').oninput=()=>this.setFov(+$('unitFov').value);
    $('unitLensReset').onclick=()=>this.setFov(60);$('unitLevelHorizon').onclick=()=>{if(this.renderer.fp){this.renderer.fp.pitch=0;this.renderer.request();}};
+   const notice=$('unitMobileNotice');
+   if(notice){
+    $('unitMobileNoticeOkay').onclick=()=>notice.close();
+    notice.addEventListener('close',()=>{
+     if(this.phase==='pick')this.renderer.canvas.focus({preventScroll:true});
+    });
+   }
    this.updateUI();
+  }
+  isMobileDevice(){
+   const nav=window.navigator||{},ua=nav.userAgent||'';
+   // Detect phones and tablets in both orientations. A narrow desktop window
+   // or a touchscreen Windows laptop should not be mistaken for a phone.
+   if(nav.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod|Mobile/i.test(ua))return true;
+   // iPadOS can request a desktop-style Macintosh user agent.
+   return (nav.platform==='MacIntel'||/Macintosh/i.test(ua))&&(nav.maxTouchPoints||0)>1;
+  }
+  showMobileNotice(){
+   const notice=$('unitMobileNotice');
+   if(!notice||notice.open||!this.isMobileDevice())return false;
+   if(typeof notice.showModal==='function')notice.showModal();
+   else window.alert($('unitMobileNoticeText').textContent);
+   return true;
   }
   ensurePicker(){if(!this.picker)this.picker=new U.GeometryPicker(this.model.scene);return this.picker;}
   arm(){
+   const entering=this.phase==='off';
    this.cancelAnimation();if(this.phase==='view')this.restore();
    this.ensurePicker();this.phase='pick';this.hoverHit=null;this.updateUI();this.renderer.request();
    $('sidebar').classList.remove('open');this.renderer.canvas.focus({preventScroll:true});
    this.toast('Click a vertical façade. Drag to orbit before choosing a spot.');
+   if(entering)this.showMobileNotice();
   }
   hideHover(){this.hoverHit=null;$('unitHover').hidden=true;$('unitMarker').hidden=true;}
   valid(hit){return !!hit&&hit.block>0&&hit.category>=1&&hit.category<=6&&Math.abs(hit.normal[1])<.65;}
@@ -150,6 +175,7 @@
   exit(){
    if(this.phase==='off')return;
    this.cancelAnimation();this.restore();this.phase='off';this.hideHover();this.updateUI();this.renderer.request(true);
+   const notice=$('unitMobileNotice');if(notice?.open)notice.close();
   }
   repick(){this.cancelAnimation();this.restore();this.phase='pick';this.hideHover();this.updateUI();this.renderer.request(true);this.renderer.canvas.focus({preventScroll:true});}
   look(dx,dy){
@@ -171,6 +197,26 @@
    else if(key.toLowerCase()==='o')this.faceOutward();else return false;
    this.renderer.request();return true;
   }
+  setHUDMinimised(minimised){
+   if(this.phase!=='view')return;
+   this.hudMinimised=Boolean(minimised);
+   this.updateHUD();
+   // Only DOM visibility changes: the fixed eye, direction, lens, selection and
+   // saved estate state remain untouched. Keep the same toggle in both layouts.
+  }
+  updateHUD(){
+   const hud=$('unitHUD'),toggle=$('unitHUDToggle'),minimised=this.hudMinimised;
+   const focusedDetail=$('unitHUDDetails').contains(document.activeElement);
+   hud.classList.toggle('is-minimised',minimised);
+   $('unitHUDDetails').hidden=minimised;$('unitHUDNote').hidden=minimised;
+   toggle.setAttribute('aria-expanded',String(!minimised));
+   toggle.setAttribute('aria-label',minimised?'Restore unit viewpoint details':'Minimise unit viewpoint details');
+   toggle.title=minimised?'Restore details':'Minimise details';
+   $('unitHUDToggleIcon').setAttribute('d',minimised?'M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4':'M4 10h12');
+   // A collapsed card must not inherit the scroll position of the full card.
+   hud.scrollTop=0;
+   if(minimised&&focusedDetail&&!hud.hidden)toggle.focus({preventScroll:true});
+  }
   updateReadout(){
    const f=this.renderer.fp;if(!f)return;
    const bearing=((f.yaw*180/Math.PI)%360+360)%360;
@@ -187,14 +233,15 @@
    $('unitButtonText').textContent=active?'Exit unit perspective':'Choose a façade point';
    $('unitModeStatus').textContent=pick?'Click a vertical façade in the model.':view?'Drag to look around from this fixed point.':'See the model from any visible façade point.';
    $('unitPickBanner').hidden=!pick;$('unitHUD').hidden=!view;
+   if(!view)this.hudMinimised=false;this.updateHUD();
    $('unitCentreAim').hidden=!pick;$('unitCentreAim').classList.toggle('keyboard',document.activeElement===this.renderer.canvas);
    $('zoomIn').title=view?'Narrow field of view':'Zoom in';$('zoomOut').title=view?'Widen field of view':'Zoom out';
    this.renderer.canvas.setAttribute('aria-label',view?'Unit perspective. Drag or use arrow keys to look around. Scroll changes the lens, not the camera position. Escape returns to the estate.':pick?'Choose a façade point. Drag to orbit, then click a vertical residential façade. Keyboard: arrows to orbit, Enter selects the centre, Escape cancels.':'Ulu Pandan Banks 3D model. Drag to orbit, right-drag to pan, scroll to zoom.');
    document.querySelector('.navigation-hint').innerHTML=view?'<span>Drag <b>look around</b></span><i></i><span>Scroll <b>lens</b></span><i></i><span>Esc <b>return</b></span>':this.navigationHTML;
    if(view){
     $('viewName').textContent='Unit perspective';$('viewSub').textContent='FIXED EXTERIOR CAMERA';
-    $('unitBlock').textContent=`Block ${this.spot.block}`;$('unitLevel').textContent=`Approx. level ${this.spot.level}`;
-    $('unitLocation').textContent=this.spot.location;$('unitSurface').textContent=this.spot.surface;
+    $('unitBlock').textContent=`Block ${this.spot.block}`;
+    $('unitLocation').textContent=`${this.spot.location} · Approx. level ${this.spot.level}`;
     $('unitHeight').textContent=`${this.spot.height.toFixed(1)} m`;
     this.updateReadout();
    }

@@ -1,0 +1,198 @@
+{
+  "method": "Chromium: actual packaged HTML/CSS, model and UnitPerspective, with an inert renderer. No WebGL rendering is certified by this UI test.",
+  "passed": 46,
+  "total": 46,
+  "tests": [
+    {
+      "test": "HUD starts hidden and its toggle is expanded",
+      "pass": true
+    },
+    {
+      "test": "A fresh unit viewpoint shows the full HUD with stack #315",
+      "pass": true
+    },
+    {
+      "test": "Unit location includes the assigned stack and approximate level",
+      "pass": true
+    },
+    {
+      "test": "Separate level badge is removed from the DOM",
+      "pass": true
+    },
+    {
+      "test": "Surface information is removed from the HUD DOM",
+      "pass": true
+    },
+    {
+      "test": "Approximate level appears only once in the HUD",
+      "pass": true
+    },
+    {
+      "test": "One original exit button is preserved; no duplicate controls",
+      "pass": true
+    },
+    {
+      "test": "Minimise button is at the HUD top right",
+      "pass": true
+    },
+    {
+      "test": "Toggle exposes accessible name, controlled content and expanded state",
+      "pass": true
+    },
+    {
+      "test": "Full card fits the desktop viewport",
+      "pass": true
+    },
+    {
+      "test": "Minimised HUD contains only exit and the restore toggle",
+      "pass": true
+    },
+    {
+      "test": "Minimisation leaves camera, lens, unit, export caption and saved estate state unchanged",
+      "pass": true
+    },
+    {
+      "test": "Compact card reduces occupied height to at most 70 pixels",
+      "pass": true
+    },
+    {
+      "test": "Collapsed toggle has restore label, title and aria-expanded=false",
+      "pass": true
+    },
+    {
+      "test": "Focus stays on the toggle after collapse",
+      "pass": true
+    },
+    {
+      "test": "Hidden controls are absent from the keyboard sequence",
+      "pass": true
+    },
+    {
+      "test": "Tab from restore reaches the existing exit button",
+      "pass": true
+    },
+    {
+      "test": "Enter restores all HUD controls",
+      "pass": true
+    },
+    {
+      "test": "Restoration retains the exact original viewpoint and lens",
+      "pass": true
+    },
+    {
+      "test": "Restored HUD preserves the merged location and level",
+      "pass": true
+    },
+    {
+      "test": "Space minimises the card using native button behaviour",
+      "pass": true
+    },
+    {
+      "test": "Look-around and lens changes remain live while minimised",
+      "pass": true
+    },
+    {
+      "test": "Exit still restores estate camera and display settings from compact state",
+      "pass": true
+    },
+    {
+      "test": "Re-entering a viewpoint resets to the full layout",
+      "pass": true
+    },
+    {
+      "test": "Choose another spot hides HUD during picking",
+      "pass": true
+    },
+    {
+      "test": "Existing Escape handler still leaves perspective when HUD is compact",
+      "pass": true
+    },
+    {
+      "test": "Programmatic collapse moves focus out of hidden controls",
+      "pass": true
+    },
+    {
+      "test": "HUD cannot enter a collapsed state outside a unit viewpoint",
+      "pass": true
+    },
+    {
+      "test": "The merged approximate level refreshes for a different storey",
+      "pass": true
+    },
+    {
+      "test": "Unassigned common-core viewpoints also include their approximate level",
+      "pass": true
+    },
+    {
+      "test": "Lato stack and olive logo are retained",
+      "pass": true
+    },
+    {
+      "test": "The removed NEW label remains absent",
+      "pass": true
+    },
+    {
+      "test": "Mobile advisory is preserved on entering perspective mode",
+      "pass": true
+    },
+    {
+      "test": "Full HUD fits phone portrait",
+      "pass": true
+    },
+    {
+      "test": "Mobile HUD uses the same merged location without a separate level or surface row",
+      "pass": true
+    },
+    {
+      "test": "Touch toggle is at least 44 by 44 pixels",
+      "pass": true
+    },
+    {
+      "test": "Touch minimises without altering the viewpoint",
+      "pass": true
+    },
+    {
+      "test": "Compact phone HUD fits and both targets remain touch-sized",
+      "pass": true
+    },
+    {
+      "test": "Touch restores the full card",
+      "pass": true
+    },
+    {
+      "test": "Full HUD stays within a short landscape viewport",
+      "pass": true
+    },
+    {
+      "test": "Compact HUD fits landscape and resets scroll position",
+      "pass": true
+    },
+    {
+      "test": "Full card fits a 320px phone viewport without horizontal overflow",
+      "pass": true
+    },
+    {
+      "test": "Merged location text wraps within the narrow HUD",
+      "pass": true
+    },
+    {
+      "test": "Repeated toggles do not drift camera or duplicate controls",
+      "pass": true
+    },
+    {
+      "test": "Touch exit works directly from the minimised HUD",
+      "pass": true
+    },
+    {
+      "test": "No uncaught JavaScript exceptions",
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Renderer is stubbed; these checks do not validate the 3D drawing pipeline.",
+    "Touch tests use emulation, not physical hardware.",
+    "Remote fonts are blocked deliberately; Lato configuration, not network download, is checked."
+  ]
+}
