@@ -1,51 +1,52 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#41464c">
-<title>Ulu Pandan Banks Strategy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="An offline, source-traced interactive reconstruction of the Ulu Pandan Banks architectural model. Includes original reference photographs, plan registration, block inspection and façade anatomy.">
+ <meta name="theme-color" content="#263f36"><title>Ulu Pandan Banks · Model study</title>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23263f36'/%3E%3Cpath d='M15 47V21h9v26m8 0V12h9v35m8 0V28h6v19' fill='none' stroke='%23e5dfcc' stroke-width='4'/%3E%3C/svg%3E">
+ <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<aside class="sidebar">
- <div class="brand">Ulu Pandan<br>Banks</div>
- <div class="eyebrow side-label">NAVIGATION</div>
- <nav id="nav" aria-label="Dashboard modes"></nav>
- <div class="side-foot"><div class="status-dot" id="statusDot"></div><div id="status" role="status">Connecting to Firebase…</div><p>7 blocks · 62 stacks<br>1,330 residential flats</p></div>
-</aside>
-<main>
- <header class="topbar"><div><h1 id="heading">Site overview</h1><p class="subtitle" id="subtitle">Residential footprint and block circulation</p></div><div class="filter-group" id="filters" hidden><span>Flat type</span><button type="button" data-room="0">All</button><button type="button" data-room="4" class="active">4-room</button><button type="button" data-room="3">3-room</button></div></header>
- <div class="legend" id="legend"></div>
- <section class="map-panel" aria-label="Interactive site plan">
-  <div class="map-tools" aria-label="Map controls"><button id="zoomIn" title="Zoom in" aria-label="Zoom in" type="button">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out" type="button">−</button><button id="resetView" title="Fit entire site" aria-label="Fit map" type="button">Fit</button></div>
-  <svg id="map" viewBox="76 120 510 362" role="img" aria-label="Ulu Pandan Banks residential blocks 57A through 57D and 58A through 58C. Zoom or pan; hover units for details.">
-   <image id="structure" x="70" y="110" width="530" height="380" href="structural-layer.png" preserveAspectRatio="none" pointer-events="none"/>
-   <g id="unitsLayer"></g>
-   <g id="blockLabels"></g>
-  </svg>
-  <div class="map-bottom"><span>↑ N</span><span>Scroll to zoom · Drag blank space to pan</span></div>
- </section>
- <footer><strong>Source:</strong> Ulu Pandan Banks site plan (PDF page 1); residential storey availability from PDF pages 2–3. Original landscaping omitted. Circulation, stairs and service-core details are reproduced from the indicative brochure graphic, not an architectural floor plan.</footer>
-</main>
-<div class="scrim" id="scrim" hidden></div>
-<section id="editor" class="editor" aria-label="Unit editor" hidden>
- <button id="close" class="close" type="button" aria-label="Close editor">×</button>
- <div class="eyebrow">UNIT PREFERENCES</div><h2 id="unitTitle">Unit</h2><p class="floor-info" id="floorInfo"></p>
- <form id="form">
-  <label>Unit number<input id="unitNumber" readonly></label>
-  <label>Sunlight rating<select name="sunlight"><option value="">TBC</option><option>Excellent</option><option>Normal</option><option>Poor</option></select></label>
-  <label>Noise rating<select name="noise"><option value="">TBC</option><option>Quiet</option><option>Normal</option><option>Noisy</option></select></label>
-  <label>Minimum floor to accept<input name="minimumFloor" type="number" step="1" placeholder="TBC"></label>
-  <label>Hard reject<select name="hardReject"><option value="">TBC</option><option>Reject</option><option>Consider</option></select></label>
-  <label>Other comments<textarea name="comments" rows="5" placeholder="Notes about this stack…"></textarea></label>
-  <button class="save" type="submit">Save to Firebase</button><p id="saveStatus" role="status"></p>
- </form>
-</section>
-<div id="tip" hidden role="tooltip"></div>
-<script src="data.js"></script><script src="app.js"></script>
+ <header class="header">
+  <button id="menuToggle" class="icon-button menu-toggle" aria-label="Toggle model controls">☰</button>
+  <a class="brand" href="./index.html" aria-label="Ulu Pandan Banks home"><span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 29V12h7v17m5 0V5h7v24m5 0V17h3v12"/></svg></span><span><strong>ULU PANDAN BANKS</strong><small>ARCHITECTURAL MODEL STUDY</small></span></a>
+  <div class="header-middle"><span class="live-dot"></span> Source-traced · interactive 3D</div>
+  <div class="header-actions"><button id="sourcesButton" class="button quiet"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="m4 14 4-4 3 3 3-5 3 4"/></svg><span>Source material</span></button><button id="exportButton" class="button primary"><svg viewBox="0 0 20 20"><path d="M10 3v9m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>Save image</span></button></div>
+ </header>
+ <main class="workspace">
+  <aside class="sidebar" id="sidebar" aria-label="Model controls">
+   <div class="intro"><div class="eyebrow">SINGAPORE · SOURCE RECONSTRUCTION</div><h1>Ulu Pandan<br>Banks<span>.</span></h1><p>A closer look at the blocks,<br>terraces and service façades.</p><div class="metrics"><div><strong>1,330</strong><span>flats</span></div><div><strong>7</strong><span>blocks</span></div><div><strong>44</strong><span>max. storeys</span></div></div></div>
+   <section class="control-section"><div class="section-heading"><h2>Viewpoints</h2><button id="resetButton" class="text-button">Reset</button></div><div class="preset-grid"><button class="preset active" data-view="canal"><span>01</span>Canal frontage</button><button class="preset" data-view="aerial"><span>02</span>Aerial oblique</button><button class="preset" data-view="street"><span>03</span>Street / rear</button><button class="preset" data-view="plan"><span>04</span>Plan · north up</button></div></section>
+   <section class="control-section block-section"><div class="section-heading"><h2>Explore a block</h2><span class="micro">CLICK TO FOCUS</span></div><div id="blockList" class="block-list"></div><label class="toggle-row isolate-row"><input type="checkbox" id="isolate" disabled><span class="switch"></span><span>Isolate selected block</span></label></section>
+   <section id="blockDetail" class="control-section detail-section" hidden></section>
+   <section class="control-section"><div class="section-heading"><h2>Representation</h2></div><div class="modes" role="group" aria-label="Render style"><button data-mode="0" class="active">Model</button><button data-mode="1">Clay</button><button data-mode="2">Anatomy</button><button data-mode="3">Height</button></div><div id="anatomyLegend" class="anatomy-legend" hidden><span><i class="core"></i>Lift / stair cores</span><span><i class="yard"></i>Service-yard bays</span><span><i class="terrace"></i>Sky terraces</span><span><i class="window"></i>Glazing</span><p>Exterior reconstruction. Shaft allocation and hidden service details are inferred.</p></div>
+    <div class="layer-options"><label class="toggle-row"><input type="checkbox" id="labels" checked><span class="switch"></span><span>Block labels</span></label><label class="toggle-row"><input type="checkbox" id="stacks"><span class="switch"></span><span>Paired-stack labels</span></label><label class="toggle-row"><input type="checkbox" id="trees" checked><span class="switch"></span><span>Landscape planting</span></label><label class="toggle-row"><input type="checkbox" id="amenities" checked><span class="switch"></span><span>Amenities & car park</span></label><label class="toggle-row"><input type="checkbox" id="planOverlay"><span class="switch"></span><span>Registered source plan</span></label></div>
+    <div class="slice-control"><div><label for="slice">Height cut</label><output id="sliceValue">Full model</output></div><input id="slice" type="range" min="2" max="45" value="45" step="1" aria-label="Cut model at storey level"><div class="slider-ends"><span>Level 2</span><span>Level 44 + roof</span></div><p>Exterior section only; no apartment interiors.</p></div>
+   </section>
+   <div class="fidelity-note"><span class="note-dot"></span><div><strong>What is exact, and what isn’t?</strong><p>Footprints and storey schedules are source-traced. Façade dimensions, concealed details and terrain levels are reconstructed, not verified.</p><button id="fidelityButton" class="text-button">Read the reconstruction notes ↗</button></div></div>
+   <div class="sidebar-footer"><a href="source/model-data.json" download>Model data</a><span>·</span><a href="assets/plans/Ulu-Pandan-Banks-source.pdf" target="_blank" rel="noopener">Original PDF</a><span>·</span><button id="helpButton" class="text-button">Help</button></div>
+  </aside>
+  <section class="viewport" id="viewport" aria-label="Interactive three-dimensional estate model">
+   <canvas id="modelCanvas" aria-label="Ulu Pandan Banks 3D model. Drag to orbit, right-drag to pan, scroll to zoom."></canvas>
+   <div id="modelLabels" class="model-labels" aria-hidden="false"></div>
+   <div class="view-badge"><span class="live-dot"></span><strong id="viewName">Canal frontage</strong><span id="viewSub">PERSPECTIVE</span></div>
+   <div id="selectedBadge" class="selected-badge" hidden><span id="selectedName"></span><button id="clearSelection" aria-label="Clear selection">×</button></div>
+   <div class="view-toolbar"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><div class="separator"></div><button id="fullscreen" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button></div>
+   <div class="compass" aria-label="North direction"><svg id="compassNeedle" viewBox="0 0 60 60"><path d="M30 9 37 39 30 34 23 39Z" fill="#294c40"/><path d="m30 9 7 30-7-5Z" fill="#8a9b85"/></svg><span>N</span></div>
+   <div class="canvas-footer"><div class="navigation-hint"><span>Drag <b>orbit</b></span><i></i><span>Right-drag <b>pan</b></span><i></i><span>Scroll <b>zoom</b></span></div><span class="datum-note">Source-based study · not an as-built survey</span></div>
+   <div id="loading" class="loading"><div class="loading-mark"><span></span><span></span><span></span></div><strong>Building the model</strong><p>Source-traced geometry & façade details</p></div>
+   <div id="errorPanel" class="error-panel" hidden><h2>The 3D view could not start.</h2><p id="errorText"></p><p>The photographs and original PDF remain available in Source material.</p></div>
+  </section>
+  <aside id="sourcePanel" class="source-panel" aria-label="Reference sources" hidden>
+   <div class="source-heading"><div class="eyebrow">THE EVIDENCE</div><div><h2>Source material</h2><button id="closeSources" class="icon-button" aria-label="Close source material">×</button></div><p>Compare the reconstruction with the supplied references.</p></div>
+   <div class="source-tabs" role="tablist"><button data-source="photos" class="active" role="tab">Photos</button><button data-source="plan" role="tab">Plan</button><button data-source="heights" role="tab">Heights</button><button data-source="notes" role="tab">Fidelity</button></div>
+   <div id="sourceContent" class="source-content"></div>
+  </aside>
+ </main>
+ <dialog id="imageDialog" class="image-dialog"><button class="dialog-close" id="closeImage" aria-label="Close enlarged image">×</button><img id="largeImage" alt="Enlarged source reference"><p id="imageCaption"></p></dialog>
+ <dialog id="helpDialog" class="help-dialog"><button id="closeHelp" class="dialog-close" aria-label="Close help">×</button><div class="eyebrow">USING THE VIEWER</div><h2>Inspect, compare, refine.</h2><p><strong>Mouse:</strong> left-drag to orbit; right-drag or Shift-drag to pan; scroll to zoom. Click a building or its label to inspect a block.</p><p><strong>Touch:</strong> one finger orbits; two fingers pan and pinch to zoom. Use the menu button for controls on smaller screens.</p><p><strong>Keyboard:</strong> arrow keys orbit, + / − zoom, R resets. Standard Tab navigation works for every control.</p><p><strong>Height cut:</strong> reveals exterior shells and service cores. It does not reveal surveyed apartment interiors.</p><p><strong>Offline:</strong> open index.html after extracting the ZIP. No installation, external library, API key or internet connection is required.</p><p class="help-disclaimer">This is a reconstruction from six model photos and a sales plan, not an exact replica or engineering model. Unseen elevations and dimensional assumptions are explicitly documented.</p></dialog>
+ <div id="toast" class="toast" role="status"></div>
+ <script src="js/data.js"></script><script src="js/plan-texture.js"></script><script src="js/engine.js"></script><script src="js/model.js"></script><script src="js/app.js"></script>
 </body>
 </html>

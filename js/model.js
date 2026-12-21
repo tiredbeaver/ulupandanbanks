@@ -1,0 +1,163 @@
+/* Parametric reconstruction, not an as-built BIM.
+ * Plan polygons and stack schedules: supplied PDF. Elevation motifs: supplied photographs.
+ * Internal shaft layouts, concealed elevations and all vertical dimensions are inferred.
+ * Edit source/model-data.json and mirror it into js/data.js to refine the model.
+ */
+'use strict';
+(function(U,D){
+ const C={wall:'#8d806b',wallDark:'#675f50',bronze:'#9d8c72',charcoal:'#3c3c37',trim:'#d8d0bc',white:'#e8e5da',glass:'#2d3a3d',glass2:'#3e4c4c',blue:'#3c92b3',deck:'#ad9774',grass:'#8c9761',path:'#b7ad95',road:'#c3c4bd',tree:['#6c7c43','#7f8a48','#8b9552','#5e7345','#839552']};
+ const scene=new U.Scene(),S=D.map.metresPerPixel;
+ const W=p=>[(p[0]-D.map.origin[0])*S,(p[1]-D.map.origin[1])*S];
+ const P=(p,y=0)=>{let q=W(p);return [q[0],y,q[1]]};
+ const F=n=>n<=1?0:D.assumptions.groundFloorHeight+(n-2)*D.assumptions.typicalFloorHeight;
+ const top=n=>F(n+1);
+ const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+ let seed=63445;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ function inside(p,poly){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>p[1])!==(b[1]>p[1]))&&(p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]))yes=!yes}return yes}
+ function distanceSegment(p,a,b){let x=b[0]-a[0],z=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*z)/(x*x+z*z||1)));return Math.hypot(p[0]-a[0]-t*x,p[1]-a[1]-t*z)}
+ function edgeDistance(p,poly){return Math.min(...poly.map((a,i)=>distanceSegment(p,a,poly[(i+1)%poly.length])))}
+ function tree(x,z,y=0,size=7,block=0){let r=size*(.28+random()*.10);scene.cylinder([x,y+size*.28,z],.14+size*.018,size*.55,'#70624b',8,block);let col=C.tree[Math.floor(random()*C.tree.length)];for(let i=0;i<5;i++){let t=i*2.4+random(),rad=i?size*.18:0;scene.sphere([x+Math.cos(t)*rad,y+size*(.65+random()*.12),z+Math.sin(t)*rad],[r*2.1,r*(1.55+random()*.3),r*2.05],col,8,block)}scene.stats.trees++}
+ function rail(a,b,y,block=0,cat=6,color=C.trim){let dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(len<.3)return;let u=[dx/len,dz/len],v=[-u[1],u[0]],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];scene.orientedBox([m[0],y+1.06,m[1]],len,.07,.07,u,v,color,cat,block);scene.orientedBox([m[0],y+.22,m[1]],len,.055,.055,u,v,color,cat,block);for(let j=0;j<=Math.ceil(len/1.5);j++){let t=j/Math.ceil(len/1.5);scene.box([a[0]+dx*t,y+.62,a[1]+dz*t],[.055,.9,.055],color,cat,block)}}
+ function outlineRail(poly,y,b,cat=6){for(let i=0;i<poly.length;i++)rail(poly[i],poly[(i+1)%poly.length],y,b,cat)}
+ function floorMarker(p,u,n,level,b){scene.orientedBox(p,1.35,.85,.035,u,n,C.trim,3,b,8,level)}
+ function slab(poly,y,b,c=C.trim,thick=.22,cat=1){scene.polygon(poly,y,y+thick,c,cat,b)}
+ function facade(pair,poly,c,axis,out){
+  const b=D.blocks[pair.block].id,H=top(pair.storeys),start=F(pair.firstResidential),isTall=pair.storeys>20;
+  let area=poly.reduce((s,p,i)=>{let q=poly[(i+1)%poly.length];return s+p[0]*q[1]-q[0]*p[1]},0),sign=area>0?1:-1;
+  for(let i=0;i<poly.length;i++){
+   let a=poly[i],q=poly[(i+1)%poly.length],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);if(len<.35)continue;
+   let u=[dx/len,dz/len],n=[sign*u[1],-sign*u[0]],facing=dot(n,out),middle=[(a[0]+q[0])/2,(a[1]+q[1])/2];
+   const B=(s,y,w,h,d,col,cat=3,mat=0,off=.1)=>scene.orientedBox([middle[0]+u[0]*s+n[0]*off,y,middle[1]+u[1]*s+n[1]*off],w,h,d,u,n,col,cat,b,mat);
+   if(Math.abs(facing)>.62&&len>1.35){
+    let front=facing>0,style=front?pair.facade:(isTall?'vertical':'horizontal'),bays=Math.max(1,Math.round(len/(front?2.65:3.0))),bw=len/bays;
+    for(let f=pair.firstResidential;f<=pair.storeys;f++){
+     if(isTall&&(f===17||f===34))continue;
+     let y=F(f),glassH=isTall?1.96:1.85;
+     for(let k=0;k<bays;k++){let x=-len/2+(k+.5)*bw;B(x,y+1.61,bw-.26,glassH,.075,(f+k)%7===0?C.glass2:C.glass,2,1,.035);}
+     B(0,y+.33,len+.06,style==='framed'?.055:.14,.16,style==='framed'?C.wallDark:C.trim,3,0,.09);
+     if(style==='horizontal'){B(0,y+2.68,len+.12,.16,.30,C.trim,3,0,.18);B(0,y+.78,len,.09,.2,C.trim,3,0,.12)}
+    }
+    if(style==='vertical'){
+     for(let k=0;k<=bays;k++)B(-len/2+k*bw,(start+H)/2,.38,H-start+.35,.48,C.white,3,0,.28);
+     for(let f=pair.firstResidential;f<=pair.storeys;f++)if(!(isTall&&(f===17||f===34)))B(0,F(f)+2.8,len,.1,.18,C.trim,3,0,.16);
+    }else if(style==='framed'){
+     const ranges=[[pair.firstResidential,16],[18,33],[35,pair.storeys]].filter(r=>r[0]<=r[1]&&r[0]<=pair.storeys).map(r=>[r[0],Math.min(r[1],pair.storeys)]);
+     for(let k=0;k<bays;k++){let x=-len/2+(k+.5)*bw;for(let [st,en] of ranges){for(let f=st;f<=en;){let group=Math.min(en-f+1,2+((k+f+i)%3===0?1:0)),bottom=F(f)+.30,height=group*3-.82,w=bw-(.35+((k+f)%2)*.16);let xShift=((k+f+i)%3-1)*.13; x+=xShift;B(x-w/2,bottom+height/2,.26,height,.32,C.trim,3,0,.27);B(x+w/2,bottom+height/2,.26,height,.32,C.trim,3,0,.27);B(x,bottom,w,.24,.32,C.trim,3,0,.27);B(x,bottom+height,w,.24,.32,C.trim,3,0,.27);f+=group;x-=xShift;}}}
+     B(-len/2+.08,(start+H)/2,.17,H-start,.25,C.bronze,3,0,.16);B(len/2-.08,(start+H)/2,.17,H-start,.25,C.bronze,3,0,.16);
+    }else{
+     for(let k=0;k<=bays;k++)B(-len/2+k*bw,(start+H)/2,.12,H-start,.18,C.trim,3,0,.14);
+    }
+   }else{
+    // Solid gable / service elevation. Floor joints, small apertures and model storey plaques.
+    for(let f=pair.firstResidential;f<=pair.storeys;f++){
+     if(isTall&&(f===17||f===34))continue;
+     B(0,F(f)+.13,len,.045,.055,C.wallDark,1,0,.04);
+     if(len>3.2&&facing<.4){B(len*.25,F(f)+1.9,.85,1.05,.055,C.glass,2,1,.04);B(len*.25,F(f)+1.3,1.0,.10,.14,C.trim,3,0,.12)}
+     if(len>3.8&&(f%5===0||f===33||f===44))floorMarker([middle[0]+n[0]*.12,F(f)+1.55,middle[1]+n[1]*.12],u,n,f,b);
+    }
+    if(len>2.8){B(-len/2+.08,(start+H)/2,.14,H-start,.14,C.trim,3,0,.08);B(len/2-.08,(start+H)/2,.14,H-start,.14,C.trim,3,0,.08)}
+   }
+  }
+ }
+ function yards(pair,c,u,v,bounds){
+  const b=D.blocks[pair.block].id,H=pair.storeys;let rear=bounds.minV-.05;
+  for(let side of [-1,1]){
+   let x=side*(bounds.maxU-bounds.minU)*.245,center=[c[0]+u[0]*x+v[0]*rear,c[1]+u[1]*x+v[1]*rear],out=[-v[0],-v[1]],w=2.25;
+   const B=(ux,oy,y,ww,hh,dd,col,mat=0)=>scene.orientedBox([center[0]+u[0]*ux+out[0]*oy,y,center[1]+u[1]*ux+out[1]*oy],ww,hh,dd,u,out,col,5,b,mat);
+   for(let f=pair.firstResidential;f<=H;f++){
+    if(H>20&&(f===17||f===34))continue;let y=F(f);
+    B(0,.07,y+1.55,w,2.8,.10,'#303731');
+    B(-w/2,.66,y+1.5,.18,2.9,1.40,C.white);B(w/2,.66,y+1.5,.18,2.9,1.40,C.white);
+    B(0,.68,y+.12,w+.3,.22,1.55,C.trim);B(0,1.38,y+.56,w,.85,.12,C.trim);
+    B(0,1.43,y+1.55,w,1.25,.07,'#697570',2);
+    B(w*.24,.45,y+1.15,.68,.55,.52,'#c8c9bb',2);
+   }
+  }
+ }
+ function roofGarden(pair,poly,c,u,v,bounds){let b=D.blocks[pair.block].id,y=top(pair.storeys)+.25;
+  slab(poly,y-.25,b,C.deck,.25,7);outlineRail(poly,y,b,7);
+  if([6,10,33].includes(pair.storeys)){
+   let width=bounds.maxU-bounds.minU;for(let s of [-1,1]){let x=s*width*.28,z=(bounds.minV+bounds.maxV)/2,px=c[0]+u[0]*x+v[0]*z,pz=c[1]+u[1]*x+v[1]*z;scene.orientedBox([px,y+.28,pz],3.1,.56,2.3,u,v,'#a19475',7,b);scene.orientedBox([px,y+.57,pz],2.9,.08,2.1,u,v,'#78864d',7,b,4);tree(px,pz,y+.58,3.1+random(),b)}
+   let x=c[0]+v[0]*bounds.maxV*.25,z=c[1]+v[1]*bounds.maxV*.25;scene.orientedBox([x,y+.17,z],3.2,.34,1.1,u,v,C.white,7,b);
+  }else{
+   let width=bounds.maxU-bounds.minU;for(let side of [-1,1])for(let k=0;k<2;k++){let xx=side*width*.25+u[0]*0,z=side===1?.6:-.3;let px=c[0]+u[0]*(xx+(k-.5)*2.4)+v[0]*z,pz=c[1]+u[1]*(xx+(k-.5)*2.4)+v[1]*z;scene.cylinder([px,y+1.35,pz],1.16,2.7,C.white,7,b);scene.cylinder([px,y+2.72,pz],1.19,.09,C.trim,7,b)}
+  }
+ }
+ function buildWing(pair){let b=D.blocks[pair.block].id,poly=pair.outline.map(W),c=W(pair.center),a=pair.angle*Math.PI/180,u=[Math.cos(a),Math.sin(a)],v=pair.outward;
+  let proj=poly.map(p=>[dot([p[0]-c[0],p[1]-c[1]],u),dot([p[0]-c[0],p[1]-c[1]],v)]),bounds={minU:Math.min(...proj.map(x=>x[0])),maxU:Math.max(...proj.map(x=>x[0])),minV:Math.min(...proj.map(x=>x[1])),maxV:Math.max(...proj.map(x=>x[1]))};
+  let starts=[pair.firstResidential];let ranges=[];for(let f=pair.firstResidential;f<=pair.storeys;){if(pair.storeys>20&&(f===17||f===34)){f++;continue;}let end=f;while(end+1<=pair.storeys&&!(pair.storeys>20&&(end+1===17||end+1===34)))end++;ranges.push([f,end]);f=end+1}
+  for(let [st,en] of ranges)scene.polygon(poly,F(st),top(en),pair.facade==='vertical'?C.wallDark:C.wall,1,b);
+  // Ground is open on the photographic model; actual terrain / concealed ground uses remain uncertain.
+  let base=F(pair.firstResidential);for(let point of poly.filter((_,i)=>i%3===0))scene.box([point[0],base/2,point[1]],[.55,base,.55],C.trim,1,b);
+  slab(poly,base-.26,b,C.trim,.26);
+  if(pair.firstResidential===2&&pair.storeys<20){let front=[c[0]-v[0]*1.2,c[1]-v[1]*1.2];scene.orientedBox([front[0],1.8,front[1]],(bounds.maxU-bounds.minU)*.62,3.6,2.0,u,v,'#777d6d',10,b);}
+  if(pair.storeys>20){for(let level of [17,34]){if(level>pair.storeys)continue;let y=F(level);slab(poly,y,b,C.charcoal,.25,6);outlineRail(poly,y+.23,b,6);for(let j=0;j<poly.length;j+=3){let p=poly[j];scene.box([p[0],y+1.65,p[1]],[.26,3.0,.26],C.trim,6,b);}let px=c[0]+u[0]*2,pz=c[1]+u[1]*2;scene.orientedBox([px,y+.55,pz],4.5,.6,1.3,u,v,'#64674e',6,b);scene.orientedBox([px,y+.88,pz],4.4,.10,1.25,u,v,'#718348',6,b);}}
+  facade(pair,poly,c,u,v);yards(pair,c,u,v,bounds);roofGarden(pair,poly,c,u,v,bounds);
+  scene.bounds.push({block:b,pair,poly,min:[Math.min(...poly.map(p=>p[0])),0,Math.min(...poly.map(p=>p[1]))],max:[Math.max(...poly.map(p=>p[0])),top(pair.storeys)+3,Math.max(...poly.map(p=>p[1]))]});
+  scene.labels.push({kind:'stack',text:pair.units.join(' / '),position:[c[0],top(pair.storeys)+2.5,c[1]],block:b,room:pair.rooms});
+  pair._world={c,u,v,poly,bounds};
+ }
+ function corridorSegment(a,b,h,id,width=2.15){for(let f=2;f<=h;f++){let y=F(f),dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.25)continue;let u=[dx/l,dz/l],v=[-u[1],u[0]],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];scene.orientedBox([m[0],y+.10,m[1]],l,.20,width,u,v,C.trim,1,id);for(let side of [-1,1])scene.orientedBox([m[0]+v[0]*side*width/2,y+.68,m[1]+v[1]*side*width/2],l,1.02,.10,u,v,C.white,4,id);}
+  for(let j=0;j<=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4);j++){let t=j/Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4);if(!isFinite(t))continue;let p=mix(a,b,t);scene.box([p[0],top(h)/2,p[1]],[.22,top(h),.22],C.trim,4,id)}
+ }
+ function buildCore(name,bd){let id=bd.id,h=Math.max(...bd.levels),H=top(h),a=bd.coreAngle*Math.PI/180,u=[Math.cos(a),Math.sin(a)],v=[Math.sin(a),-Math.cos(a)],c=W(bd.core),w=h>20?7.3:5.8,d=5.8;
+  scene.orientedBox([c[0],(H+2.7)/2,c[1]],w,H+2.7,d,u,v,C.charcoal,4,id);
+  scene.orientedBox([c[0]-u[0]*(w/2+1.05),H/2,c[1]-u[1]*(w/2+1.05)],2.1,H,4.7,u,v,C.wallDark,4,id);
+  for(let k=0;k<3;k++){let x=(k-1)*.56;scene.orientedBox([c[0]+u[0]*x+v[0]*(d/2+.08),(H+2.5)/2,c[1]+u[1]*x+v[1]*(d/2+.08)],.20,H+2.5,.23,u,v,C.blue,4,id);}
+  for(let f=2;f<=h;f+=2){let y=F(f)+1.7;scene.orientedBox([c[0]-u[0]*2.3+v[0]*(d/2+.035),y,c[1]-u[1]*2.3+v[1]*(d/2+.035)],.55,.65,.08,u,v,'#202923',4,id)}
+  let stair=[c[0]+u[0]*(w/2+1.25),c[1]+u[1]*(w/2+1.25)];scene.orientedBox([stair[0],H/2,stair[1]],2.6,H,5.2,u,v,C.white,4,id);
+  for(let f=2;f<=h;f++){scene.orientedBox([stair[0]+v[0]*2.64,F(f)+1.65,stair[1]+v[1]*2.64],1.65,.95,.07,u,v,'#5c655c',4,id,2);}
+  for(let k=0;k<(h>20?4:3);k++){let x=(k-(h>20?1.5:1))*1.8;scene.cylinder([c[0]+u[0]*x,H+3.4,c[1]+u[1]*x],.72,1.5,C.white,7,id);}
+  let secondary=W(bd.secondary),hs=h>20?33:h;scene.orientedBox([secondary[0],top(hs)/2,secondary[1]],2.25,top(hs),3.8,u,v,C.trim,4,id);for(let f=2;f<=hs;f++)scene.orientedBox([secondary[0]+v[0]*1.95,F(f)+1.65,secondary[1]+v[1]*1.95],1.3,.85,.09,u,v,'#59645d',4,id,2);
+  const heights={ '57A':[33,44,44,44],'57D':[44,44,33],'58C':[44,44,33,33] };
+  for(let j=1;j<bd.spine.length;j++)corridorSegment(W(bd.spine[j-1]),W(bd.spine[j]),(heights[name]||[])[j-1]||h,id);
+  for(let pair of D.pairs.filter(p=>p.block===name)){let {c,v,bounds}=pair._world,back=[c[0]+v[0]*bounds.minV,c[1]+v[1]*bounds.minV];corridorSegment(W(pair.anchor),back,pair.storeys,id,2.0);}
+  scene.labels.push({kind:'block',text:name,position:[c[0],H+6.8,c[1]],block:id});
+ }
+ function site(){
+  let boundary=D.boundary.map(W);scene.polygon(boundary,-3.0,-.08,'#9b9980',0,0);scene.polygon(boundary,-.08,0,C.grass,0,0,4);
+  // Pale context board and canal, with pedestrian / cycle ribbons following the drawing.
+  scene.box([0,-3.5,4],[400,.7,350],'#d9d8ca',0,0);scene.polygon(D.canal.map(W),-1.35,-1.18,'#91afb1',11,0,5);
+  let bank=D.parkConnector.map(W);scene.strip(bank,7.0,-.20,.25,'#ded9c8',9);scene.strip(bank,2.2,.07,.035,'#8ba59a',9);scene.strip(bank.map(p=>[p[0],p[1]+2.2]),1.2,.07,.035,'#c9baa0',9);
+  let bankEdge=[[0,59],[1280,457]].map(W);scene.strip(bankEdge,1.1,-1.10,1.25,'#b8b6a6',0);
+  const roads=[D.drive,D.drive2,D.drive3];for(let r of roads){scene.strip(r.map(W),7.1,.035,.10,C.road,9,0,6);scene.strip(r.map(W),.14,.15,.02,'#e9e7d6',9)}
+  let cw=D.commonwealth.map(W);scene.strip(cw,20.5,-.05,.10,'#a9ada7',9,0,6);scene.strip(cw,1.0,.07,.035,'#b6bc92',9);for(let side of [-1,1]){let aa=cw[0],bb=cw[1],dx=bb[0]-aa[0],dz=bb[1]-aa[1],l=Math.hypot(dx,dz),u=[dx/l,dz/l],v=[-u[1],u[0]];for(let t=0;t<l;t+=9){let x=aa[0]+u[0]*t+v[0]*side*5.2,z=aa[1]+u[1]*t+v[1]*side*5.2;scene.orientedBox([x,.09,z],3.5,.025,.14,u,v,'#e5e4d6',9)}}
+  for(let [idx,path] of D.paths.entries()){
+   let pts=path.map(W);scene.strip(pts,2.5,.05,.08,C.path,9);
+   if(idx%3!==0){scene.strip(pts,2.3,3.1,.20,'#c4ba9f',9);for(let j=1;j<pts.length;j++){let a=pts[j-1],b=pts[j],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let k=0;k<=Math.ceil(l/7);k++){let t=k/Math.ceil(l/7);let p=mix(a,b,t);scene.box([p[0],1.58,p[1]],[.20,3.16,.20],C.white,9)}}}
+  }
+  // Source plan appears only on request. It occupies the same calibrated x/z coordinate system.
+  const mapPoly=[[0,0],[1280,0],[1280,1176],[0,1176]],vv=mapPoly.map(p=>P(p,.23));scene.triangle(vv[0],vv[1],vv[2],[0,1,0],'#ffffff',12,0,7,[[0,1],[1,1],[1,0]]);scene.triangle(vv[0],vv[2],vv[3],[0,1,0],'#ffffff',12,0,7,[[0,1],[1,0],[0,0]]);
+  // Block 56 MSCP: five parking decks and an accessible landscaped roof.
+  let cp=D.carpark.map(W),ch=15.6;scene.polygon(cp,0,ch,'#646961',13);for(let floor=0;floor<=5;floor++){let yy=.3+floor*3.06;slab(cp,yy,0,C.trim,.22,13);for(let j=0;j<cp.length;j++){let a=cp[j],b=cp[(j+1)%cp.length],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz),u=[dx/l,dz/l],v=[-u[1],u[0]];scene.orientedBox([(a[0]+b[0])/2,yy+.75,(a[1]+b[1])/2],l,.85,.15,u,v,'#a5a595',13);if(floor===0)for(let k=0;k<=Math.ceil(l/4);k++){let t=k/Math.ceil(l/4);scene.box([a[0]+dx*t,ch/2,a[1]+dz*t],[.25,ch,.25],C.trim,13)}}}
+  scene.polygon(cp,ch+.23,ch+.28,'#94a369',13,0,4);outlineRail(cp,ch+.28,0,13);
+  let longPath=[[455,775],[792,951]].map(W);scene.strip(longPath,3.1,ch+.29,.10,C.path,13);
+  for(let i=0;i<16;i++){let t=(i+.5)/16,a=mix(cp[0],cp[1],t),b=mix(cp[3],cp[2],t),point=mix(a,b,.26+(i%2)*.48);tree(point[0],point[1],ch+.3,3.2+random()*1.3)}
+  let airwell=[[465,793],[761,947]].map(W);scene.strip(airwell,2.9,ch+.33,.09,'#5f6e5a',13);scene.strip(airwell,2.45,ch+.44,.04,'#454d45',13);
+  for(let [pos,dim,label] of [[[333,673],[19,4.1,12],'59 · Bin centre'],[[310,733],[21,4.2,7],'60 · Substation']]){let q=P(pos,dim[1]/2);scene.box(q,dim,'#bab9a7',10,0,0,.54);scene.box([q[0],dim[1]+.12,q[2]],[dim[0]+.4,.25,dim[2]+.4],C.white,10,0,0,.54)}
+  scene.labels.push({kind:'place',text:'56 · Roof garden / MSCP',position:P([647,910],20),block:0});
+  scene.labels.push({kind:'place',text:'ULU PANDAN CANAL',position:P([660,198],0),block:0});
+  scene.labels.push({kind:'place',text:'COMMONWEALTH AVENUE WEST',position:P([427,978],0),block:0});
+ }
+ function amenities(){for(let amenity of D.amenities){let p=W(amenity.pos),x=p[0],z=p[1];
+  if(amenity.kind==='pavilion'||amenity.kind==='dropoff'){
+   let r=amenity.kind==='dropoff'?6.4:7.0,shape=[];for(let i=0;i<7;i++){let a=i*Math.PI*2/7;shape.push([x+Math.cos(a)*r,z+Math.sin(a)*r*.75])}scene.polygon(shape,.02,.16,'#bcbaa5',10);for(let i=0;i<7;i++){let a=i*Math.PI*2/7;scene.box([x+Math.cos(a)*r*.82,1.8,z+Math.sin(a)*r*.6],[.25,3.6,.25],C.white,10)}scene.polygon(shape,3.7,3.95,'#a68e68',10);scene.box([x,.45,z],[3,.8,1],C.trim,10);
+  }else if(amenity.kind==='court'){
+   scene.box([x,.13,z],[10,.16,15],'#babca6',10);for(let s of [-1,1]){scene.box([x+s*4.55,.23,z],[.09,.025,14.1],'#e9e6d6',10);scene.box([x,.23,z+s*7.05],[9.1,.025,.09],'#e9e6d6',10)}let ring=[];for(let i=0;i<=30;i++)ring.push([x+Math.cos(i/30*Math.PI*2)*1.8,z+Math.sin(i/30*Math.PI*2)*1.8]);scene.strip(ring,.08,.23,.02,'#e9e6d6',10);
+  }else if(amenity.kind==='play'){
+   let pad=[];for(let i=0;i<18;i++){let a=i/18*6.283,r=6.5+1.8*Math.sin(a*3);pad.push([x+Math.cos(a)*r,z+Math.sin(a)*r*.65])}scene.polygon(pad,.06,.14,'#b6aaab',10);for(let k=0;k<3;k++){let px=x+(k-1)*2.4,pz=z+(k%2)*1.5;scene.box([px,1.0,pz],[1.65,.15,1.65],'#b7a77f',10);for(let s of [-1,1])scene.box([px+s*.65,1.2,pz],[.10,2.3,.10],'#586765',10);scene.box([px,2.36,pz],[1.9,.14,1.9],'#a0b5a8',10)}scene.box([x+3,.5,z+1.4],[3,.16,.9],'#a78074',10,0,0,.4);
+  }else{
+   scene.cylinder([x,.11,z],5.6,.14,'#c3c0aa',10);for(let k=0;k<5;k++){let a=k*1.2,px=x+Math.cos(a)*3,pz=z+Math.sin(a)*3;scene.box([px,1.1,pz],[.09,2.2,.09],'#697368',10);scene.box([px+.65,2.1,pz],[1.4,.09,.09],'#697368',10);scene.box([px+1.3,1.1,pz],[.09,2.2,.09],'#697368',10);}}
+ }}
+ function landscaping(){let boundary=D.boundary.map(W),polys=D.pairs.map(p=>p._world.poly),paths=D.paths.map(p=>p.map(W)),road=[D.drive,D.drive2,D.drive3].map(p=>p.map(W)),cp=D.carpark.map(W),placements=[];
+  function allowed(x,z){let p=[x,z];if(!inside(p,boundary)||inside(p,cp))return false;if(polys.some(poly=>inside(p,poly)||edgeDistance(p,poly)<3.4))return false;if(paths.some(path=>path.slice(1).some((b,j)=>distanceSegment(p,path[j],b)<2.3)))return false;if(road.some(path=>path.slice(1).some((b,j)=>distanceSegment(p,path[j],b)<5.0)))return false;if(D.amenities.some(a=>{let q=W(a.pos);return Math.hypot(q[0]-x,q[1]-z)<8.5}))return false;if(placements.some(q=>Math.hypot(q[0]-x,q[1]-z)<4.8))return false;return true;}
+  for(let i=0;i<boundary.length;i++){let a=boundary[i],b=boundary[(i+1)%boundary.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let d=2;d<l;d+=5.8){let q=mix(a,b,d/l),cen=[0,0],dir=U.V.norm([cen[0]-q[0],0,cen[1]-q[1]]),x=q[0]+dir[0]*3,z=q[1]+dir[2]*3;if(allowed(x,z)){tree(x,z,0,6.1+random()*3.3);placements.push([x,z]);}}}
+  for(let i=0;i<2600&&placements.length<285;i++){let x=-165+random()*327,z=-133+random()*268;if(allowed(x,z)){tree(x,z,0,5.2+random()*3.9);placements.push([x,z]);}}
+  // Lower planting masses keep the canal edge continuous rather than replacing it with a flat lawn.
+  for(let i=0;i<110;i++){let t=random(),a=W([84,124]),b=W([1233,487]),q=mix(a,b,t),z=q[1]+random()*5;if(!polys.some(p=>inside([q[0],z],p)))scene.sphere([q[0],.85,z],[2.4+random()*2,1.8,2.5],C.tree[i%5]);}
+ }
+ function build(){site();for(let pair of D.pairs)buildWing(pair);for(let [name,bd]of Object.entries(D.blocks))buildCore(name,bd);amenities();landscaping();
+  U.model={scene,data:D,W,P,F,top,inside,colors:C};return U.model;}
+ U.buildModel=build;
+})(window.UPB,window.UPB_DATA);

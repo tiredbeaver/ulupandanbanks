@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#41464c">
+<title>Ulu Pandan Banks Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+ <div class="brand">Ulu Pandan<br>Banks</div>
+ <div class="eyebrow side-label">NAVIGATION</div>
+ <nav id="nav" aria-label="Dashboard modes"></nav>
+ <div class="side-foot"><div class="status-dot" id="statusDot"></div><div id="status" role="status">Connecting to Firebase…</div><p>7 blocks · 62 stacks<br>1,330 residential flats</p></div>
+</aside>
+<main>
+ <header class="topbar"><div><h1 id="heading">Site overview</h1><p class="subtitle" id="subtitle">Residential footprint and block circulation</p></div><div class="filter-group" id="filters" hidden><span>Flat type</span><button type="button" data-room="0">All</button><button type="button" data-room="4" class="active">4-room</button><button type="button" data-room="3">3-room</button></div></header>
+ <div class="legend" id="legend"></div>
+ <section class="map-panel" aria-label="Interactive site plan">
+  <div class="map-tools" aria-label="Map controls"><button id="zoomIn" title="Zoom in" aria-label="Zoom in" type="button">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out" type="button">−</button><button id="resetView" title="Fit entire site" aria-label="Fit map" type="button">Fit</button></div>
+  <svg id="map" viewBox="76 120 510 362" role="img" aria-label="Ulu Pandan Banks residential blocks 57A through 57D and 58A through 58C. Zoom or pan; hover units for details.">
+   <image id="structure" x="70" y="110" width="530" height="380" href="structural-layer.png" preserveAspectRatio="none" pointer-events="none"/>
+   <g id="unitsLayer"></g>
+   <g id="blockLabels"></g>
+  </svg>
+  <div class="map-bottom"><span>↑ N</span><span>Scroll to zoom · Drag blank space to pan</span></div>
+ </section>
+ <footer><strong>Source:</strong> Ulu Pandan Banks site plan (PDF page 1); residential storey availability from PDF pages 2–3. Original landscaping omitted. Circulation, stairs and service-core details are reproduced from the indicative brochure graphic, not an architectural floor plan.</footer>
+</main>
+<div class="scrim" id="scrim" hidden></div>
+<section id="editor" class="editor" aria-label="Unit editor" hidden>
+ <button id="close" class="close" type="button" aria-label="Close editor">×</button>
+ <div class="eyebrow">UNIT PREFERENCES</div><h2 id="unitTitle">Unit</h2><p class="floor-info" id="floorInfo"></p>
+ <form id="form">
+  <label>Unit number<input id="unitNumber" readonly></label>
+  <label>Sunlight rating<select name="sunlight"><option value="">TBC</option><option>Excellent</option><option>Normal</option><option>Poor</option></select></label>
+  <label>Noise rating<select name="noise"><option value="">TBC</option><option>Quiet</option><option>Normal</option><option>Noisy</option></select></label>
+  <label>Minimum floor to accept<input name="minimumFloor" type="number" step="1" placeholder="TBC"></label>
+  <label>Hard reject<select name="hardReject"><option value="">TBC</option><option>Reject</option><option>Consider</option></select></label>
+  <label>Other comments<textarea name="comments" rows="5" placeholder="Notes about this stack…"></textarea></label>
+  <button class="save" type="submit">Save to Firebase</button><p id="saveStatus" role="status"></p>
+ </form>
+</section>
+<div id="tip" hidden role="tooltip"></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "environment": "Chromium / WebGL2 SwiftShader in Xvfb; locally injected HTML, CSS and JavaScript. Standalone URL launch restricted by test-environment policy; packaged relative paths checked separately.",
+  "stats": {
+    "boxes": 66462,
+    "trees": 329,
+    "instances": 68704,
+    "staticTriangles": 12029,
+    "buildMs": 551.8000000002794
+  },
+  "tests": [
+    {
+      "test": "WebGL2 initialization and shader compilation",
+      "pass": true
+    },
+    {
+      "test": "All generated vertex/instance values finite",
+      "pass": true
+    },
+    {
+      "test": "Block selection, stack schedule and isolation",
+      "pass": true
+    },
+    {
+      "test": "Facade anatomy mode",
+      "pass": true
+    },
+    {
+      "test": "Height section at level 18",
+      "pass": true
+    },
+    {
+      "test": "Orthographic source-plan registration",
+      "pass": true
+    },
+    {
+      "test": "Origin-clean PNG canvas export",
+      "pass": true,
+      "png_bytes": 647761
+    },
+    {
+      "test": "Source/fidelity drawer",
+      "pass": true
+    },
+    {
+      "test": "No JavaScript runtime exceptions during checks",
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "limitations": [
+    "Touch devices and cross-browser compatibility not tested.",
+    "Pointer orbit and long navigation stress tests were not completed in the software-rendering test environment."
+  ],
+  "packaging_checks": {
+    "javascript_syntax": "Passed node --check for every JavaScript file.",
+    "model_data": "Validated 7 blocks, 31 paired wings, 62 unique stacks and 1,330 flats.",
+    "relative_html_references": "All local HTML asset and document references exist.",
+    "references_unchanged": "SHA-256 confirmed all six photographs and the PDF match the uploaded originals.",
+    "network_requests": "No fetch, XMLHttpRequest or WebSocket calls in packaged JavaScript."
+  }
+}
