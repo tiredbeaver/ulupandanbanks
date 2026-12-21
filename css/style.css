@@ -9,3 +9,11 @@
 @media(max-height:600px){.unit-hud{bottom:44px;max-height:calc(100% - 100px)}.unit-viewing .canvas-footer{padding:10px 17px}.unit-hud .unit-view-note{font-size:8px}.unit-pick-banner{top:55px}}
 
 #unitLevelHorizon{padding:0;border-bottom:1px dotted #8ca183;text-align:left}#unitLevelHorizon:hover{color:#225f3c}
+
+/* v3: colour-only rendering of the supplied logo; original shape is retained. */
+.brand-mark{width:43px;height:43px;background:transparent;border:0;border-radius:0;flex-shrink:0}
+.brand-logo{width:100%;height:100%;display:block;object-fit:contain}
+.source-tabs{gap:16px;overflow-x:auto;scrollbar-width:thin;flex-shrink:0}
+.source-tabs button{white-space:nowrap}
+.window-reference-note{padding:14px 15px;border:1px solid #d4dcc9;background:#f1f4e9;border-radius:5px;line-height:1.7;font-size:11px}
+@media(max-width:800px){.brand-mark{width:33px;height:33px}.source-tabs{gap:16px}}

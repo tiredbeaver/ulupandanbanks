@@ -1,20 +1,55 @@
 # Ulu Pandan Banks — interactive architectural reconstruction
 
-**Version 2: façade-point unit perspective.** The original architectural geometry and source materials are unchanged. The update adds surface picking and a fixed-position exterior camera.
+**Version 3: floor-plan-based window correction and olive-green branding.** Includes the complete estate viewer and the previously added unit-perspective mode.
 
-A self-contained HTML / CSS / JavaScript website reconstructed from the six supplied photographs of the architects' physical model and the three-page `Ulu Pandan Banks medium.pdf` extract.
+A self-contained HTML / CSS / JavaScript website reconstructed from the six supplied photographs of the architects' physical model, the three-page `Ulu Pandan Banks medium.pdf` extract, and the additional one-page `Ulu Pandan Banks window reference.pdf`. The header and favicon use an olive-green rendering of the supplied logo.
 
-**This is a detailed source-based reconstruction, not an exact or independently verified replica.** The site layout and storey schedules are constrained by the supplied plan. Façade geometry is reconstructed using recurring motifs visible in the photographs; it is not a measured, window-by-window survey. Concealed façades, precise shaft allocation and unsupplied dimensions remain inferred.
+**This is a detailed source-based reconstruction, not an exact or independently verified replica.** The site layout and storey schedules are constrained by the supplied plan. Façade trim uses recurring motifs visible in the photographs. Window topology is now constrained by the supplied Block 58C floor plan, but it is still not a measured survey of every elevation or floor. Concealed façades, precise shaft allocation and unsupplied dimensions remain inferred.
 
 ## Open the website
 
 1. Extract the complete ZIP. Do not open `index.html` while it is still inside the archive.
-2. Open `Ulu_Pandan_Banks_Unit_Perspective/index.html` in a desktop browser with WebGL 2 and hardware acceleration enabled.
+2. Open `Ulu_Pandan_Banks_Window_Corrected/index.html` in a desktop browser with WebGL 2 and hardware acceleration enabled.
 3. No installation, internet connection, API key, package manager or external library is required.
 
 The site uses local classic JavaScript files rather than modules or network requests. Its registered-plan texture is embedded so that the model and image export can work offline.
 
 When a browser or organisation restricts local-file access, serve the extracted directory locally. With Python 3 installed, run `python start-local-server.py` from this directory; alternatively run `python -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000`. A browser policy may still prohibit local addresses. Stop a local server with Ctrl+C. A static web host can serve the directory unchanged.
+
+## Window correction — version 3
+
+The newly supplied drawing is **Block 58C, 10th, 14th, 19th, 23rd, 27th and 31st storey floor plan**, printed page 80. It is not a complete elevation or every-floor drawing set.
+
+**W1 denotes a full-height window with an approximately 300 mm parapet. It does not denote every kind of window.** The legend explicitly says other windows are standard-height unless indicated otherwise. The drawing has 38 W1 groups: eight each in pairs 305/307, 309/311, 313/315 and 321/323; six in pair 317/319. Unlabelled standard-height main-bedroom side windows are also visible.
+
+### Changes made
+
+- Removed the old rule that generated glazing on both sides of a paired wing from the length of each wall. There is now **no automatic glazing fallback**.
+- Removed generic side-window repetitions and invented small aperture rows on the lift cores. Common-corridor-facing flat walls are solid, retaining appropriate slab/joint detail instead of residential windows.
+- Created explicit opening schedules for all 31 paired wings. The 58C W1 positions are traced from the vector floor-plan labels and adjacent opening symbols, normalised to each wing, and fitted to the existing regularised façade edges. The shown three-/four-room arrangements inform the inferred repeats on other blocks.
+- Retained a standard-height side opening at the outer main-bedroom gable where the footprint supports it. Two ambiguous gables (one each in 57C 245/247 and 57A 205/207) do not receive an invented replacement aperture. Those source footprints have no clear side face suitable for the repeated template.
+- Kept service-yard recesses, screens, air-conditioning representations and non-glazed stair louvres. These are not apartment windows. Bathroom ventilation is not established by a comprehensive measured opening schedule in this model; no generic glazed row is added to substitute for that missing detail.
+- Aligned the visible elevation frames/fins to the explicit windows instead of retaining an independent grid of apparent window frames.
+- Added **Source material → Windows**, containing the supplied drawing, its scope and legend, the five wing schedules, and links to the original PDF and editable trace.
+- Replaced the old tower icon in the header and favicon with the supplied circular/wave mark in **olive green `#6d773d`**. An SVG colour filter preserves the original image geometry and makes the white field transparent; the mark is not redrawn or generated. The original WebP is included.
+
+### What is and is not source-verified
+
+The supplied drawing directly supports the **opening topology for the listed 58C floors** and the absence of bedroom/living-room windows on its common-corridor-facing kitchen walls. Repeating that topology on other occupied 58C floors and on other blocks is an inference. Alternative floors, exact opening widths, pane/mullion counts, standard-height window heights, internal layouts and complete ventilation schedules are not verified.
+
+The update preserves the existing site footprints and storey schedules rather than pretending that the new sheet supplies complete estate CAD. Window groups are projected onto those schematic façades and clipped to available face lengths; small deviations from the drawing remain where the original low-resolution footprint was regularised. W1 sill height follows the approximate 0.30 m note. A 2.40 m opening height below the assumed 3.0 m storey is a model assumption; the standard side-window sill/height are also assumed.
+
+The renderer now contains **6,338 residential glazed opening instances**, down from **12,158** in version 2: 5,050 W1 instances and 1,288 retained standard side-window instances. **Zero** generated residential-glazing instances face the common corridors. These are **model audit counts, not an independently established count of the estate's real windows**. They exclude screens, ventilation louvres and mullions.
+
+### Preserved functionality
+
+Unit-perspective surface picking, 0.6 m exterior eye offset, fixed-position look-around, lens controls, full-estate obstruction restoration, return-to-estate restoration, PNG export, block isolation, anatomy/height styles, height clipping, plan overlay and offline operation remain available. Blank corridor walls are still valid façade-picking targets; they are not incorrectly labelled as windows.
+
+### Editable schedules and checks
+
+Each `pairs[].windows[]` entry in `source/model-data.json` records its kind, flat-stack association, room, source status, map-space location, tangent, normal, width, sill and height. Editing the JSON requires running `python source/sync-model-data.py` to update the offline `js/data.js`. If a footprint is changed, re-fit its window positions; do not assume old opening coordinates remain on its new edges.
+
+`source/window-reference-trace.json` records the 38 W1 label locations and corresponding vector opening segments in PDF points. `source/window-layout-summary.json` records per-wing counts. `source/test-window-layout.cjs` checks explicit schedules and the generated geometry using Node.js without third-party packages. `source/window-correction-qa.json` records this revision's test results. The older QA files are historical version-1/version-2 records, not fresh cross-browser certification.
 
 ## Controls
 
@@ -86,7 +121,7 @@ The unit-distribution diagrams on PDF pages 2 and 3 establish the storey schedul
 
 ### Reconstructed from photographs
 
-The photographs guide the charcoal, cream and blue palette; tall vertical fins; staggered rectangular façade frames; darker recessed glazing; low-rise bands; core articulation; white roof tanks; and planting. These are explicit 3D components, not a flat photographic texture pasted on generic boxes. However, the façade treatment uses procedural templates: exact pane counts, bay dimensions and frame placement are not verified for every elevation. Service yards and external core volumes are represented, not established as a surveyed service plan.
+The photographs guide the charcoal, cream and blue palette; tall vertical fins; staggered rectangular façade frames; darker recessed glazing; low-rise bands; core articulation; white roof tanks; and planting. These are explicit 3D components, not a flat photographic texture pasted on generic boxes. The façade trim remains procedural. Version 3 constrains window groups using the additional 58C plan; exact pane counts, bay dimensions and frame placement are not verified for every elevation. Service yards and external core volumes are represented, not established as a surveyed service plan.
 
 ### Inferred or approximate
 
@@ -113,7 +148,13 @@ The site plan itself describes proposed locations as indicative and subject to c
 - `source/qa-results.json`: original-version browser smoke tests.
 - `source/unit-perspective-qa.json`: version-2 desktop, emulated-touch and geometry test results and limitations.
 - `source/test-unit-picker.cjs`: reproducible geometry tests; run `node source/test-unit-picker.cjs` from this folder.
-- `preview-unit.png`: unit-perspective interface preview.
+- `preview.png`: updated estate overview.
+- `preview-corridor.png`: corrected Block 58C façade example.
+- `assets/branding/`: original uploaded mark and olive-green SVG rendering.
+- `assets/plans/Ulu-Pandan-Banks-window-reference.pdf`: new original window-reference PDF.
+- `source/window-reference-trace.json`: vector W1 reference trace.
+- `source/window-layout-summary.json`: per-pair opening schedules and scope.
+- `source/test-window-layout.cjs`: revision-3 geometry/schedule regression tests.
 - `assets/photos/`: the six original supplied photographs, in upload order.
 - `assets/plans/`: the original PDF, rendered reference pages and map raster.
 
@@ -121,9 +162,15 @@ To edit footprints, storey schedules or core placements, edit `source/model-data
 
 Coordinates in the model data are pixels of the embedded plan. The world conversion is `x = (mapX - 640) × metresPerPixel`, `z = (mapY - 590) × metresPerPixel`; `y` is vertical. This is a local model coordinate system, not georeferenced survey data.
 
-## Testing and compatibility
+## Version-3 testing
 
-Version 2 was checked in Chromium 144 with WebGL 2 / SwiftShader under Xvfb. Browser checks covered actual screen clicks on all seven blocks, pixel-to-surface registration, fixed-position mouse-look, lens adjustment, approximate level readouts, full-estate restoration, restoration of prior isolation / clipping / layer settings, roof and empty-background rejection, reference-drawer resizing, keyboard-centre selection, Escape, camera presets and PNG export. Mobile layout, touch tap, one-finger look and pinch zoom were tested using browser-emulated touch events. The final interface preview was rendered after the last UI patch. No JavaScript or WebGL errors occurred in the completed checks.
+The completed revision passed **28 browser checks, 21 opening-layout/geometry checks and the 10 existing ray-picker regression checks**. Tests covered actual WebGL rendering, olive ink and transparent background, all seven selectable blocks, W1 counts on the supplied floors, removal of corridor glazing, standard side windows, the new source-reference tab and image dialog, clicking both glazing and solid walls into unit perspective, fixed-eye look-around, lens controls, PNG export, restoration of estate obstructions and prior settings, anatomy, plan overlay, height cuts and mobile layout. No uncaught JavaScript or pending WebGL errors were recorded.
+
+Chromium 144 / SwiftShader was run under Xvfb. The environment blocks navigation to local file URLs, so the actual packaged HTML/CSS/JS were injected into the browser and local images embedded for the tests; all packaged relative paths were separately checked. Direct-file launch, other browsers and physical touch hardware were not independently verified. The original six-photo assets, PDFs, model footprints, height schedules and unit-perspective modules were checked for preservation. See `source/window-correction-qa.json` for the full results and limitations.
+
+## Historical testing and compatibility
+
+Historical version-2 checks: version 2 was checked in Chromium 144 with WebGL 2 / SwiftShader under Xvfb. Browser checks covered actual screen clicks on all seven blocks, pixel-to-surface registration, fixed-position mouse-look, lens adjustment, approximate level readouts, full-estate restoration, restoration of prior isolation / clipping / layer settings, roof and empty-background rejection, reference-drawer resizing, keyboard-centre selection, Escape, camera presets and PNG export. Mobile layout, touch tap, one-finger look and pinch zoom were tested using browser-emulated touch events. The final interface preview was rendered after the last UI patch. No JavaScript or WebGL errors occurred in the completed checks.
 
 Ten independent geometry tests exercise exact oriented-box and triangle intersection, nearest occluders, parallel rays, layer filtering, isolation, clipping and roof-plant tessellation. Test results are recorded in `source/unit-perspective-qa.json`. The first browser run completed its 29 core checks but hit an overall time limit during later preview work; export, keyboard-centre selection and touch were then tested successfully in a separate run. Software-rendered interaction checks disabled shadows for performance; this does not change scene geometry or picking.
 
@@ -131,4 +178,4 @@ This environment blocks browser URL navigation. Tests loaded the packaged HTML, 
 
 ## Sources and rights
 
-Only the user's supplied six photographs and three-page PDF were used as architectural references. Original photographs and PDF bytes are retained for comparison. This reconstruction does not assert ownership of the photographs, brochure or underlying architectural design, and is not an official HDB product. Obtain any required permission before public redistribution of source materials or design imagery. No external font files, trackers, analytics, web services or third-party runtime libraries are included.
+The user's six photographs, three-page estate PDF and additional one-page window-reference PDF were used as architectural references. The uploaded logo is used only for the viewer branding. Original photographs and PDF bytes are retained for comparison. This reconstruction does not assert ownership of the photographs, brochure or underlying architectural design, and is not an official HDB product. Obtain any required permission before public redistribution of source materials or design imagery. No external font files, trackers, analytics, web services or third-party runtime libraries are included.

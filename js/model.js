@@ -1,6 +1,7 @@
 /* Parametric reconstruction, not an as-built BIM.
  * Plan polygons and stack schedules: supplied PDF. Elevation motifs: supplied photographs.
- * Internal shaft layouts, concealed elevations and all vertical dimensions are inferred.
+ * Window topology: supplied Block 58C floor plan; repeats outside its listed floors are inferred.
+ * Internal shaft layouts, concealed elevations and vertical dimensions are inferred.
  * Edit source/model-data.json and mirror it into js/data.js to refine the model.
  */
 'use strict';
@@ -22,41 +23,57 @@
  function outlineRail(poly,y,b,cat=6){for(let i=0;i<poly.length;i++)rail(poly[i],poly[(i+1)%poly.length],y,b,cat)}
  function floorMarker(p,u,n,level,b){scene.orientedBox(p,1.35,.85,.035,u,n,C.trim,3,b,8,level)}
  function slab(poly,y,b,c=C.trim,thick=.22,cat=1){scene.polygon(poly,y,y+thick,c,cat,b)}
+ // Version 3: glazing comes ONLY from explicit plan-based opening schedules.
+ // Wall length never implies a window. Corridor-facing walls receive joints, not glazing.
  function facade(pair,poly,c,axis,out){
-  const b=D.blocks[pair.block].id,H=top(pair.storeys),start=F(pair.firstResidential),isTall=pair.storeys>20;
+  const b=D.blocks[pair.block].id,H=top(pair.storeys),start=F(pair.firstResidential),tall=pair.storeys>20;
+  const valid=f=>!(tall&&(f===17||f===34));
   let area=poly.reduce((s,p,i)=>{let q=poly[(i+1)%poly.length];return s+p[0]*q[1]-q[0]*p[1]},0),sign=area>0?1:-1;
   for(let i=0;i<poly.length;i++){
    let a=poly[i],q=poly[(i+1)%poly.length],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);if(len<.35)continue;
    let u=[dx/len,dz/len],n=[sign*u[1],-sign*u[0]],facing=dot(n,out),middle=[(a[0]+q[0])/2,(a[1]+q[1])/2];
-   const B=(s,y,w,h,d,col,cat=3,mat=0,off=.1)=>scene.orientedBox([middle[0]+u[0]*s+n[0]*off,y,middle[1]+u[1]*s+n[1]*off],w,h,d,u,n,col,cat,b,mat);
-   if(Math.abs(facing)>.62&&len>1.35){
-    let front=facing>0,style=front?pair.facade:(isTall?'vertical':'horizontal'),bays=Math.max(1,Math.round(len/(front?2.65:3.0))),bw=len/bays;
-    for(let f=pair.firstResidential;f<=pair.storeys;f++){
-     if(isTall&&(f===17||f===34))continue;
-     let y=F(f),glassH=isTall?1.96:1.85;
-     for(let k=0;k<bays;k++){let x=-len/2+(k+.5)*bw;B(x,y+1.61,bw-.26,glassH,.075,(f+k)%7===0?C.glass2:C.glass,2,1,.035);}
-     B(0,y+.33,len+.06,style==='framed'?.055:.14,.16,style==='framed'?C.wallDark:C.trim,3,0,.09);
-     if(style==='horizontal'){B(0,y+2.68,len+.12,.16,.30,C.trim,3,0,.18);B(0,y+.78,len,.09,.2,C.trim,3,0,.12)}
+   const B=(y,w,h,d,col,cat=3,off=.08)=>scene.orientedBox([middle[0]+n[0]*off,y,middle[1]+n[1]*off],w,h,d,u,n,col,cat,b);
+   for(let f=pair.firstResidential;f<=pair.storeys;f++){
+    if(!valid(f))continue;
+    B(F(f)+.13,len,.045,.055,C.wallDark,1,.04);
+    if(facing>.62&&pair.facade==='horizontal'){
+     B(F(f)+2.84,len+.08,.16,.26,C.trim,3,.14);
+     B(F(f)+.30,len,.09,.18,C.trim,3,.10);
     }
-    if(style==='vertical'){
-     for(let k=0;k<=bays;k++)B(-len/2+k*bw,(start+H)/2,.38,H-start+.35,.48,C.white,3,0,.28);
-     for(let f=pair.firstResidential;f<=pair.storeys;f++)if(!(isTall&&(f===17||f===34)))B(0,F(f)+2.8,len,.1,.18,C.trim,3,0,.16);
-    }else if(style==='framed'){
-     const ranges=[[pair.firstResidential,16],[18,33],[35,pair.storeys]].filter(r=>r[0]<=r[1]&&r[0]<=pair.storeys).map(r=>[r[0],Math.min(r[1],pair.storeys)]);
-     for(let k=0;k<bays;k++){let x=-len/2+(k+.5)*bw;for(let [st,en] of ranges){for(let f=st;f<=en;){let group=Math.min(en-f+1,2+((k+f+i)%3===0?1:0)),bottom=F(f)+.30,height=group*3-.82,w=bw-(.35+((k+f)%2)*.16);let xShift=((k+f+i)%3-1)*.13; x+=xShift;B(x-w/2,bottom+height/2,.26,height,.32,C.trim,3,0,.27);B(x+w/2,bottom+height/2,.26,height,.32,C.trim,3,0,.27);B(x,bottom,w,.24,.32,C.trim,3,0,.27);B(x,bottom+height,w,.24,.32,C.trim,3,0,.27);f+=group;x-=xShift;}}}
-     B(-len/2+.08,(start+H)/2,.17,H-start,.25,C.bronze,3,0,.16);B(len/2-.08,(start+H)/2,.17,H-start,.25,C.bronze,3,0,.16);
-    }else{
-     for(let k=0;k<=bays;k++)B(-len/2+k*bw,(start+H)/2,.12,H-start,.18,C.trim,3,0,.14);
+    if(Math.abs(facing)<.35&&len>3.8&&(f%5===0||f===33||f===44))floorMarker([middle[0]+n[0]*.12,F(f)+1.55,middle[1]+n[1]*.12],u,n,f,b);
+   }
+  }
+  if(!Array.isArray(pair.windows))throw new Error('Missing explicit window schedule for '+pair.block+' '+pair.units.join('/'));
+  scene.windowAudit=scene.windowAudit||[];
+  for(let [index,o] of pair.windows.entries()){
+   const q=W(o.position),u=o.tangent,n=o.normal,w=o.width,h=o.height,sill=o.sill,front=o.kind==='W1';
+   if(front&&dot(n,out)<.60)throw new Error('W1 window must face outward: '+o.id);
+   if(!front&&Math.abs(dot(n,out))>.20)throw new Error('Standard gable window must not face a corridor: '+o.id);
+   const B=(x,y,ww,hh,dd,col,cat=3,mat=0,off=.08)=>scene.orientedBox([q[0]+u[0]*x+n[0]*off,y,q[1]+u[1]*x+n[1]*off],ww,hh,dd,u,n,col,cat,b,mat);
+   for(let f=pair.firstResidential;f<=pair.storeys;f++){
+    if(!valid(f))continue;let y=F(f),bottom=y+sill;
+    B(0,bottom+h/2,w,h,.06,(f+index)%7===0?C.glass2:C.glass,2,1,.042);
+    // A window bank is one opening; the fine internal members are mullions, not extra windows.
+    for(let side of [-1,1])B(side*w/2,bottom+h/2,.065,h+.12,.115,C.charcoal,3,0,.095);
+    for(let level of [bottom,bottom+h])B(0,level,w+.10,.065,.115,C.charcoal,3,0,.095);
+    let panes=w>2.4?3:2;for(let k=1;k<panes;k++)B(-w/2+k*w/panes,bottom+h/2,.032,h,.07,'#8b9489',3,0,.085);
+    if(!front)B(0,bottom-.04,w+.20,.10,.20,C.trim,3,0,.13);
+    if(front&&pair.facade==='vertical')B(0,y+2.84,w+.30,.105,.16,C.trim,3,0,.16);
+    scene.windowAudit.push({id:o.id,block:pair.block,pair:pair.units.join('/'),unit:o.unit,level:f,kind:o.kind,face:o.face,normal:n,outwardDot:dot(n,out),position:[q[0],bottom+h/2,q[1]],width:w,height:h,sourceStatus:o.sourceStatus});
+   }
+   // Align elevation trim to actual openings rather than an independent fake-window grid.
+   if(front&&pair.facade==='vertical'){
+    for(let side of [-1,1])B(side*(w/2+.14),(start+H)/2,.20,H-start+.20,.38,C.white,3,0,.22);
+   }else if(front&&pair.facade==='framed'){
+    const ranges=[[pair.firstResidential,Math.min(16,pair.storeys)],[Math.max(18,pair.firstResidential),Math.min(33,pair.storeys)],[Math.max(35,pair.firstResidential),pair.storeys]].filter(r=>r[0]<=r[1]);
+    for(let [st,en] of ranges)for(let f=st;f<=en;){
+     let group=Math.min(en-f+1,2+((index+f)%3===0?1:0)),lo=F(f)+.22,hi=F(f+group-1)+2.78,ww=w+.22;
+     for(let side of [-1,1])B(side*ww/2,(lo+hi)/2,.20,hi-lo,.26,C.trim,3,0,.22);
+     for(let yy of [lo,hi])B(0,yy,ww,.19,.26,C.trim,3,0,.22);
+     f+=group;
     }
-   }else{
-    // Solid gable / service elevation. Floor joints, small apertures and model storey plaques.
-    for(let f=pair.firstResidential;f<=pair.storeys;f++){
-     if(isTall&&(f===17||f===34))continue;
-     B(0,F(f)+.13,len,.045,.055,C.wallDark,1,0,.04);
-     if(len>3.2&&facing<.4){B(len*.25,F(f)+1.9,.85,1.05,.055,C.glass,2,1,.04);B(len*.25,F(f)+1.3,1.0,.10,.14,C.trim,3,0,.12)}
-     if(len>3.8&&(f%5===0||f===33||f===44))floorMarker([middle[0]+n[0]*.12,F(f)+1.55,middle[1]+n[1]*.12],u,n,f,b);
-    }
-    if(len>2.8){B(-len/2+.08,(start+H)/2,.14,H-start,.14,C.trim,3,0,.08);B(len/2-.08,(start+H)/2,.14,H-start,.14,C.trim,3,0,.08)}
+   }else if(front&&pair.facade==='horizontal'){
+    for(let side of [-1,1])B(side*(w/2+.10),(start+H)/2,.11,H-start,.17,C.trim,3,0,.13);
    }
   }
  }
@@ -105,7 +122,7 @@
   scene.orientedBox([c[0],(H+2.7)/2,c[1]],w,H+2.7,d,u,v,C.charcoal,4,id);
   scene.orientedBox([c[0]-u[0]*(w/2+1.05),H/2,c[1]-u[1]*(w/2+1.05)],2.1,H,4.7,u,v,C.wallDark,4,id);
   for(let k=0;k<3;k++){let x=(k-1)*.56;scene.orientedBox([c[0]+u[0]*x+v[0]*(d/2+.08),(H+2.5)/2,c[1]+u[1]*x+v[1]*(d/2+.08)],.20,H+2.5,.23,u,v,C.blue,4,id);}
-  for(let f=2;f<=h;f+=2){let y=F(f)+1.7;scene.orientedBox([c[0]-u[0]*2.3+v[0]*(d/2+.035),y,c[1]-u[1]*2.3+v[1]*(d/2+.035)],.55,.65,.08,u,v,'#202923',4,id)}
+  // No invented aperture pattern on the lift core. Stair louvres remain non-glazed service details.
   let stair=[c[0]+u[0]*(w/2+1.25),c[1]+u[1]*(w/2+1.25)];scene.orientedBox([stair[0],H/2,stair[1]],2.6,H,5.2,u,v,C.white,4,id);
   for(let f=2;f<=h;f++){scene.orientedBox([stair[0]+v[0]*2.64,F(f)+1.65,stair[1]+v[1]*2.64],1.65,.95,.07,u,v,'#5c655c',4,id,2);}
   for(let k=0;k<(h>20?4:3);k++){let x=(k-(h>20?1.5:1))*1.8;scene.cylinder([c[0]+u[0]*x,H+3.4,c[1]+u[1]*x],.72,1.5,C.white,7,id);}
@@ -158,6 +175,7 @@
   for(let i=0;i<110;i++){let t=random(),a=W([84,124]),b=W([1233,487]),q=mix(a,b,t),z=q[1]+random()*5;if(!polys.some(p=>inside([q[0],z],p)))scene.sphere([q[0],.85,z],[2.4+random()*2,1.8,2.5],C.tree[i%5]);}
  }
  function build(){site();for(let pair of D.pairs)buildWing(pair);for(let [name,bd]of Object.entries(D.blocks))buildCore(name,bd);amenities();landscaping();
+  scene.stats.fullHeightWindows=scene.windowAudit.filter(w=>w.kind==='W1').length;scene.stats.standardSideWindows=scene.windowAudit.filter(w=>w.kind==='standard').length;scene.stats.corridorWindows=scene.windowAudit.filter(w=>w.outwardDot<-.2).length;
   U.model={scene,data:D,W,P,F,top,inside,colors:C};return U.model;}
  U.buildModel=build;
 })(window.UPB,window.UPB_DATA);

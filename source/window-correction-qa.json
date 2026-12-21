@@ -1,0 +1,267 @@
+{
+  "version": "3.0-window-plan-correction",
+  "environment": "Chromium 144 / WebGL 2 SwiftShader under Xvfb; actual packaged HTML, CSS and JS injected locally because file URL navigation is blocked by environment policy. Local image assets embedded for visual tests.",
+  "browserTests": [
+    {
+      "test": "Updated WebGL viewer initializes",
+      "pass": true
+    },
+    {
+      "test": "Olive SVG with embedded original mark loads offline",
+      "pass": true
+    },
+    {
+      "test": "Logo ink is olive #6d773d and background transparent",
+      "pass": true,
+      "pixels": {
+        "ink": [
+          108,
+          118,
+          61,
+          254
+        ],
+        "background": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "test": "No residential glazing faces a corridor",
+      "pass": true,
+      "stats": {
+        "boxes": 88789,
+        "trees": 329,
+        "fullHeightWindows": 5050,
+        "standardSideWindows": 1288,
+        "corridorWindows": 0,
+        "instances": 91031,
+        "staticTriangles": 12029,
+        "buildMs": 8247
+      }
+    },
+    {
+      "test": "Rendered W1 count follows occupied-floor schedules",
+      "pass": true
+    },
+    {
+      "test": "Known standard-height side windows remain",
+      "pass": true
+    },
+    {
+      "test": "Shown 58C floor has 38 W1 groups",
+      "pass": true
+    },
+    {
+      "test": "Every rendered glass instance has an explicit schedule",
+      "pass": true
+    },
+    {
+      "test": "No apartment windows on sky-terrace levels",
+      "pass": true
+    },
+    {
+      "test": "Window-reference tab contains the supplied plan and scope",
+      "pass": true
+    },
+    {
+      "test": "Window-reference image opens in source comparison dialog",
+      "pass": true
+    },
+    {
+      "test": "Facade picker still finds all seven blocks",
+      "pass": true,
+      "samples": 189,
+      "blocks": [
+        "57A",
+        "57B",
+        "57C",
+        "57D",
+        "58A",
+        "58B",
+        "58C"
+      ]
+    },
+    {
+      "test": "Clicking corrected glazing enters unit perspective",
+      "pass": true
+    },
+    {
+      "test": "Unit camera remains 0.6m outside picked surface",
+      "pass": true
+    },
+    {
+      "test": "Fixed-eye look-around remains functional",
+      "pass": true
+    },
+    {
+      "test": "Unit-view lens control works",
+      "pass": true
+    },
+    {
+      "test": "Unit-perspective PNG export works",
+      "pass": true
+    },
+    {
+      "test": "Exiting unit perspective restores estate settings",
+      "pass": true
+    },
+    {
+      "test": "Anatomy rendering remains available",
+      "pass": true
+    },
+    {
+      "test": "Registered site-plan overlay still works",
+      "pass": true
+    },
+    {
+      "test": "Height clipping remains available",
+      "pass": true
+    },
+    {
+      "test": "No uncaught browser exceptions",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "test": "Mobile layout has no page-level horizontal overflow",
+      "pass": true
+    },
+    {
+      "test": "Olive logo remains visible in mobile header",
+      "pass": true
+    },
+    {
+      "test": "Mobile controls drawer opens",
+      "pass": true
+    },
+    {
+      "test": "WebGL reports no pending errors",
+      "pass": true
+    },
+    {
+      "test": "Solid wall remains a valid unit-perspective target after window removal",
+      "pass": true
+    },
+    {
+      "test": "Entering from a solid wall restores estate obstructions and exit restores isolation",
+      "pass": true
+    }
+  ],
+  "geometryTests": [
+    {
+      "test": "Seven blocks, 31 pairs and 62 unique flat stacks",
+      "pass": true
+    },
+    {
+      "test": "Every paired wing has explicit opening data",
+      "pass": true
+    },
+    {
+      "test": "W1 group counts follow the 4-room / 3-room reference templates",
+      "pass": true
+    },
+    {
+      "test": "Block 58C has 38 W1 groups in its complete typical-floor layout",
+      "pass": true
+    },
+    {
+      "test": "All listed reference floors are explicit",
+      "pass": true
+    },
+    {
+      "test": "No W1 opening faces a common corridor",
+      "pass": true
+    },
+    {
+      "test": "Standard-height retained openings are outer gable windows, not rear rows",
+      "pass": true
+    },
+    {
+      "test": "W1 openings retain the source approximate 0.30m parapet",
+      "pass": true
+    },
+    {
+      "test": "Opening IDs are unique",
+      "pass": true
+    },
+    {
+      "test": "Every opening belongs to a unit in its paired wing",
+      "pass": true
+    },
+    {
+      "test": "Normals and tangents are orthonormal and all dimensions positive",
+      "pass": true
+    },
+    {
+      "test": "Opening centres lie on the existing regularised shell within 5cm",
+      "pass": true,
+      "maximumMetres": 0.022655027945097935
+    },
+    {
+      "test": "All generated geometry values are finite",
+      "pass": true
+    },
+    {
+      "test": "Every generated glazing instance is linked to a scheduled opening",
+      "pass": true
+    },
+    {
+      "test": "No residential glazing appears on the sky-terrace levels",
+      "pass": true
+    },
+    {
+      "test": "Per-block first-residential and roof schedules are respected",
+      "pass": true
+    },
+    {
+      "test": "Every directly referenced 58C floor contains 38 W1 openings",
+      "pass": true
+    },
+    {
+      "test": "Every directly referenced 58C floor retains 10 standard gable openings",
+      "pass": true
+    },
+    {
+      "test": "Inferred repeats are not presented as fully surveyed openings",
+      "pass": true
+    },
+    {
+      "test": "Model audit contains 5,050 W1 and 1,288 standard side openings",
+      "pass": true
+    },
+    {
+      "test": "All corridor-facing glazing has been removed",
+      "pass": true
+    }
+  ],
+  "pickerRegressionTests": {
+    "passed": 10,
+    "script": "source/test-unit-picker.cjs"
+  },
+  "audit": {
+    "oldGlazedOpeningInstances": 12158,
+    "newGlazedOpeningInstances": 6338,
+    "W1": 5050,
+    "standardSide": 1288,
+    "corridorFacingGlazing": 0,
+    "removedNet": 5820,
+    "reference58CFloorW1": 38
+  },
+  "preservationChecks": {
+    "siteFootprintsAndStoreySchedulesUnchanged": true,
+    "engineAndUnitPerspectiveModulesUnchanged": true,
+    "originalSourcePDFAndLogoRetainedByteForByte": true,
+    "assetReferencesResolve": true
+  },
+  "errors": [],
+  "limitations": [
+    "Opening topology on other blocks and unlisted floors is inferred. Counts are model audit counts, not verified estate totals.",
+    "Opening dimensions and floor heights remain schematic.",
+    "Direct file URL launch was blocked by the test environment, not independently verified.",
+    "Firefox, Safari, physical touch devices and favicon rendering across browsers not independently tested.",
+    "Software-rendered interaction checks disabled shadows; overview screenshot re-enabled shadows."
+  ]
+}

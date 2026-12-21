@@ -1,0 +1,102 @@
+{
+  "tests": [
+    {
+      "test": "Seven blocks, 31 pairs and 62 unique flat stacks",
+      "pass": true
+    },
+    {
+      "test": "Every paired wing has explicit opening data",
+      "pass": true
+    },
+    {
+      "test": "W1 group counts follow the 4-room / 3-room reference templates",
+      "pass": true
+    },
+    {
+      "test": "Block 58C has 38 W1 groups in its complete typical-floor layout",
+      "pass": true
+    },
+    {
+      "test": "All listed reference floors are explicit",
+      "pass": true
+    },
+    {
+      "test": "No W1 opening faces a common corridor",
+      "pass": true
+    },
+    {
+      "test": "Standard-height retained openings are outer gable windows, not rear rows",
+      "pass": true
+    },
+    {
+      "test": "W1 openings retain the source approximate 0.30m parapet",
+      "pass": true
+    },
+    {
+      "test": "Opening IDs are unique",
+      "pass": true
+    },
+    {
+      "test": "Every opening belongs to a unit in its paired wing",
+      "pass": true
+    },
+    {
+      "test": "Normals and tangents are orthonormal and all dimensions positive",
+      "pass": true
+    },
+    {
+      "test": "Opening centres lie on the existing regularised shell within 5cm",
+      "pass": true,
+      "maximumMetres": 0.022655027945097935
+    },
+    {
+      "test": "All generated geometry values are finite",
+      "pass": true
+    },
+    {
+      "test": "Every generated glazing instance is linked to a scheduled opening",
+      "pass": true
+    },
+    {
+      "test": "No residential glazing appears on the sky-terrace levels",
+      "pass": true
+    },
+    {
+      "test": "Per-block first-residential and roof schedules are respected",
+      "pass": true
+    },
+    {
+      "test": "Every directly referenced 58C floor contains 38 W1 openings",
+      "pass": true
+    },
+    {
+      "test": "Every directly referenced 58C floor retains 10 standard gable openings",
+      "pass": true
+    },
+    {
+      "test": "Inferred repeats are not presented as fully surveyed openings",
+      "pass": true
+    },
+    {
+      "test": "Model audit contains 5,050 W1 and 1,288 standard side openings",
+      "pass": true
+    },
+    {
+      "test": "All corridor-facing glazing has been removed",
+      "pass": true
+    }
+  ],
+  "stats": {
+    "boxes": 88789,
+    "trees": 329,
+    "fullHeightWindows": 5050,
+    "standardSideWindows": 1288,
+    "corridorWindows": 0
+  },
+  "totalGlazing": 6338,
+  "limitations": [
+    "Counts are model audit counts, not verified estate totals.",
+    "Other blocks and unlisted floors use inferred repeats.",
+    "The pre-existing footprint and assumed heights limit positional precision."
+  ]
+}

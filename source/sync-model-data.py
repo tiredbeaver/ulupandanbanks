@@ -25,6 +25,16 @@ try:
         assert pair["firstResidential"] <= pair["storeys"], "First floor exceeds roof height."
         assert len(pair["outline"]) >= 3, "Footprint requires at least three vertices."
         assert pair["rooms"] in (3, 4), "Flat type must be three- or four-room."
+        openings = pair.get("windows", [])
+        assert len(openings) > 0, "Every paired wing needs an explicit window schedule."
+        w1 = [o for o in openings if o["kind"] == "W1"]
+        assert len(w1) == 2 * pair["rooms"], "W1 group count must match this revision's source-based flat-type template."
+        for o in openings:
+            assert o["unit"] in pair["units"], "Opening assigned to the wrong paired wing."
+            assert o["width"] > 0 and o["height"] > 0 and o["sill"] >= 0, "Invalid window dimensions."
+            normal = o["normal"]
+            facing = sum(normal[i] * pair["outward"][i] for i in range(2))
+            assert facing > 0.6 if o["kind"] == "W1" else abs(facing) < 0.2, "Window faces a corridor or is not on its specified façade."
         floors = range(pair["firstResidential"], pair["storeys"] + 1)
         n = sum(1 for f in floors if not (pair["storeys"] >= 33 and f in (17, 34)))
         counts[pair["block"]][pair["rooms"]] += n * len(pair["units"])
