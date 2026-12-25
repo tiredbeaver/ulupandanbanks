@@ -1,0 +1,271 @@
+{
+  "version": "1.0-green-frontage",
+  "passed": 38,
+  "tests": [
+    {
+      "test": "Three carparks have independent frontage records",
+      "pass": true
+    },
+    {
+      "test": "Banks frontage remains on the always-visible base layer",
+      "pass": true
+    },
+    {
+      "test": "Vista and Glades buffers follow the optional context layer",
+      "pass": true
+    },
+    {
+      "test": "Cycle lane is red and the pedestrian path grey",
+      "pass": true
+    },
+    {
+      "test": "Cycle and pedestrian bands abut exactly",
+      "pass": true
+    },
+    {
+      "test": "Pedestrian width is consistently 2.2m",
+      "pass": true
+    },
+    {
+      "test": "Cycle width is consistently 3m",
+      "pass": true
+    },
+    {
+      "test": "Roadside grass provides a 2.4m strip",
+      "pass": true
+    },
+    {
+      "test": "Separate grass verge exists on the carpark side",
+      "pass": true
+    },
+    {
+      "test": "No carpark is moved into the path",
+      "pass": true
+    },
+    {
+      "test": "All frontages cover the complete carpark width",
+      "pass": true
+    },
+    {
+      "test": "Section station endpoints meet without gaps",
+      "pass": true
+    },
+    {
+      "test": "Median and viaduct endpoints match across project boundaries",
+      "pass": true
+    },
+    {
+      "test": "All road sections have four lanes in each direction",
+      "pass": true
+    },
+    {
+      "test": "All sections use the same central reserve / viaduct offset",
+      "pass": true
+    },
+    {
+      "test": "Train has exactly six carriages on a single track",
+      "pass": true
+    },
+    {
+      "test": "Train remains entirely within the Banks road section",
+      "pass": true
+    },
+    {
+      "test": "All new geometry is finite",
+      "pass": true
+    },
+    {
+      "test": "vista: pedestrian surface is actual continuous geometry",
+      "pass": true
+    },
+    {
+      "test": "vista: pedestrian route excluded from random planting",
+      "pass": true
+    },
+    {
+      "test": "vista: cycle surface is actual continuous geometry",
+      "pass": true
+    },
+    {
+      "test": "vista: cycle route excluded from random planting",
+      "pass": true
+    },
+    {
+      "test": "vista: hidden surroundings cannot leave floating cycle geometry",
+      "pass": true
+    },
+    {
+      "test": "banks: pedestrian surface is actual continuous geometry",
+      "pass": true
+    },
+    {
+      "test": "banks: pedestrian route excluded from random planting",
+      "pass": true
+    },
+    {
+      "test": "banks: cycle surface is actual continuous geometry",
+      "pass": true
+    },
+    {
+      "test": "banks: cycle route excluded from random planting",
+      "pass": true
+    },
+    {
+      "test": "glades: pedestrian surface is actual continuous geometry",
+      "pass": true
+    },
+    {
+      "test": "glades: pedestrian route excluded from random planting",
+      "pass": true
+    },
+    {
+      "test": "glades: cycle surface is actual continuous geometry",
+      "pass": true
+    },
+    {
+      "test": "glades: cycle route excluded from random planting",
+      "pass": true
+    },
+    {
+      "test": "glades: hidden surroundings cannot leave floating cycle geometry",
+      "pass": true
+    },
+    {
+      "test": "Both paths remain supported across seam -60",
+      "pass": true
+    },
+    {
+      "test": "Both paths remain supported across seam 139",
+      "pass": true
+    },
+    {
+      "test": "Existing context ground-tree positions remain clear of both paths",
+      "pass": true
+    },
+    {
+      "test": "All residential opening counts remain unchanged",
+      "pass": true
+    },
+    {
+      "test": "Two level-34 sky bridges remain",
+      "pass": true
+    },
+    {
+      "test": "Frontage cannot be picked as an apartment",
+      "pass": true
+    }
+  ],
+  "dimensions": {
+    "roadsideGrass": 2.4,
+    "cycleWidth": 3,
+    "pedestrianWidth": 2.2,
+    "landsideGrass": 2.5,
+    "cycleColor": "#b34e48",
+    "pedestrianColor": "#bfc1bb",
+    "grassColor": "#8a9c64"
+  },
+  "alignment": {
+    "oldBanksMedian": 111.2873840564417,
+    "newMedian": 123.2873840564417,
+    "outwardShift": 12,
+    "warning": "Grass buffer with a red cycling lane directly abutting a grey pedestrian path, as requested. Widths, road offset, planting and access treatments are illustrative, not surveyed. The incomplete viaduct instruction is not treated as a relocation brief: it stays over the modelled central road reserve."
+  },
+  "segments": [
+    {
+      "key": "vista",
+      "layerId": 110,
+      "range": [
+        -346,
+        -60
+      ],
+      "walk": [
+        94.08738405644169,
+        96.2873840564417
+      ],
+      "cycle": [
+        96.2873840564417,
+        99.2873840564417
+      ],
+      "grass": [
+        91.58738405644169,
+        101.6873840564417
+      ],
+      "median": 123.2873840564417,
+      "carriagewayWidth": 16,
+      "lanesEachWay": 4,
+      "joinStart": [
+        -358.42767315590856,
+        -80.28313760386878
+      ],
+      "joinEnd": [
+        -116.51549492914414,
+        72.2766802564779
+      ],
+      "viaductCenterOffset": 123.2873840564417
+    },
+    {
+      "key": "banks",
+      "layerId": 0,
+      "range": [
+        -60,
+        139
+      ],
+      "walk": [
+        94.08738405644169,
+        96.2873840564417
+      ],
+      "cycle": [
+        96.2873840564417,
+        99.2873840564417
+      ],
+      "grass": [
+        91.58738405644169,
+        101.6873840564417
+      ],
+      "median": 123.2873840564417,
+      "carriagewayWidth": 16,
+      "lanesEachWay": 4,
+      "joinStart": [
+        -116.51549492914414,
+        72.2766802564779
+      ],
+      "joinEnd": [
+        51.808013697171006,
+        178.42844163483102
+      ],
+      "viaductCenterOffset": 123.2873840564417
+    },
+    {
+      "key": "glades",
+      "layerId": 210,
+      "range": [
+        139,
+        331
+      ],
+      "walk": [
+        94.08738405644169,
+        96.2873840564417
+      ],
+      "cycle": [
+        96.2873840564417,
+        99.2873840564417
+      ],
+      "grass": [
+        91.58738405644169,
+        101.6873840564417
+      ],
+      "median": 123.2873840564417,
+      "carriagewayWidth": 16,
+      "lanesEachWay": 4,
+      "joinStart": [
+        51.808013697171006,
+        178.42844163483102
+      ],
+      "joinEnd": [
+        214.21059488436956,
+        280.8462214571617
+      ],
+      "viaductCenterOffset": 123.2873840564417
+    }
+  ]
+}

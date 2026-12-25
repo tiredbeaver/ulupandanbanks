@@ -23,7 +23,7 @@
   if(v< -1e-7||u+v>1.0000001)return Infinity;
   const t=V.dot(e2,q)*inv;return t>1e-5?t:Infinity;
  }
- function visible(item,s){return !(item.block>=100&&!s.surroundings)&&!(s.isolate&&item.block>0&&item.block<100&&item.block!==s.isolate)&&
+ function visible(item,s){return !(item.cat===14&&(s.isolate||item.clipFloor>s.clip))&&!(item.block>=100&&!s.surroundings)&&!(s.isolate&&item.block>0&&item.block<100&&item.block!==s.isolate)&&
    !(item.cat===8&&!s.trees)&&!((item.cat===10||item.cat===13)&&!s.amenities)&&
    !(item.cat===7&&!s.roof)&&!(item.cat===12&&!s.plan)&&(item.block>=100||item.lo[1]<=s.clip+1e-6);}
  class GeometryPicker{
@@ -35,13 +35,13 @@
      const p=all.slice(i,i+3),axes=[all.slice(i+3,i+6),all.slice(i+6,i+9),all.slice(i+9,i+12)];
      const sq=axes.map(a=>V.dot(a,a));if(sq.some(x=>x<EPS))continue;
      const half=p.map((_,k)=>.5*axes.reduce((s,a)=>s+Math.abs(a[k]),0));
-     this.items.push({type,p,axes,sq,lo:p.map((v,k)=>v-half[k]),hi:p.map((v,k)=>v+half[k]),cat:all[i+16],block:all[i+17],unit:scene.unitByInstance?.[type]?.[i/19]??null});
+     this.items.push({type,p,axes,sq,lo:p.map((v,k)=>v-half[k]),hi:p.map((v,k)=>v+half[k]),cat:all[i+16],block:all[i+17],clipFloor:all[i+18],unit:scene.unitByInstance?.[type]?.[i/19]??null});
     }
    }
    const a=scene.static;
    for(let i=0;i<a.length;i+=45){
     const verts=[a.slice(i,i+3),a.slice(i+15,i+18),a.slice(i+30,i+33)];
-    this.items.push({type:'triangle',verts,normal:a.slice(i+3,i+6),lo:[0,1,2].map(k=>Math.min(...verts.map(v=>v[k]))),hi:[0,1,2].map(k=>Math.max(...verts.map(v=>v[k]))),cat:a[i+12],block:a[i+13]});
+    this.items.push({type:'triangle',verts,normal:a.slice(i+3,i+6),lo:[0,1,2].map(k=>Math.min(...verts.map(v=>v[k]))),hi:[0,1,2].map(k=>Math.max(...verts.map(v=>v[k]))),cat:a[i+12],block:a[i+13],clipFloor:a[i+14]});
    }
    this.nodeCount=0;this.root=this.build(this.items.slice());this.buildMs=performance.now()-start;
   }

@@ -1,0 +1,37 @@
+{
+  "version": "5.1-level34-sky-garden-links",
+  "results": {
+    "sky-garden-browser-tests.json": {
+      "passed": 51,
+      "failed": 0
+    },
+    "sky-garden-geometry-tests.json": {
+      "passed": 24,
+      "failed": 0
+    },
+    "sky-garden-connectivity-tests.json": {
+      "passed": 9,
+      "failed": 0
+    },
+    "sky-garden-preservation-tests.json": {
+      "passed": 5,
+      "failed": 0
+    },
+    "surroundings-geometry-tests.json": {
+      "passed": 25,
+      "failed": 0
+    }
+  },
+  "javascriptSyntax": "All JS files passed node --check",
+  "linkedLocalFilesMissing": [],
+  "fontBinariesIncluded": false,
+  "otherRegressionChecks": {
+    "windowLayout": 21,
+    "rayPicker": 10,
+    "unitTooltips": 22
+  },
+  "limitations": [
+    "Bridge alignment, widths, details and planting are schematic; level and inter-block connectivity follow user correction.",
+    "Real browser tests use Chromium / SwiftShader with reduced render resolution and shadows disabled. Physical devices and other browser engines were not independently checked."
+  ]
+}

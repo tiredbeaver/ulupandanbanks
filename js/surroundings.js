@@ -37,10 +37,12 @@
    const roadPaths=project.roads.map(p=>P(project,p)),walks=project.paths.map(p=>P(project,p));
    for(const line of roadPaths){path(line,8.0,id,.02,C.trim);path(line,7.4,id,.13,C.road);}
    for(const line of walks)path(line,2.5,id,.12,C.path);
-   // Main-road extensions join the same corridor without replacing the Banks road.
-   const mainRoad=P(project,project.mainRoad);path(mainRoad,20.5,id,-.05,'#a9ada7');path(mainRoad,1,id,.07,'#b6bc92');
+   // Highway, median and active-mobility paths are one alignment, split only
+   // by visibility layer. This replaces the former overlapping road fragments.
+   const frontSegment=U.Frontage.config.segments.find(s=>s.key===project.key);
+   const mainRoad=[U.Frontage.point(frontSegment.s0,U.Frontage.config.medianOffset),U.Frontage.point(frontSegment.s1,U.Frontage.config.medianOffset)];
+   U.Frontage.add(sc,project.key);
    if(project.eastRoad)path(P(project,project.eastRoad),14,id,-.05,'#a9ada7');
-   for(let i=1;i<mainRoad.length;i++){let a=mainRoad[i-1],b=mainRoad[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/len,(b[1]-a[1])/len],v=[-u[1],u[0]];for(let d=0;d<len;d+=9)for(let s of [-1,1])sc.orientedBox([a[0]+u[0]*d+v[0]*s*5.2,.15,a[1]+u[1]*d+v[1]*s*5.2],3.5,.025,.14,u,v,'#e5e4d6',9,id);}
    for(const block of project.blocks){
     const b=block.id,H=top(Math.max(...block.levels)),c=T(project,block.core),a=block.coreAngle*Math.PI/180,u=[Math.cos(a),Math.sin(a)],v=[Math.sin(a),-Math.cos(a)],width=6.2;
     const wings=project.wings.filter(w=>w.block===block.name);
@@ -113,7 +115,7 @@
    for(const pos of project.utilities){let p=T(project,pos);sc.box([p[0],2.1,p[1]],[8,4.2,4],'#b9b8a5',10,id);}
    for(const pos of project.pavilions){let p=T(project,pos),poly=[];for(let k=0;k<8;k++){let a=k*Math.PI/4;poly.push([p[0]+Math.cos(a)*5.7,p[1]+Math.sin(a)*4.3]);}sc.polygon(poly,3.7,3.94,'#a68e68',10,id);for(let k=0;k<poly.length;k+=2)sc.box([poly[k][0],1.86,poly[k][1]],[.22,3.72,.22],C.white,10,id);}
    const planted=[];
-   const allowed=p=>model.inside(p,boundary)&&!model.inside(p,cp)&&edgeDistance(p,cp)>1.8&&
+   const allowed=p=>!U.Frontage.isPaved(p,3.4)&&model.inside(p,boundary)&&!model.inside(p,cp)&&edgeDistance(p,cp)>1.8&&
      !footprints.some(poly=>model.inside(p,poly)||edgeDistance(p,poly)<3.3)&&
      !roadPaths.some(line=>line.slice(1).some((q,j)=>dist(p,line[j],q)<6))&&
      !walks.some(line=>line.slice(1).some((q,j)=>dist(p,line[j],q)<2.0))&&
@@ -130,7 +132,7 @@
   const gp=data.projects.find(p=>p.key===data.park.coordinateProject),park=P(gp,data.park.boundary),stream=P(gp,data.park.stream),crossing=P(gp,data.park.crossing),parkId=data.park.id;
   sc.polygon(park,-2.99,.04,'#7d8e5d',0,parkId,4);path(stream,1.7,parkId,.07,'#768c7b',11);path(crossing,8.3,parkId,.12,C.road);
   let plants=[],xs=park.map(p=>p[0]),zs=park.map(p=>p[1]);
-  for(let k=0;k<3500&&plants.length<135;k++){let p=[Math.min(...xs)+rand()*(Math.max(...xs)-Math.min(...xs)),Math.min(...zs)+rand()*(Math.max(...zs)-Math.min(...zs))];if(!model.inside(p,park)||edgeDistance(p,park)<1.9||dist(p,...crossing)<5||stream.slice(1).some((q,i)=>dist(p,stream[i],q)<2)||plants.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<4.6))continue;tree(p[0],p[1],0,7.0+rand()*4.5,parkId,true);plants.push(p);}
+  for(let k=0;k<3500&&plants.length<135;k++){let p=[Math.min(...xs)+rand()*(Math.max(...xs)-Math.min(...xs)),Math.min(...zs)+rand()*(Math.max(...zs)-Math.min(...zs))];if(U.Frontage.isPaved(p,4.0)||!model.inside(p,park)||edgeDistance(p,park)<1.9||dist(p,...crossing)<5||stream.slice(1).some((q,i)=>dist(p,stream[i],q)<2)||plants.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<4.6))continue;tree(p[0],p[1],0,7.0+rand()*4.5,parkId,true);plants.push(p);}
   const pc=T(gp,[488,431]);sc.labels.push({kind:'context',text:'RETAINED PARK',position:[pc[0],15,pc[1]],block:parkId});
   // Continue the canal outside Banks without changing its original geometry.
   // The transitions between brochure extents are schematic, not surveyed banks.
@@ -145,7 +147,8 @@
   }
   audit.canalTransitions='Schematic connections from the neighbouring plan banks to the existing Banks canal.';
   // Broad context plinth is below the pre-existing Banks base; it vanishes with the layer.
-  const all=projects.flatMap(p=>p.boundary).concat(park),extent={minX:Math.min(...all.map(p=>p[0]),-200),maxX:Math.max(...all.map(p=>p[0]),200),minZ:Math.min(...all.map(p=>p[1]),-170),maxZ:Math.max(...all.map(p=>p[1]),190)};
+  const roadExtent=U.Frontage.config.segments.flatMap(s=>[s.s0,s.s1].flatMap(x=>[U.Frontage.green[0],U.Frontage.config.medianOffset+U.Frontage.config.centralReserveWidth/2+U.Frontage.config.carriagewayWidth].map(t=>U.Frontage.point(x,t))));
+  const all=projects.flatMap(p=>p.boundary).concat(park,roadExtent),extent={minX:Math.min(...all.map(p=>p[0]),-200),maxX:Math.max(...all.map(p=>p[0]),200),minZ:Math.min(...all.map(p=>p[1]),-170),maxZ:Math.max(...all.map(p=>p[1]),190)};
   sc.box([(extent.minX+extent.maxX)/2,-3.7,(extent.minZ+extent.maxZ)/2],[extent.maxX-extent.minX+80,.7,extent.maxZ-extent.minZ+80],'#d9d8ca',0,310);
   audit.park={footprint:park,treeCount:plants.length,sourceNote:data.park.note};audit.treeCount=treeCount;
   audit.instanceCount=Object.values(sc.instances).reduce((n,a)=>n+a.length/19,0);audit.triangleCount=sc.static.length/45;
@@ -153,6 +156,7 @@
   for(const key of Object.keys(sc.instances)){const a=sc.instances[key];for(let i=0;i<a.length;i+=8192)model.scene.instances[key].push(...a.slice(i,i+8192));}
   for(let i=0;i<sc.static.length;i+=8192)model.scene.static.push(...sc.static.slice(i,i+8192));
   model.scene.labels.push(...sc.labels);model.scene.stats.contextBlocks=audit.blocks.length;model.scene.stats.contextTrees=treeCount;model.scene.stats.contextInstances=audit.instanceCount;
+  audit.frontage=sc.frontageAudit;
   model.context={data,audit,projects,extent,T,ids:audit.blocks.map(b=>b.id)};return model.context;
  };
 })(window.UPB);

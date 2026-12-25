@@ -87,8 +87,10 @@
     }
   ],
   "stats": {
-    "boxes": 79811,
+    "boxes": 80319,
     "trees": 329,
+    "skyBridges": 2,
+    "connectedSkyGardenBlocks": 3,
     "fullHeightWindows": 5050,
     "standardSideWindows": 0,
     "corridorWindows": 0

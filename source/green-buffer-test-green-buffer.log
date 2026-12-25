@@ -1,0 +1,39 @@
+PASS Three carparks have independent frontage records
+PASS Banks frontage remains on the always-visible base layer
+PASS Vista and Glades buffers follow the optional context layer
+PASS Cycle lane is red and the pedestrian path grey
+PASS Cycle and pedestrian bands abut exactly
+PASS Pedestrian width is consistently 2.2m
+PASS Cycle width is consistently 3m
+PASS Roadside grass provides a 2.4m strip
+PASS Separate grass verge exists on the carpark side
+PASS No carpark is moved into the path
+PASS All frontages cover the complete carpark width
+PASS Section station endpoints meet without gaps
+PASS Median and viaduct endpoints match across project boundaries
+PASS All road sections have four lanes in each direction
+PASS All sections use the same central reserve / viaduct offset
+PASS Train has exactly six carriages on a single track
+PASS Train remains entirely within the Banks road section
+PASS All new geometry is finite
+PASS vista: pedestrian surface is actual continuous geometry
+PASS vista: pedestrian route excluded from random planting
+PASS vista: cycle surface is actual continuous geometry
+PASS vista: cycle route excluded from random planting
+PASS vista: hidden surroundings cannot leave floating cycle geometry
+PASS banks: pedestrian surface is actual continuous geometry
+PASS banks: pedestrian route excluded from random planting
+PASS banks: cycle surface is actual continuous geometry
+PASS banks: cycle route excluded from random planting
+PASS glades: pedestrian surface is actual continuous geometry
+PASS glades: pedestrian route excluded from random planting
+PASS glades: cycle surface is actual continuous geometry
+PASS glades: cycle route excluded from random planting
+PASS glades: hidden surroundings cannot leave floating cycle geometry
+PASS Both paths remain supported across seam -60
+PASS Both paths remain supported across seam 139
+PASS Existing context ground-tree positions remain clear of both paths
+PASS All residential opening counts remain unchanged
+PASS Two level-34 sky bridges remain
+PASS Frontage cannot be picked as an apartment
+COMPLETE 38 green-frontage checks

@@ -1,0 +1,52 @@
+PASS Full viewer starts with real WebGL
+PASS Context checkbox and renderer both start off
+PASS Context labels are initially hidden
+PASS Only seven Banks blocks are offered for inspection
+PASS Fit all projects is disabled while hidden
+PASS Original window corrections remain
+PASS Olive logo and Lato styling are retained
+PASS Two bridges link all three level-34 gardens
+PASS The new L34 preset frames the connected garden
+PASS Both bridge decks participate in exact geometry picking
+PASS Shared bridges are not falsely assigned an apartment
+PASS Bridge visibility respects isolation and height cuts
+PASS Fidelity notes distinguish connectivity from schematic dimensions
+PASS Sidebar toggle enables context
+PASS Fit all becomes available
+PASS Neighbourhood preset frames context
+PASS Neighbouring labels are non-interactive DIVs
+PASS All five context-block labels fit in the overview
+PASS Context source tab exposes all five supplied PDF pages
+PASS Context source tab discloses approximate registration
+PASS Real screen ray reaches a context façade
+PASS Hover over context says context only and no unit number
+PASS Clicking context cannot enter a unit view
+PASS A real Banks #315 window remains pickable with context
+PASS Banks hover tooltip still identifies #315
+PASS Banks click enters the fixed-eye unit view
+PASS Enabled context stays visible in the unit view
+PASS Streamlined HUD still merges approximate level into unitLocation
+PASS HUD minimises without changing the camera
+PASS HUD restores without changing the camera
+PASS Context can be hidden in a unit view without moving the eye
+PASS Unit note warns that context is hidden
+PASS Context can be re-enabled without moving the eye
+PASS PNG export works with context included
+PASS Exit preserves the chosen context visibility
+PASS Context is also non-selectable in normal estate mode
+PASS Banks isolation does not turn off context
+PASS Banks height cut leaves context enabled
+PASS Reset returns to Banks-only default
+PASS No pending WebGL errors
+PASS Full viewer starts with real WebGL
+PASS Mobile can enable and frame the contextual projects
+PASS Mobile page has no horizontal overflow
+PASS Mobile fit-all keeps every context wing inside the depth range
+PASS Mobile far plane extends beyond the full neighbourhood
+PASS Mobile canvas contains visible model detail, not a fogged-out board
+PASS Mobile zoom-out increases distance instead of clamping inward
+PASS Existing mobile unit-perspective notice still appears
+PASS Mobile notice dismissal retains picking mode and context
+PASS Mobile WebGL has no pending errors
+PASS No uncaught JavaScript errors or missing local files
+COMPLETE 51 browser checks

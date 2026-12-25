@@ -1,0 +1,42 @@
+{
+  "test": "All Banks residential shells, facade glazing/frames, service yards, cores, terraces, roof geometry and shared sky bridges unchanged",
+  "pass": true,
+  "before": {
+    "box": {
+      "length": 1510576,
+      "hash": "3eb2bb515c5d5b98cef4702f27bb13e6655bb6fbe12a6c304a4f881c90fb29cb"
+    },
+    "cylinder": {
+      "length": 3040,
+      "hash": "414990152f0406bde44e92e43560cdd875c04583c9bd28958f1d07580e24f2e5"
+    },
+    "sphere": {
+      "length": 0,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "static": {
+      "length": 610965,
+      "hash": "937aad01a34b98f24a661db1e723006698a82af67bcdaec803b27f46d8968ecd"
+    }
+  },
+  "after": {
+    "box": {
+      "length": 1510576,
+      "hash": "3eb2bb515c5d5b98cef4702f27bb13e6655bb6fbe12a6c304a4f881c90fb29cb"
+    },
+    "cylinder": {
+      "length": 3040,
+      "hash": "414990152f0406bde44e92e43560cdd875c04583c9bd28958f1d07580e24f2e5"
+    },
+    "sphere": {
+      "length": 0,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "static": {
+      "length": 610965,
+      "hash": "937aad01a34b98f24a661db1e723006698a82af67bcdaec803b27f46d8968ecd"
+    }
+  },
+  "openingAuditUnchanged": true,
+  "boundsUnchanged": true
+}

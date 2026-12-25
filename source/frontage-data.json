@@ -1,0 +1,201 @@
+{
+  "version": "1.0-green-frontage",
+  "basis": "Grass buffer with a red cycling lane directly abutting a grey pedestrian path, as requested. Widths, road offset, planting and access treatments are illustrative, not surveyed. The incomplete viaduct instruction is not treated as a relocation brief: it stays over the modelled central road reserve.",
+  "axis": [
+    0.845846777016659,
+    0.5334259365746388
+  ],
+  "outward": [
+    -0.5334259365746388,
+    0.845846777016659
+  ],
+  "oldBanksMedianOffset": 111.2873840564417,
+  "medianOffset": 123.2873840564417,
+  "carriagewayWidth": 16,
+  "lanesEachWay": 4,
+  "centralReserveWidth": 11.2,
+  "buffer": {
+    "roadsideGrass": 2.4,
+    "cycleWidth": 3.0,
+    "pedestrianWidth": 2.2,
+    "landsideGrass": 2.5,
+    "cycleColor": "#b34e48",
+    "pedestrianColor": "#bfc1bb",
+    "grassColor": "#8a9c64"
+  },
+  "segments": [
+    {
+      "key": "vista",
+      "layerId": 110,
+      "s0": -346,
+      "s1": -60
+    },
+    {
+      "key": "banks",
+      "layerId": 0,
+      "s0": -60,
+      "s1": 139
+    },
+    {
+      "key": "glades",
+      "layerId": 210,
+      "s0": 139,
+      "s1": 331
+    }
+  ],
+  "frontages": [
+    {
+      "key": "vista",
+      "block": "61",
+      "layerId": 110,
+      "footprint": [
+        [
+          -169.0222824900298,
+          -39.83955746180325
+        ],
+        [
+          -100.16563196842026,
+          -0.5819196078539051
+        ],
+        [
+          -117.6134710146199,
+          21.22787919989571
+        ],
+        [
+          -183.04286743786884,
+          -19.587601426035746
+        ]
+      ],
+      "frontEdge": [
+        [
+          -183.04286743786884,
+          -19.587601426035746
+        ],
+        [
+          -117.6134710146199,
+          21.22787919989571
+        ]
+      ],
+      "stationRange": [
+        -165.27475411414275,
+        -88.15947404776084
+      ]
+    },
+    {
+      "key": "banks",
+      "block": "56",
+      "layerId": 0,
+      "footprint": [
+        [
+          -60.74005734,
+          35.50103808
+        ],
+        [
+          71.27942802,
+          102.06548448000001
+        ],
+        [
+          42.71218644,
+          126.74980002000001
+        ],
+        [
+          -74.05294662,
+          59.07594618
+        ]
+      ],
+      "frontEdge": [
+        [
+          -74.05294662,
+          59.07594618
+        ],
+        [
+          42.71218644,
+          126.74980002000001
+        ]
+      ],
+      "stationRange": [
+        -31.124804307014237,
+        103.73959602592532
+      ]
+    },
+    {
+      "key": "glades",
+      "block": "55",
+      "layerId": 210,
+      "footprint": [
+        [
+          121.35087594091083,
+          136.116448400065
+        ],
+        [
+          212.11610244123392,
+          185.48450360703958
+        ],
+        [
+          194.63158288876375,
+          210.42565649806323
+        ],
+        [
+          100.00947707539576,
+          165.6858564667425
+        ]
+      ],
+      "frontEdge": [
+        [
+          100.00947707539576,
+          165.6858564667425
+        ],
+        [
+          194.63158288876375,
+          210.42565649806323
+        ]
+      ],
+      "stationRange": [
+        172.97382701828823,
+        276.8749999889241
+      ]
+    }
+  ],
+  "accesses": [
+    {
+      "key": "vista",
+      "s": -174,
+      "t0": 85.0,
+      "width": 7.2
+    },
+    {
+      "key": "banks",
+      "s": -40,
+      "t0": 46.3,
+      "width": 7.2
+    },
+    {
+      "key": "glades",
+      "s": 287.5,
+      "t0": 32.6,
+      "width": 7.2
+    }
+  ],
+  "viaduct": {
+    "deckBottom": 8.4,
+    "deckThickness": 0.55,
+    "deckWidth": 8.8,
+    "trackCenters": [
+      -2.0,
+      2.0
+    ],
+    "railGauge": 1.435,
+    "pierPitch": 32,
+    "note": "Existing schematic central-median arrangement retained; the same alignment is used by the carriageways, median, piers, deck and rails."
+  },
+  "train": {
+    "cars": 6,
+    "carLength": 18.4,
+    "gap": 0.7,
+    "width": 3.15,
+    "bodyHeight": 3.15,
+    "startStation": -22,
+    "trackOffset": -2.0,
+    "note": "Existing stationary simplified train; not a detailed rolling-stock model."
+  }
+}

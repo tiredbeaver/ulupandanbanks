@@ -1,0 +1,25 @@
+BOOT {'ready': True, 'error': None}
+PASS Actual WebGL model starts
+PASS Surrounding projects hidden by default
+PASS Banks buffer is generated independently of context
+PASS Both neighbouring frontages exist on hidden context layer
+PASS Only one stationary six-car train
+PASS No WebGL errors
+PASS Roadside buffer preset works
+PASS Context toggle reveals Vista and Glades buffer
+PASS WebGL shadows render without errors
+PASS Full scene exports a PNG
+PASS New assumptions disclosed in Fidelity panel
+PASS A real #315 facade remains pickable
+PASS Hover tooltip still identifies #315
+PASS Unit Perspective enters the clicked facade
+PASS Merged location and approximate level remain in HUD
+PASS Surface information row stays removed
+PASS Neighbouring buffer remains visible in Unit Perspective
+PASS HUD can be minimised without moving the camera
+PASS HUD restores without moving the camera
+PASS Return to estate still exits Unit Perspective
+PASS No WebGL errors after camera and HUD interactions
+PASS No missing local assets
+PASS No uncaught JavaScript exceptions
+DONE

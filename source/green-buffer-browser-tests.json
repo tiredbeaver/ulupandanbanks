@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "test": "Actual WebGL model starts",
+      "pass": true
+    },
+    {
+      "test": "Surrounding projects hidden by default",
+      "pass": true
+    },
+    {
+      "test": "Banks buffer is generated independently of context",
+      "pass": true
+    },
+    {
+      "test": "Both neighbouring frontages exist on hidden context layer",
+      "pass": true
+    },
+    {
+      "test": "Only one stationary six-car train",
+      "pass": true
+    },
+    {
+      "test": "No WebGL errors",
+      "pass": true
+    },
+    {
+      "test": "Roadside buffer preset works",
+      "pass": true
+    },
+    {
+      "test": "Context toggle reveals Vista and Glades buffer",
+      "pass": true
+    },
+    {
+      "test": "WebGL shadows render without errors",
+      "pass": true
+    },
+    {
+      "test": "Full scene exports a PNG",
+      "pass": true
+    },
+    {
+      "test": "New assumptions disclosed in Fidelity panel",
+      "pass": true
+    },
+    {
+      "test": "A real #315 facade remains pickable",
+      "pass": true
+    },
+    {
+      "test": "Hover tooltip still identifies #315",
+      "pass": true
+    },
+    {
+      "test": "Unit Perspective enters the clicked facade",
+      "pass": true
+    },
+    {
+      "test": "Merged location and approximate level remain in HUD",
+      "pass": true
+    },
+    {
+      "test": "Surface information row stays removed",
+      "pass": true
+    },
+    {
+      "test": "Neighbouring buffer remains visible in Unit Perspective",
+      "pass": true
+    },
+    {
+      "test": "HUD can be minimised without moving the camera",
+      "pass": true
+    },
+    {
+      "test": "HUD restores without moving the camera",
+      "pass": true
+    },
+    {
+      "test": "Return to estate still exits Unit Perspective",
+      "pass": true
+    },
+    {
+      "test": "No WebGL errors after camera and HUD interactions",
+      "pass": true
+    },
+    {
+      "test": "No missing local assets",
+      "pass": true
+    },
+    {
+      "test": "No uncaught JavaScript exceptions",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "method": "Real WebGL2 in Chromium via SwiftShader, headful browser under Xvfb. DPR 0.8; shadows normally disabled, with an additional explicit shadow-render check. External font requests blocked. No renderer stub."
+}

@@ -1,0 +1,27 @@
+{
+  "release": "green-frontage-1.0",
+  "newGeometryChecks": 38,
+  "realWebGLBrowserChecks": 23,
+  "regressionChecks": {
+    "windows": 21,
+    "rayPicker": 10,
+    "unitTooltips": 22,
+    "surroundings": 25,
+    "skyGardensGeometry": 24,
+    "skyGardensConnectivity": 9
+  },
+  "residentialAndSkyBridgeGeometryPreserved": true,
+  "localAssetPathsValid": true,
+  "fontFilesBundled": false,
+  "limitations": [
+    "Path widths and road layout are illustrative, not surveyed.",
+    "Road/median/viaduct corridor shifted 12 model metres outwards to fit the buffer; buildings unchanged.",
+    "Incomplete viaduct placement request not interpreted as a separate relocation.",
+    "Physical devices and non-Chromium browsers not tested; live font downloading not tested."
+  ],
+  "previewFiles": [
+    "preview.png",
+    "preview-banks-only.png",
+    "preview-buffer-plan.png"
+  ]
+}

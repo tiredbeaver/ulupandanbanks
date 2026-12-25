@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('fs'),vm=require('vm'),path=require('path'),crypto=require('crypto');
 const root=path.resolve(__dirname,'..'),ctx={window:{},console,performance};vm.createContext(ctx);
-for(const file of ['data','engine','model','surroundings-data','surroundings','picking'])vm.runInContext(fs.readFileSync(path.join(root,'js',file+'.js'),'utf8'),ctx);
+for(const file of ['data','engine','frontage','model','surroundings-data','surroundings','picking'])vm.runInContext(fs.readFileSync(path.join(root,'js',file+'.js'),'utf8'),ctx);
 const U=ctx.window.UPB,m=U.buildModel(),data=ctx.window.UPB_SURROUNDINGS,results=[];
 function check(test,pass,details){results.push({test,pass:!!pass,...details});console.log((pass?'PASS ':'FAIL ')+test);if(!pass)throw Error(test);}
 const hash=a=>crypto.createHash('sha256').update(Buffer.from(new Float64Array(a).buffer)).digest('hex');

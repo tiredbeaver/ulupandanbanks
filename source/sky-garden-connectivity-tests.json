@@ -1,0 +1,44 @@
+{
+  "version": "5.1-level34-sky-garden-links",
+  "passed": 9,
+  "tests": [
+    {
+      "test": "Rendered garden slabs and added deck triangles form one connected surface",
+      "pass": true,
+      "geometryType": "Polygon"
+    },
+    {
+      "test": "All 15 residential wings are part of the joined surface",
+      "pass": true
+    },
+    {
+      "test": "New circulation does not occupy the solid lift-shaft footprints",
+      "pass": true,
+      "overlapSquareMetres": 1.7760018532486654e-06
+    },
+    {
+      "test": "The clear walkway alone forms one continuous network around the cores",
+      "pass": true
+    },
+    {
+      "test": "All bridge centreline points are supported by the continuous garden",
+      "pass": true
+    },
+    {
+      "test": "Every bridge remains open at its two landings",
+      "pass": true
+    },
+    {
+      "test": "Planter boxes remain within their own garden footprint",
+      "pass": true
+    },
+    {
+      "test": "Planter boxes leave the walkway clear",
+      "pass": true
+    },
+    {
+      "test": "Deck levels match every original 33-storey roof / L34 terrace",
+      "pass": true
+    }
+  ]
+}

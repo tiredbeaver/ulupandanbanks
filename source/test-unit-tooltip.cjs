@@ -3,7 +3,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const root=path.join(__dirname,'..'),context={window:{},console,performance};
 vm.createContext(context);
-for(const file of ['data.js','engine.js','model.js','picking.js','unit-perspective.js'])
+for(const file of ['data.js','engine.js','frontage.js','model.js','picking.js','unit-perspective.js'])
  vm.runInContext(fs.readFileSync(path.join(root,'js',file),'utf8'),context,{filename:file});
 const U=context.window.UPB,D=context.window.UPB_DATA,model=U.buildModel();
 const mode=Object.create(U.UnitPerspective.prototype);mode.model=model;

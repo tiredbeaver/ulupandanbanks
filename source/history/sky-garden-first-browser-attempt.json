@@ -1,0 +1,55 @@
+{
+  "method": "Chromium 144, real WebGL2 via SwiftShader under Xvfb; files served from local package; external fonts blocked for deterministic offline testing",
+  "tests": [
+    {
+      "test": "Full viewer starts with real WebGL",
+      "pass": true
+    },
+    {
+      "test": "Context checkbox and renderer both start off",
+      "pass": true
+    },
+    {
+      "test": "Context labels are initially hidden",
+      "pass": true
+    },
+    {
+      "test": "Only seven Banks blocks are offered for inspection",
+      "pass": true
+    },
+    {
+      "test": "Fit all projects is disabled while hidden",
+      "pass": true
+    },
+    {
+      "test": "Original window corrections remain",
+      "pass": true
+    },
+    {
+      "test": "Olive logo and Lato styling are retained",
+      "pass": true
+    },
+    {
+      "test": "Sidebar toggle enables context",
+      "pass": true
+    },
+    {
+      "test": "Fit all becomes available",
+      "pass": true
+    },
+    {
+      "test": "Neighbourhood preset frames context",
+      "pass": true
+    },
+    {
+      "test": "Neighbouring labels are non-interactive DIVs",
+      "pass": true
+    },
+    {
+      "test": "All five context-block labels fit in the overview",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "missingFiles": []
+}

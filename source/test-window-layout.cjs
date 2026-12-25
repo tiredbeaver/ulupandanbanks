@@ -20,7 +20,7 @@ check('Normals and tangents are orthonormal and all dimensions positive',data.pa
 let maxDeviation=0;
 for(let p of data.pairs)for(let o of p.windows){let d=Math.min(...p.outline.map((a,i)=>distanceSegment(o.position,a,p.outline[(i+1)%p.outline.length])))*data.map.metresPerPixel;maxDeviation=Math.max(maxDeviation,d)}
 check('Opening centres lie on the existing regularised shell within 5cm',maxDeviation<.05,{maximumMetres:maxDeviation});
-const context={window:{},console};vm.createContext(context);for(let file of ['data.js','engine.js','model.js'])vm.runInContext(fs.readFileSync(path.join(root,'js',file),'utf8'),context);
+const context={window:{},console};vm.createContext(context);for(let file of ['data.js','engine.js','frontage.js','model.js'])vm.runInContext(fs.readFileSync(path.join(root,'js',file),'utf8'),context);
 let model=context.window.UPB.buildModel(),scene=model.scene,audit=scene.windowAudit;
 check('All generated geometry values are finite',Object.values(scene.instances).every(a=>a.every(Number.isFinite))&&scene.static.every(Number.isFinite));
 check('Every generated glazing instance is linked to a scheduled opening',(()=>{let n=0;for(let a of Object.values(scene.instances))for(let i=0;i<a.length;i+=19)if(a[i+16]===2)n++;return n===audit.length})());

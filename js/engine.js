@@ -66,7 +66,7 @@ window.UPB = window.UPB || {};
  uniform mat4 uVP,uLight;uniform bool uInstanced;
  out vec3 vWorld,vNorm,vCol;out vec2 vUV;flat out vec4 vMeta;out vec4 vShadow;
  void main(){vec3 p=aPos;vNorm=aNorm;vCol=aCol;vMeta=aMeta;if(uInstanced){p=iP+iX*aPos.x+iY*aPos.y+iZ*aPos.z;vNorm=normalize(iX*aNorm.x/max(dot(iX,iX),.000001)+iY*aNorm.y/max(dot(iY,iY),.000001)+iZ*aNorm.z/max(dot(iZ,iZ),.000001));vCol=iCol;vMeta=iMeta;}vWorld=p;vUV=aUV;vShadow=uLight*vec4(p,1.);gl_Position=uVP*vec4(p,1.);}`;
- const filters=`uniform float uClip;uniform int uIsolate;uniform bool uTrees,uAmenities,uRoof,uPlan,uSurroundings;bool hidden(){int cat=int(vMeta.y+.5),bl=int(vMeta.z+.5);bool context=bl>=100;return (context&&!uSurroundings)||(!context&&vWorld.y>uClip)||(!context&&uIsolate>0&&bl>0&&bl!=uIsolate)||(!uTrees&&cat==8)||(!uAmenities&&(cat==10||cat==13))||(!uRoof&&cat==7)||(cat==12&&!uPlan);}`;
+ const filters=`uniform float uClip;uniform int uIsolate;uniform bool uTrees,uAmenities,uRoof,uPlan,uSurroundings;bool hidden(){int cat=int(vMeta.y+.5),bl=int(vMeta.z+.5);bool context=bl>=100;return (cat==14&&(uIsolate>0||vMeta.w>uClip))||(context&&!uSurroundings)||(!context&&vWorld.y>uClip)||(!context&&uIsolate>0&&bl>0&&bl!=uIsolate)||(!uTrees&&cat==8)||(!uAmenities&&(cat==10||cat==13))||(!uRoof&&cat==7)||(cat==12&&!uPlan);}`;
  const FS=`#version 300 es
  precision highp float;in vec3 vWorld,vNorm,vCol;in vec2 vUV;flat in vec4 vMeta;in vec4 vShadow;out vec4 outColor;
  uniform sampler2D uShadow,uPlanTex,uLabels;uniform vec3 uEye,uSun;uniform int uMode,uSelected;uniform bool uShadows;uniform float uExposure,uFogOffset;
@@ -83,6 +83,7 @@ window.UPB = window.UPB || {};
  else if(material==7){c=texture(uPlanTex,vUV).rgb;outColor=vec4(c,1.);return;}
  else if(material==8){float ix=mod(vMeta.w,8.),iy=floor(vMeta.w/8.);vec2 uv=(vec2(ix,7.-iy)+vUV)/8.;c=texture(uLabels,uv).rgb;}
  if(uMode==1&&cat!=11&&cat!=12){c=cat==8?vec3(.66,.68,.61):vec3(.79,.78,.72);if(material==1||material==2)c*=.67;}
+ if(uMode==2&&cat==14)c=vec3(.39,.57,.42);
  if(uMode==2&&bl>0&&bl<100){c=vec3(.70,.71,.68);if(cat==4)c=vec3(.40,.38,.65);if(cat==5)c=vec3(.84,.52,.27);if(cat==6)c=vec3(.39,.57,.42);if(cat==2)c=vec3(.27,.44,.55);}
  if(uMode==3&&bl>0&&bl<100){float h=clamp(vWorld.y/136.,0.,1.);c=mix(vec3(.64,.72,.56),vec3(.32,.43,.56),h);if(material==1)c*=.69;}
  float sh=shadow(n);float diffuse=max(dot(n,uSun),0.);float sky=.5+.5*n.y;float fill=max(dot(n,normalize(vec3(-.6,.4,.8))),0.);vec3 lit=c*(.42+.25*sky+.48*diffuse*sh+.10*fill);lit*=mix(.89,1.,smoothstep(0.,6.,vWorld.y));

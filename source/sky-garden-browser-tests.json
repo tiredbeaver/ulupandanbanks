@@ -1,5 +1,5 @@
 {
-  "method": "Chromium 144, real WebGL2 via SwiftShader under Xvfb; files served from local package; external fonts blocked for deterministic offline testing",
+  "method": "Real Chromium WebGL2 via SwiftShader / Xvfb; software-render test uses DPR 0.65, shadows disabled; local resources served in-memory and external fonts blocked. No renderer stub.",
   "tests": [
     {
       "test": "Full viewer starts with real WebGL",
@@ -27,6 +27,70 @@
     },
     {
       "test": "Olive logo and Lato styling are retained",
+      "pass": true
+    },
+    {
+      "test": "Two bridges link all three level-34 gardens",
+      "pass": true
+    },
+    {
+      "test": "The new L34 preset frames the connected garden",
+      "pass": true
+    },
+    {
+      "test": "Both bridge decks participate in exact geometry picking",
+      "pass": true,
+      "hits": [
+        {
+          "hit": {
+            "point": [
+              -50.2006865,
+              100.462,
+              -20.524038
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "distance": 0.9879999999999997,
+            "block": 0,
+            "category": 14,
+            "unit": null
+          },
+          "valid": false
+        },
+        {
+          "hit": {
+            "point": [
+              28.1512135,
+              100.462,
+              15.3930285
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ],
+            "distance": 0.9879999999999998,
+            "block": 0,
+            "category": 14,
+            "unit": null
+          },
+          "valid": false
+        }
+      ]
+    },
+    {
+      "test": "Shared bridges are not falsely assigned an apartment",
+      "pass": true
+    },
+    {
+      "test": "Bridge visibility respects isolation and height cuts",
+      "pass": true
+    },
+    {
+      "test": "Fidelity notes distinguish connectivity from schematic dimensions",
       "pass": true
     },
     {
@@ -61,8 +125,8 @@
       "test": "Real screen ray reaches a context fa\u00e7ade",
       "pass": true,
       "sample": {
-        "x": 631,
-        "y": 492,
+        "x": 563,
+        "y": 442,
         "block": 101
       }
     },
@@ -166,13 +230,13 @@
       "test": "Mobile canvas contains visible model detail, not a fogged-out board",
       "pass": true,
       "sample": {
-        "darkPixels": 74452,
-        "fogOffset": 319.22534883720937,
-        "distance": 969.2253488372094,
-        "farPlane": 2069.2253488372094,
+        "darkPixels": 13222,
+        "fogOffset": 1449.9503310366085,
+        "distance": 2099.9503310366085,
+        "farPlane": 3199.9503310366085,
         "canvas": [
-          430,
-          867
+          280,
+          564
         ],
         "gl": 0
       }

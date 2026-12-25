@@ -1,0 +1,10 @@
+PASS Rendered garden slabs and added deck triangles form one connected surface
+PASS All 15 residential wings are part of the joined surface
+PASS New circulation does not occupy the solid lift-shaft footprints
+PASS The clear walkway alone forms one continuous network around the cores
+PASS All bridge centreline points are supported by the continuous garden
+PASS Every bridge remains open at its two landings
+PASS Planter boxes remain within their own garden footprint
+PASS Planter boxes leave the walkway clear
+PASS Deck levels match every original 33-storey roof / L34 terrace
+COMPLETE 9 connectivity checks

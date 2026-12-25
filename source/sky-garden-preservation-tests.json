@@ -1,0 +1,25 @@
+{
+  "passed": 5,
+  "tests": [
+    {
+      "test": "All original residential glazing, facade frames, fins and service-yard geometry unchanged",
+      "pass": true
+    },
+    {
+      "test": "Ground hardscape, corrected driveway, carparks, source overlay and canal unchanged",
+      "pass": true
+    },
+    {
+      "test": "Ground and lower-roof planting is unchanged",
+      "pass": true
+    },
+    {
+      "test": "All flat openings / unit schedules remain unchanged",
+      "pass": true
+    },
+    {
+      "test": "All original building selection bounds remain unchanged",
+      "pass": true
+    }
+  ]
+}
