@@ -1,0 +1,111 @@
+{
+  "method": "Actual model generation in Node, previous-build geometry hashes and ray picking; not a browser render.",
+  "passed": 22,
+  "tests": [
+    {
+      "test": "Five-metre world-space setback is the configured distance",
+      "pass": true
+    },
+    {
+      "test": "Exactly two grass areas are targeted",
+      "pass": true
+    },
+    {
+      "test": "Banks plateau, Banks infill and park use clipped meshes",
+      "pass": true
+    },
+    {
+      "test": "The Banks grass volume and top both use the clipped footprint",
+      "pass": true
+    },
+    {
+      "test": "The separate Banks infill also uses the clipped footprint",
+      "pass": true
+    },
+    {
+      "test": "The retained park is clipped on its existing optional layer",
+      "pass": true
+    },
+    {
+      "test": "All non-vegetation instances are byte-for-byte preserved",
+      "pass": true
+    },
+    {
+      "test": "All non-ground triangles are byte-for-byte preserved",
+      "pass": true
+    },
+    {
+      "test": "Non-target ground meshes are byte-for-byte preserved",
+      "pass": true
+    },
+    {
+      "test": "The canal water mesh, alignment, 30m width and both-bank paths are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Roads, rail corridor, boundary routes and frontage source data are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Context source data including Dover alignment are unchanged",
+      "pass": true
+    },
+    {
+      "test": "The level-34 sky-garden source geometry is unchanged",
+      "pass": true
+    },
+    {
+      "test": "Scene labels are unchanged",
+      "pass": true
+    },
+    {
+      "test": "All selectable residential bounds are unchanged",
+      "pass": true
+    },
+    {
+      "test": "All 5050 window openings and instance-to-unit mappings are unchanged",
+      "pass": true
+    },
+    {
+      "test": "There are still no side-window or corridor-window instances",
+      "pass": true
+    },
+    {
+      "test": "All generated instance and triangle values are finite",
+      "pass": true
+    },
+    {
+      "test": "No tree remains rooted in either removed grass strip",
+      "pass": true,
+      "violations": 0,
+      "removedTrees": 54
+    },
+    {
+      "test": "Surroundings still start hidden",
+      "pass": true
+    },
+    {
+      "test": "A real façade ray still reaches Banks unit #315",
+      "pass": true
+    },
+    {
+      "test": "Trimmed context cannot be selected as an apartment",
+      "pass": true
+    }
+  ],
+  "areas": {
+    "originalBanksGrassArea": 49129.56652794139,
+    "retainedBanksGrassArea": 47363.08813050863,
+    "removedBanksGrassArea": 1766.4783974327593,
+    "originalParkGrassArea": 12194.057154333574,
+    "retainedParkGrassArea": 11932.355902064824,
+    "removedParkGrassArea": 261.7012522687523,
+    "banksFrontLength": 366.4946158627834,
+    "parkFrontLength": 52.37851009355858,
+    "metresPerPixelBanks": 0.27735186,
+    "metresPerPixelPark": 0.2571252875363261,
+    "canalWaterAndPathsUnchanged": true,
+    "residentialGeometryUnchanged": true,
+    "noReplacementGrassInRemovedUpperSlab": true
+  }
+}

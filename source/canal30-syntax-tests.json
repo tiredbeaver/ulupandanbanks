@@ -1,0 +1,45 @@
+{
+  "tests": [
+    {
+      "file": "engine.js",
+      "pass": true
+    },
+    {
+      "file": "data.js",
+      "pass": true
+    },
+    {
+      "file": "unit-perspective.js",
+      "pass": true
+    },
+    {
+      "file": "model.js",
+      "pass": true
+    },
+    {
+      "file": "surroundings-data.js",
+      "pass": true
+    },
+    {
+      "file": "plan-texture.js",
+      "pass": true
+    },
+    {
+      "file": "surroundings.js",
+      "pass": true
+    },
+    {
+      "file": "app.js",
+      "pass": true
+    },
+    {
+      "file": "frontage.js",
+      "pass": true
+    },
+    {
+      "file": "picking.js",
+      "pass": true
+    }
+  ],
+  "missingHtmlResources": []
+}

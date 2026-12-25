@@ -1,0 +1,32 @@
+PASS Water width is specified as 30 metres, separate from bank paths
+PASS Every water edge is exactly 30m away in the perpendicular direction
+/mnt/data/Ulu_Pandan_Banks_Canal_30m/source/test-canal30-geometry.py:19: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  check('Northern-bank segments are parallel to their corresponding southern segments',np.max(np.abs(np.cross(np.diff(q,axis=0),v)))<1e-8)
+PASS Northern-bank segments are parallel to their corresponding southern segments
+PASS All accepted source-bank vertices remain fixed
+PASS The entire previous western bank remains on the current alignment
+PASS Banks accepted bank remains fixed too
+PASS Water geometry is one valid non-self-intersecting polygon
+PASS Current width excludes north and south green banks
+PASS Both walking paths are 2.2m wide
+PASS Both cycling lanes are 3.0m wide
+PASS Walking and cycling surfaces directly adjoin on both banks
+PASS All paths are valid and wholly outside the water
+PASS Paths are separated from the water by a one-metre verge
+PASS All three project sections exist
+PASS Water meshes share exact endpoints with no overlaps or holes
+PASS southWalk joins continuously across both project boundaries
+PASS southCycle joins continuously across both project boundaries
+PASS northWalk joins continuously across both project boundaries
+PASS northCycle joins continuously across both project boundaries
+PASS Walking and cycling cover the full modelled canal length
+PASS Banks section is always visible, extensions are optional
+PASS Vista connecting promenade reaches the grey path
+PASS The old west grass infill remains land, not water
+PASS Bridge crossing treatments are explicit and nonempty
+PASS Updated bridge underside covers transport across the complete water width
+PASS No bridge rail cuts across either bank path
+PASS Bank coordinates and settings are finite
+PASS Source snapshot and active model data are identical
+PASS Legacy water render calls have been replaced
+COMPLETE 29 metric geometry checks

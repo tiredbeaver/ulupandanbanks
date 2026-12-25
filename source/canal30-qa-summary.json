@@ -1,0 +1,20 @@
+{
+  "release": "30m canal / two-bank active-mobility routes",
+  "geometry": 29,
+  "preservationAndActualMesh": 25,
+  "realChromiumWebGLBrowser": 25,
+  "existingRegressions": {
+    "windowLayout": 21,
+    "picker": 10,
+    "unitTooltip": 22,
+    "skyGarden": 24,
+    "surroundings": 25
+  },
+  "syntaxFiles": 10,
+  "modelWaterWidthMetres": 30,
+  "sourceBankFixed": true,
+  "illustrativeWalkingWidthMetres": 2.2,
+  "illustrativeCycleWidthMetres": 3.0,
+  "scope": "User-requested model geometry, not an as-built survey. Physical devices, other browser engines and online font delivery not tested in this release.",
+  "browserMethod": "Actual Chromium/WebGL2 via SwiftShader under Xvfb, reduced test pixel density with shadows disabled and external font requests blocked. No renderer stub."
+}

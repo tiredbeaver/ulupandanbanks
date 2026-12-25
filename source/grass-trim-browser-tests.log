@@ -1,0 +1,16 @@
+PASS Viewer starts with a genuine WebGL2 context
+PASS Surroundings remain hidden by default
+PASS The live model includes the five-metre trim
+PASS Full-canal preset still enables surroundings
+PASS Retained-park trim uses its existing optional layer
+PASS The 30-metre width and both-bank paths are retained
+PASS Removed infrastructure labels remain absent
+PASS Dover retains plaza midpoint alignment
+PASS Banks #315 remains pickable in the rendered scene
+PASS Hover still displays the unit number
+PASS Façade selection enters Unit Perspective Mode
+PASS Minimising the HUD preserves the viewpoint
+PASS Return to estate exits unit mode
+PASS No pending WebGL errors
+PASS No uncaught JavaScript errors or missing resources
+COMPLETE 15 browser checks

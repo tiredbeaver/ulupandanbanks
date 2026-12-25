@@ -1,0 +1,24 @@
+PASS Actual WebGL2 viewer starts without an application error
+PASS Surroundings still start hidden
+PASS Removed labels do not exist in the scene or DOM
+PASS Only the seven Banks blocks are selectable
+PASS Original corrected window totals remain
+PASS Surrounding projects remain switchable
+PASS No road labels reappear with context enabled
+PASS Dover station retains its non-interactive label
+PASS Runtime station midpoint matches the plaza rail coordinate
+PASS Station surfaces cannot be selected as apartments
+PASS A real Banks façade ray still resolves #315
+PASS Hover tooltip still shows the unit number
+PASS Unit Perspective still opens
+PASS HUD retains the merged approximate level
+PASS HUD minimises without moving the viewpoint
+PASS HUD restores without moving the viewpoint
+PASS Return to estate works
+PASS Save image exports the rendered relocation
+PASS Plan inspection exports the aligned station and bridge
+PASS Removed labels remain absent after exports and camera changes
+PASS No pending WebGL errors
+PASS Reset restores hidden surroundings
+PASS No missing packaged resources or JavaScript exceptions
+COMPLETE 23 browser checks

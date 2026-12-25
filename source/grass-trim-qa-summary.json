@@ -1,0 +1,13 @@
+{
+  "release": "5m upper-grass setback",
+  "geometryChecks": 16,
+  "runtimePreservationChecks": 22,
+  "realWebGLChecks": 15,
+  "coreRegressionChecks": 102,
+  "allNewChecksPassed": true,
+  "notes": [
+    "Existing topography and infrastructure were retained; only upper grass terrain/soil and planting rooted in its removed strips are trimmed.",
+    "Model-relative measurements, not a survey.",
+    "Actual WebGL screenshots are in source/grass-trim-screenshots/."
+  ]
+}

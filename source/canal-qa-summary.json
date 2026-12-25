@@ -1,0 +1,29 @@
+{
+  "release": "Screenshot-traced western canal",
+  "geometryChecks": 21,
+  "preservationChecks": 20,
+  "realWebGLBrowserChecks": 15,
+  "existingRegressionChecks": 102,
+  "browserMethod": "Chromium with real WebGL2 / SwiftShader under Xvfb. Reduced test pixel density; no shadows in test renders; external fonts blocked.",
+  "blueAnnotationCoverage": {
+    "test": "New water covers at least 99% of blue annotation pixels",
+    "pass": true,
+    "covered": 6082,
+    "sampled": 6082,
+    "fraction": 1.0
+  },
+  "unchanged": [
+    "residential structures",
+    "carparks",
+    "level-34 bridges",
+    "MRT viaduct",
+    "train",
+    "Dover station alignment",
+    "Glades roads",
+    "interaction scripts"
+  ],
+  "limitations": [
+    "Screenshot-registered geometry, not a geographic survey.",
+    "Physical devices / other browsers / live font delivery not newly verified."
+  ]
+}

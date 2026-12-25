@@ -1,0 +1,23 @@
+PASS Five-metre world-space setback is the configured distance
+PASS Exactly two grass areas are targeted
+PASS Banks plateau, Banks infill and park use clipped meshes
+PASS The Banks grass volume and top both use the clipped footprint
+PASS The separate Banks infill also uses the clipped footprint
+PASS The retained park is clipped on its existing optional layer
+PASS All non-vegetation instances are byte-for-byte preserved
+PASS All non-ground triangles are byte-for-byte preserved
+PASS Non-target ground meshes are byte-for-byte preserved
+PASS The canal water mesh, alignment, 30m width and both-bank paths are unchanged
+PASS Roads, rail corridor, boundary routes and frontage source data are unchanged
+PASS Context source data including Dover alignment are unchanged
+PASS The level-34 sky-garden source geometry is unchanged
+PASS Scene labels are unchanged
+PASS All selectable residential bounds are unchanged
+PASS All 5050 window openings and instance-to-unit mappings are unchanged
+PASS There are still no side-window or corridor-window instances
+PASS All generated instance and triangle values are finite
+PASS No tree remains rooted in either removed grass strip
+PASS Surroundings still start hidden
+PASS A real façade ray still reaches Banks unit #315
+PASS Trimmed context cannot be selected as an apartment
+COMPLETE 22 runtime/preservation checks

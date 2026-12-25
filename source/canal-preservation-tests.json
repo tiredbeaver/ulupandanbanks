@@ -1,0 +1,85 @@
+{
+  "passed": 20,
+  "tests": [
+    {
+      "test": "Banks residential facades, cores and roof structures are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Vista and Glades building structures are unchanged",
+      "pass": true
+    },
+    {
+      "test": "All three carpark structures are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Level-34 interblock bridges are unchanged",
+      "pass": true
+    },
+    {
+      "test": "MRT viaduct and bridge structures are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Six-car train geometry is unchanged",
+      "pass": true
+    },
+    {
+      "test": "Dover station and footbridge remain unchanged",
+      "pass": true
+    },
+    {
+      "test": "Window schedules and count are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Selectable building bounds are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Scene labels are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Removed transport labels are still absent",
+      "pass": true
+    },
+    {
+      "test": "Original surrounding-project blocks are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Dover alignment remains the previous alignment",
+      "pass": true
+    },
+    {
+      "test": "engine.js unchanged",
+      "pass": true
+    },
+    {
+      "test": "picking.js unchanged",
+      "pass": true
+    },
+    {
+      "test": "unit-perspective.js unchanged",
+      "pass": true
+    },
+    {
+      "test": "frontage.js unchanged",
+      "pass": true
+    },
+    {
+      "test": "Glades boundary routing data is unchanged",
+      "pass": true
+    },
+    {
+      "test": "Renderer geometry is finite",
+      "pass": true
+    },
+    {
+      "test": "Western canal audit confirms replacement",
+      "pass": true
+    }
+  ]
+}

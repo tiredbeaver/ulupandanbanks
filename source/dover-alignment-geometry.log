@@ -1,0 +1,31 @@
+PASS All three requested labels are absent from generated scene
+PASS Exactly three labels were removed
+PASS Other labels and their positions are preserved except relocated Dover label
+PASS All geometry outside station/connector is byte-for-byte unchanged
+PASS All road, boundary paths and rail-viaduct geometry are unchanged
+PASS Train and carpark geometry are unchanged
+PASS Banks and context residential shells and sky gardens are unchanged
+PASS Alignment reference uses the existing central plaza, excluding the eastern podium arm
+PASS Station centre aligns with the independently computed plaza midpoint
+PASS Station moves west along the existing rail axis
+PASS Station length remains 106m
+PASS Station stays on the same viaduct and orientation
+PASS Station remains fully within the Vista rail section
+PASS Side-platform widths, offsets and roof width are preserved
+PASS Bridge endpoint is the plaza centroid, not the previous diagonal endpoint
+PASS Bridge is perpendicular to the unchanged rail alignment
+PASS Bridge landing lies inside the existing plaza polygon
+PASS Bridge walking surface meets the existing plaza roof at 7.55m
+PASS Bridge starts within the station concourse footprint
+PASS Dover label follows the actual relocated station centre
+PASS The plaza itself and the project transform are unchanged
+PASS Canonical source data and offline JS data match
+PASS No new apartment-selection bounds
+PASS Station remains non-interactive optional context
+PASS All geometry coordinates are finite
+PASS js/unit-perspective.js is unchanged
+PASS js/picking.js is unchanged
+PASS js/engine.js is unchanged
+PASS css/style.css is unchanged
+PASS index.html is unchanged
+COMPLETE 30 checks

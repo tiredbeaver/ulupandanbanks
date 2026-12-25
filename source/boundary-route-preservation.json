@@ -1,0 +1,70 @@
+{
+  "passed": 16,
+  "tests": [
+    {
+      "test": "Banks residential geometry and level-34 sky bridges unchanged",
+      "pass": true
+    },
+    {
+      "test": "Vista and Glades residential buildings unchanged",
+      "pass": true
+    },
+    {
+      "test": "All three multi-storey carpark structures unchanged",
+      "pass": true
+    },
+    {
+      "test": "Dover station and its bridge unchanged",
+      "pass": true
+    },
+    {
+      "test": "Stationary train unchanged",
+      "pass": true
+    },
+    {
+      "test": "Original 62 Banks stack schedules unchanged",
+      "pass": true
+    },
+    {
+      "test": "No added selectable bounds",
+      "pass": true
+    },
+    {
+      "test": "Context still starts hidden",
+      "pass": true
+    },
+    {
+      "test": "Exactly two existing pedestrian paths clipped",
+      "pass": true
+    },
+    {
+      "test": "Branch paths are registered as paved for planting exclusion",
+      "pass": true
+    },
+    {
+      "test": "Road trees kept clear of new cycling and walking footprints",
+      "pass": true
+    },
+    {
+      "test": "All geometry values remain finite",
+      "pass": true
+    },
+    {
+      "test": "js/unit-perspective.js unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/picking.js unchanged",
+      "pass": true
+    },
+    {
+      "test": "css/style.css unchanged",
+      "pass": true
+    },
+    {
+      "test": "assets/branding/logo-olive.svg unchanged",
+      "pass": true
+    }
+  ],
+  "comparison": "Prior Ghim Moh Link ZIP vs this edition"
+}

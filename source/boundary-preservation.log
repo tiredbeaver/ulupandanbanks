@@ -1,0 +1,16 @@
+PASS Banks residential geometry and level-34 sky bridges unchanged
+PASS Vista and Glades residential buildings unchanged
+PASS All three multi-storey carpark structures unchanged
+PASS Dover station and its bridge unchanged
+PASS Stationary train unchanged
+PASS Original 62 Banks stack schedules unchanged
+PASS No added selectable bounds
+PASS Context still starts hidden
+PASS Exactly two existing pedestrian paths clipped
+PASS Branch paths are registered as paved for planting exclusion
+PASS Road trees kept clear of new cycling and walking footprints
+PASS All geometry values remain finite
+PASS js/unit-perspective.js unchanged
+PASS js/picking.js unchanged
+PASS css/style.css unchanged
+PASS assets/branding/logo-olive.svg unchanged

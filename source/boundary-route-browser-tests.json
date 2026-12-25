@@ -1,0 +1,103 @@
+{
+  "method": "Real Chromium WebGL2/SwiftShader. UI operations use the delivered viewer; external fonts blocked. DPR reduced for software-renderer tests, no renderer stub.",
+  "tests": [
+    {
+      "test": "Viewer boots with an actual WebGL2 context",
+      "pass": true
+    },
+    {
+      "test": "Neighbourhood still starts hidden",
+      "pass": true
+    },
+    {
+      "test": "Only seven Banks blocks are selectable",
+      "pass": true
+    },
+    {
+      "test": "New boundary geometry is on the optional context layer",
+      "pass": true
+    },
+    {
+      "test": "Window corrections remain 5050 / zero side windows",
+      "pass": true
+    },
+    {
+      "test": "New Glades viewpoint enables context",
+      "pass": true
+    },
+    {
+      "test": "No WebGL error after showing new roads",
+      "pass": true
+    },
+    {
+      "test": "Boundary geometry is rejected by apartment picker",
+      "pass": true
+    },
+    {
+      "test": "Actual ray still resolves Banks unit 315",
+      "pass": true
+    },
+    {
+      "test": "Hover tooltip still includes #315",
+      "pass": true
+    },
+    {
+      "test": "Click enters fixed-eye Unit Perspective",
+      "pass": true
+    },
+    {
+      "test": "HUD retains merged level and no surface row",
+      "pass": true
+    },
+    {
+      "test": "HUD minimises without camera changes",
+      "pass": true
+    },
+    {
+      "test": "HUD restores without camera changes",
+      "pass": true
+    },
+    {
+      "test": "Context can be hidden without moving viewpoint",
+      "pass": true
+    },
+    {
+      "test": "Context restores without moving viewpoint",
+      "pass": true
+    },
+    {
+      "test": "Return to estate remains functional",
+      "pass": true
+    },
+    {
+      "test": "Reset returns to Banks-only default",
+      "pass": true
+    },
+    {
+      "test": "Fidelity notes describe schematic corner layout",
+      "pass": true
+    },
+    {
+      "test": "Lato and olive branding retained",
+      "pass": true
+    },
+    {
+      "test": "Save image produces a real rendered PNG",
+      "pass": true
+    },
+    {
+      "test": "Top-down inspection renders the new network",
+      "pass": true
+    },
+    {
+      "test": "No WebGL errors at completion",
+      "pass": true
+    },
+    {
+      "test": "No missing local files or JavaScript exceptions",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

@@ -1,0 +1,22 @@
+PASS New west water and land have valid, non-empty geometry
+PASS Every water triangle is nondegenerate
+PASS Water area agrees with stored mesh audit
+PASS Greenery is real land without water underneath
+PASS Old wrong western polygon generator is removed
+PASS West and Banks water meet without a gap
+PASS West near-bank seam exactly equals the Banks seam
+PASS Combined water retains the existing far-bank kink
+PASS Water meshes do not overlap at the seam
+PASS All ten red-bank samples lie on the new shoreline
+PASS Red guide reprojection remains within one screen pixel
+PASS New water covers at least 99% of blue annotation pixels
+PASS Corrected path does not project across the water
+PASS Corrected path reaches the Banks connector
+PASS The transverse promenade now meets the corrected connector
+PASS All new trees stand on exposed greenery
+PASS New tree trunks stay off the water
+PASS New trees are set back from the park connector
+PASS Context layer remains optional and hidden by default
+PASS Runtime data has no nonfinite values
+PASS Current canonical and runtime data agree
+COMPLETE 21 geometry checks

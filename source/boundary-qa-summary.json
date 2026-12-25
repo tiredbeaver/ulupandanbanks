@@ -1,0 +1,10 @@
+{
+  "edition": "boundary-routes-2.0",
+  "geometryChecks": 29,
+  "preservationChecks": 16,
+  "realBrowserChecks": 24,
+  "existingRegressionChecks": 102,
+  "allPassed": true,
+  "method": "Real Chromium WebGL2/SwiftShader. UI operations use the delivered viewer; external fonts blocked. DPR reduced for software-renderer tests, no renderer stub.",
+  "limitations": "Illustrative geometry, not a surveyed engineering design. Browser checks use software WebGL at reduced pixel density; no physical-device or cross-engine certification."
+}

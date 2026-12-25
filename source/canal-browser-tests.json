@@ -1,0 +1,67 @@
+{
+  "method": "Actual Chromium/WebGL 2, SwiftShader under Xvfb; reduced pixel density, shadows disabled in test configuration; external fonts blocked. No renderer stub.",
+  "tests": [
+    {
+      "test": "Viewer starts with a real WebGL2 context",
+      "pass": true
+    },
+    {
+      "test": "Surroundings are still hidden initially",
+      "pass": true
+    },
+    {
+      "test": "New inspection preset is present",
+      "pass": true
+    },
+    {
+      "test": "Seven selectable Banks blocks remain",
+      "pass": true
+    },
+    {
+      "test": "Corrected opening totals are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Inspection preset enables the corrected surroundings",
+      "pass": true
+    },
+    {
+      "test": "Runtime audit reports the obsolete water mesh removed",
+      "pass": true
+    },
+    {
+      "test": "Dover station midpoint still matches the plaza",
+      "pass": true
+    },
+    {
+      "test": "Removed infrastructure labels have not returned",
+      "pass": true
+    },
+    {
+      "test": "Old inward water tongue now picks as land",
+      "pass": true
+    },
+    {
+      "test": "Blue-side location now picks as canal water",
+      "pass": true
+    },
+    {
+      "test": "Canvas export contains a rendered image",
+      "pass": true
+    },
+    {
+      "test": "No WebGL error is pending",
+      "pass": true
+    },
+    {
+      "test": "Reset returns to hidden-context default",
+      "pass": true
+    },
+    {
+      "test": "No missing local files or JavaScript exceptions",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "missingFiles": []
+}

@@ -1,0 +1,159 @@
+{
+  "version": "dover-plaza-alignment-1.0",
+  "removedLabels": [
+    "EAST-WEST LINE VIADUCT",
+    "COMMONWEALTH AVENUE WEST",
+    "GHIM MOH LINK · 2 + 2 LANES"
+  ],
+  "station": {
+    "name": "DOVER MRT",
+    "range": [
+      -300.6730960017643,
+      -194.6730960017643
+    ],
+    "platformWidth": 3.4,
+    "platformOffset": 5.5,
+    "roofWidth": 21.5,
+    "bridgeWidth": 3.6,
+    "bridgeTarget": [
+      681.1959706959707,
+      465.5739530739531
+    ],
+    "bridgeDeckTop": 7.55,
+    "alignment": {
+      "method": "Project the area centroid of the existing central green plaza between Vista 65A and 64A onto the unchanged frontage rail axis.",
+      "plazaGeometry": "Central lobe of project.podium; the long narrow arm underneath Block 64A is excluded.",
+      "podiumVertexIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "plazaFootprintLocal": [
+        [
+          608,
+          434
+        ],
+        [
+          638,
+          414
+        ],
+        [
+          681,
+          413
+        ],
+        [
+          702,
+          420
+        ],
+        [
+          732,
+          416
+        ],
+        [
+          768,
+          462
+        ],
+        [
+          747,
+          481
+        ],
+        [
+          731,
+          512
+        ],
+        [
+          687,
+          525
+        ],
+        [
+          642,
+          514
+        ],
+        [
+          610,
+          492
+        ]
+      ],
+      "plazaMidpointLocal": [
+        681.1959706959707,
+        465.5739530739531
+      ],
+      "plazaMidpointWorld": [
+        -238.1294432595881,
+        -86.70758344612022
+      ],
+      "midpointStation": -247.6730960017643,
+      "plazaOffset": 53.68309129593928,
+      "previousRange": [
+        -198,
+        -92
+      ],
+      "shiftAlongRailMetres": -102.67309600176429,
+      "basis": "User-requested model alignment, not surveyed station georeferencing."
+    }
+  },
+  "plazaFootprintLocal": [
+    [
+      608,
+      434
+    ],
+    [
+      638,
+      414
+    ],
+    [
+      681,
+      413
+    ],
+    [
+      702,
+      420
+    ],
+    [
+      732,
+      416
+    ],
+    [
+      768,
+      462
+    ],
+    [
+      747,
+      481
+    ],
+    [
+      731,
+      512
+    ],
+    [
+      687,
+      525
+    ],
+    [
+      642,
+      514
+    ],
+    [
+      610,
+      492
+    ]
+  ],
+  "stationMidpointWorld": [
+    -275.2581783149745,
+    -27.833016748125303
+  ],
+  "translationWorld": [
+    -86.84570733941435,
+    -54.76849239575892
+  ],
+  "stationLengthUnchanged": 106.0,
+  "note": "Align to the central green plaza lobe between 65A and 64A, not the whole podium including its eastern arm. The modelled plaza, transport corridors and residential geometry are unchanged. The bridge is perpendicular to the rail axis and meets the plaza roof."
+}

@@ -1,0 +1,8 @@
+{
+  "geometryChecks": 30,
+  "realBrowserChecks": 23,
+  "regressions": "Window, picker, tooltip, sky-garden, surroundings and boundary-route tests passed.",
+  "localHtmlResourcesChecked": 16,
+  "bundledFonts": [],
+  "package": "Complete website; not a patch."
+}

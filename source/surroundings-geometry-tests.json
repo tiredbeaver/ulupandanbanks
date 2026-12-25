@@ -1,5 +1,5 @@
 {
-  "version": "1.0-surrounding-massing",
+  "version": "1.1-surroundings-dover-plaza-alignment",
   "passed": 25,
   "tests": [
     {
@@ -105,9 +105,9 @@
     }
   ],
   "stats": {
-    "contextInstances": 57998,
-    "contextTriangles": 18890,
-    "contextTrees": 499
+    "contextInstances": 61170,
+    "contextTriangles": 45262,
+    "contextTrees": 670
   },
   "limitations": [
     "Non-interactive contextual massing. Footprints and storey distributions are source-derived. Horizontal registration between independently drawn brochures is approximate, not surveyed. Red/green core accents follow the user brief. Typical storeys use the existing Banks 3.0m assumption.",

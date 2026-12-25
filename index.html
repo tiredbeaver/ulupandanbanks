@@ -21,12 +21,6 @@
  <main class="workspace">
   <aside class="sidebar" id="sidebar" aria-label="Model controls">
    <div class="intro"><div class="eyebrow">SINGAPORE · SOURCE RECONSTRUCTION</div><h1>Ulu Pandan<br>Banks<span>.</span></h1><p>A closer look at the blocks,<br>terraces and service façades.</p><div class="metrics"><div><strong>1,330</strong><span>flats</span></div><div><strong>7</strong><span>blocks</span></div><div><strong>44</strong><span>max. storeys</span></div></div></div>
-   <section class="control-section"><div class="section-heading"><h2>Viewpoints</h2><button id="resetButton" class="text-button">Reset</button></div><div class="preset-grid"><button class="preset active" data-view="canal"><span>01</span>Canal frontage</button><button class="preset" data-view="aerial"><span>02</span>Aerial oblique</button><button class="preset" data-view="street"><span>03</span>Street / rear</button><button class="preset" data-view="plan"><span>04</span>Plan · north up</button><button class="preset" data-view="skyGarden" style="grid-column:1/-1"><span>05</span>L34 connected gardens</button><button class="preset" data-view="frontage" style="grid-column:1/-1"><span>06</span>Roadside buffer</button></div></section>
-   <section class="control-section unit-section" aria-labelledby="unitSectionTitle">
-    <div class="section-heading"><h2 id="unitSectionTitle">Unit perspective</h2></div>
-    <button id="unitModeButton" class="unit-mode-button" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="unitButtonText">Choose a façade point</span></button>
-    <p id="unitModeStatus" role="status">See the model from any visible façade point.</p><p class="unit-section-note">An exterior model view, not a verified view from inside a flat.</p>
-   </section>
    <section class="control-section surroundings-section" aria-labelledby="surroundingsTitle">
     <div class="section-heading"><h2 id="surroundingsTitle">Neighbouring projects</h2><span class="micro">CONTEXT ONLY</span></div>
     <label class="toggle-row"><input type="checkbox" id="surroundings" aria-describedby="surroundingsStatus"><span class="switch"></span><span>Show surrounding projects</span></label>
@@ -34,6 +28,12 @@
     <div class="context-key"><span><i class="vista"></i>Vista · west</span><span><i class="glades"></i>Glades · east</span></div>
     <p class="context-note">Residential massing, carparks, access roads and retained park. Approximate registration; no unit selection.</p>
     <div class="context-actions"><button id="fitSurroundings" class="button quiet" data-view="neighbourhood" disabled>Fit all projects</button><button id="surroundingsSource" class="text-button">Sources ↗</button></div>
+   </section>
+   <section class="control-section"><div class="section-heading"><h2>Viewpoints</h2><button id="resetButton" class="text-button">Reset</button></div><div class="preset-grid"><button class="preset active" data-view="canal"><span>01</span>Canal frontage</button><button class="preset" data-view="aerial"><span>02</span>Aerial oblique</button><button class="preset" data-view="street"><span>03</span>Street / rear</button><button class="preset" data-view="plan"><span>04</span>Plan · north up</button><button class="preset" data-view="skyGarden" style="grid-column:1/-1"><span>05</span>L34 connected gardens</button><button class="preset" data-view="frontage" style="grid-column:1/-1"><span>06</span>Roadside buffer</button><button class="preset" data-view="boundary" style="grid-column:1/-1"><span>07</span>Glades corner & link</button><button class="preset" data-view="westCanal" style="grid-column:1/-1"><span>08</span>Corrected western canal</button><button class="preset" data-view="canalNetwork" style="grid-column:1/-1"><span>09</span>30 m canal · both banks</button></div></section>
+   <section class="control-section unit-section" aria-labelledby="unitSectionTitle">
+    <div class="section-heading"><h2 id="unitSectionTitle">Unit perspective</h2></div>
+    <button id="unitModeButton" class="unit-mode-button" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="unitButtonText">Choose a façade point</span></button>
+    <p id="unitModeStatus" role="status">See the model from any visible façade point.</p><p class="unit-section-note">An exterior model view, not a verified view from inside a flat.</p>
    </section>
    <section class="control-section block-section"><div class="section-heading"><h2>Explore a block</h2><span class="micro">CLICK TO FOCUS</span></div><div id="blockList" class="block-list"></div><label class="toggle-row isolate-row"><input type="checkbox" id="isolate" disabled><span class="switch"></span><span>Isolate selected block</span></label></section>
    <section id="blockDetail" class="control-section detail-section" hidden></section>

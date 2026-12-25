@@ -58,7 +58,7 @@
  function inside(p,poly){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>p[1])!==(b[1]>p[1]))&&(p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]))yes=!yes}return yes}
  function distanceSegment(p,a,b){let x=b[0]-a[0],z=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*z)/(x*x+z*z||1)));return Math.hypot(p[0]-a[0]-t*x,p[1]-a[1]-t*z)}
  function edgeDistance(p,poly){return Math.min(...poly.map((a,i)=>distanceSegment(p,a,poly[(i+1)%poly.length])))}
- function tree(x,z,y=0,size=7,block=0){let r=size*(.28+random()*.10);scene.cylinder([x,y+size*.28,z],.14+size*.018,size*.55,'#70624b',8,block);let col=C.tree[Math.floor(random()*C.tree.length)];for(let i=0;i<5;i++){let t=i*2.4+random(),rad=i?size*.18:0;scene.sphere([x+Math.cos(t)*rad,y+size*(.65+random()*.12),z+Math.sin(t)*rad],[r*2.1,r*(1.55+random()*.3),r*2.05],col,8,block)}scene.stats.trees++}
+ function tree(x,z,y=0,size=7,block=0){const marks=Object.fromEntries(Object.entries(scene.instances).map(([k,a])=>[k,a.length]));const trimmed=block===0&&y<.2&&U.GrassTrim.removed([x,z],'banks'),blocked=y<.2&&(U.Canal.plantExcluded([x,z],size*.46)||trimmed);if(trimmed)U.GrassTrim.recordTree(scene,[x,z],size,block,'banks');let r=size*(.28+random()*.10);scene.cylinder([x,y+size*.28,z],.14+size*.018,size*.55,'#70624b',8,block);let col=C.tree[Math.floor(random()*C.tree.length)];for(let i=0;i<5;i++){let t=i*2.4+random(),rad=i?size*.18:0;scene.sphere([x+Math.cos(t)*rad,y+size*(.65+random()*.12),z+Math.sin(t)*rad],[r*2.1,r*(1.55+random()*.3),r*2.05],col,8,block)}if(blocked){for(const [k,n] of Object.entries(marks))scene.instances[k].length=n;}else scene.stats.trees++;}
  function rail(a,b,y,block=0,cat=6,color=C.trim){let dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(len<.3)return;let u=[dx/len,dz/len],v=[-u[1],u[0]],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];scene.orientedBox([m[0],y+1.06,m[1]],len,.07,.07,u,v,color,cat,block);scene.orientedBox([m[0],y+.22,m[1]],len,.055,.055,u,v,color,cat,block);for(let j=0;j<=Math.ceil(len/1.5);j++){let t=j/Math.ceil(len/1.5);scene.box([a[0]+dx*t,y+.62,a[1]+dz*t],[.055,.9,.055],color,cat,block)}}
  function outlineRail(poly,y,b,cat=6){for(let i=0;i<poly.length;i++)rail(poly[i],poly[(i+1)%poly.length],y,b,cat)}
  // Level-34 circulation is generated as one joined perimeter so landing railings
@@ -202,16 +202,22 @@
   scene.labels.push({kind:'block',text:name,position:[c[0],H+6.8,c[1]],block:id});
  }
  function site(){
-  let boundary=D.boundary.map(W);scene.polygon(boundary,-3.0,-.08,'#9b9980',0,0);scene.polygon(boundary,-.08,0,C.grass,0,0,4);
+  let boundary=D.boundary.map(W);U.GrassTrim.render(scene,'banksSlab',-3.0,-.08,'#9b9980',0);U.GrassTrim.render(scene,'banksSlab',-.08,0,C.grass,0,4);
   // Pale context board and canal, with pedestrian / cycle ribbons following the drawing.
-  scene.box([0,-3.5,4],[400,.7,350],'#d9d8ca',0,0);scene.polygon(D.canal.map(W),-1.35,-1.18,'#91afb1',11,0,5);
-  let bank=D.parkConnector.map(W);scene.strip(bank,7.0,-.20,.25,'#ded9c8',9);scene.strip(bank,2.2,.07,.035,'#8ba59a',9);scene.strip(bank.map(p=>[p[0],p[1]+2.2]),1.2,.07,.035,'#c9baa0',9);
-  let bankEdge=[[0,59],[1280,457]].map(W);scene.strip(bankEdge,1.1,-1.10,1.25,'#b8b6a6',0);
-  // Site-internal roads: smoothed into continuous one-lane-each-way carriageways.
-  const internalMain=smoothPath([[61,363],[47,405],[345,600],[435,659],[641,764],[891,910],[944,934]].map(W),18);
+  // Keep the district plinth fully below the canal water and paths.
+  scene.box([0,-4.3,4],[400,.8,350],'#d9d8ca',0,0);
+  // Screenshot-driven green infill belongs beneath the rebuilt canal bank.
+  U.GrassTrim.render(scene,'banksInfill',.024,.024,C.grass,0,4);
+  U.Canal.add(scene,'banks');
+
+  // The former spur from Commonwealth Avenue West to Block 57A is simplified
+  // into a pedestrian connection; the carriageway now begins deeper within the site.
+  const internalApproach=smoothPath([[61,363],[47,405],[188,522],[345,600]].map(W),16);
+  const internalMain=smoothPath([[345,600],[435,659],[641,764],[891,910],[944,934]].map(W),18);
   const roundaboutCenter=W([788,608]),roundaboutRx=19.8,roundaboutRz=14.8,roundabout=[];
   const roundaboutLink=smoothPath([[435,659],[560,725],[692,673],[734,650],[788,608]].map(W),16);
   for(let i=0;i<36;i++){let a=i/36*Math.PI*2;roundabout.push([roundaboutCenter[0]+Math.cos(a)*roundaboutRx,roundaboutCenter[1]+Math.sin(a)*roundaboutRz]);}
+  scene.strip(internalApproach,2.65,.05,.08,C.path,9);
   scene.strip(internalMain,7.2,.035,.10,C.road,9,0,6);dashedPath(internalMain,.16,.12,.018,'#eae7d8',5.0,2.0,9);
   scene.strip(roundaboutLink,7.0,.035,.10,C.road,9,0,6);dashedPath(roundaboutLink,.16,.12,.018,'#eae7d8',5.0,2.0,9);
   scene.polygon(roundabout,.035,.10,C.road,9,0,6);scene.strip(roundabout.concat([roundabout[0]]),.20,.15,.02,'#e9e7d6',9);
@@ -233,8 +239,6 @@
   for(let [pos,dim,label] of [[[333,673],[19,4.1,12],'59 · Bin centre'],[[310,733],[21,4.2,7],'60 · Substation']]){let q=P(pos,dim[1]/2);scene.box(q,dim,'#bab9a7',10,0,0,.54);scene.box([q[0],dim[1]+.12,q[2]],[dim[0]+.4,.25,dim[2]+.4],C.white,10,0,0,.54)}
   scene.labels.push({kind:'place',text:'56 · Roof garden / MSCP',position:P([647,910],20),block:0});
   scene.labels.push({kind:'place',text:'ULU PANDAN CANAL',position:P([660,198],0),block:0});
-  {const q=U.Frontage.point(30,U.Frontage.config.medianOffset+16);scene.labels.push({kind:'place',text:'COMMONWEALTH AVENUE WEST',position:[q[0],.5,q[1]],block:0});}
-  {const q=U.Frontage.point(50,U.Frontage.config.medianOffset);scene.labels.push({kind:'place',text:'EAST-WEST LINE VIADUCT',position:[q[0],14,q[1]],block:0});}
  }
  function amenities(){for(let amenity of D.amenities){let p=W(amenity.pos),x=p[0],z=p[1];
   if(amenity.kind==='pavilion'||amenity.kind==='dropoff'){
@@ -247,13 +251,22 @@
    scene.cylinder([x,.11,z],5.6,.14,'#c3c0aa',10);for(let k=0;k<5;k++){let a=k*1.2,px=x+Math.cos(a)*3,pz=z+Math.sin(a)*3;scene.box([px,1.1,pz],[.09,2.2,.09],'#697368',10);scene.box([px+.65,2.1,pz],[1.4,.09,.09],'#697368',10);scene.box([px+1.3,1.1,pz],[.09,2.2,.09],'#697368',10);}}
  }}
  function landscaping(){let boundary=D.boundary.map(W),polys=D.pairs.map(p=>p._world.poly),paths=D.paths.map(p=>p.map(W)),cp=D.carpark.map(W),placements=[];
-  const internalMain=smoothPath([[61,363],[47,405],[345,600],[435,659],[641,764],[891,910],[944,934]].map(W),18),roundaboutLink=smoothPath([[435,659],[560,725],[692,673],[734,650],[788,608]].map(W),16),road=[internalMain,roundaboutLink];
+  const internalApproach=smoothPath([[61,363],[47,405],[188,522],[345,600]].map(W),16),internalMain=smoothPath([[345,600],[435,659],[641,764],[891,910],[944,934]].map(W),18),roundaboutLink=smoothPath([[435,659],[560,725],[692,673],[734,650],[788,608]].map(W),16),road=[internalMain,roundaboutLink],auxPaths=[internalApproach];
   const roundaboutCenter=W([788,608]),roundaboutRx=19.8,roundaboutRz=14.8;
-  function allowed(x,z){let p=[x,z];if(U.Frontage.isPaved(p,3.4)||!inside(p,boundary)||inside(p,cp))return false;if(polys.some(poly=>inside(p,poly)||edgeDistance(p,poly)<3.4))return false;if(paths.some(path=>path.slice(1).some((b,j)=>distanceSegment(p,path[j],b)<2.3)))return false;if(road.some(path=>path.slice(1).some((b,j)=>distanceSegment(p,path[j],b)<5.2)))return false;if((((x-roundaboutCenter[0])/roundaboutRx)**2+((z-roundaboutCenter[1])/roundaboutRz)**2)<1.08)return false;if(D.amenities.some(a=>{let q=W(a.pos);return Math.hypot(q[0]-x,q[1]-z)<8.5}))return false;if(placements.some(q=>Math.hypot(q[0]-x,q[1]-z)<4.8))return false;return true;}
+  function allowed(x,z){let p=[x,z];if(U.Frontage.isPaved(p,3.4)||!inside(p,boundary)||inside(p,cp))return false;if(polys.some(poly=>inside(p,poly)||edgeDistance(p,poly)<3.4))return false;if(paths.some(path=>path.slice(1).some((b,j)=>distanceSegment(p,path[j],b)<2.3))||auxPaths.some(path=>path.slice(1).some((b,j)=>distanceSegment(p,path[j],b)<2.3)))return false;if(road.some(path=>path.slice(1).some((b,j)=>distanceSegment(p,path[j],b)<5.2)))return false;if((((x-roundaboutCenter[0])/roundaboutRx)**2+((z-roundaboutCenter[1])/roundaboutRz)**2)<1.08)return false;if(D.amenities.some(a=>{let q=W(a.pos);return Math.hypot(q[0]-x,q[1]-z)<8.5}))return false;if(placements.some(q=>Math.hypot(q[0]-x,q[1]-z)<4.8))return false;return true;}
   for(let i=0;i<boundary.length;i++){let a=boundary[i],b=boundary[(i+1)%boundary.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let d=2;d<l;d+=5.8){let q=mix(a,b,d/l),cen=[0,0],dir=U.V.norm([cen[0]-q[0],0,cen[1]-q[1]]),x=q[0]+dir[0]*3,z=q[1]+dir[2]*3;if(allowed(x,z)){tree(x,z,0,6.1+random()*3.3);placements.push([x,z]);}}}
   for(let i=0;i<2600&&placements.length<285;i++){let x=-165+random()*327,z=-133+random()*268;if(allowed(x,z)){tree(x,z,0,5.2+random()*3.9);placements.push([x,z]);}}
-  // Lower planting masses keep the canal edge continuous rather than replacing it with a flat lawn.
-  for(let i=0;i<110;i++){let t=random(),a=W([84,124]),b=W([1233,487]),q=mix(a,b,t),z=q[1]+random()*5;if(!polys.some(p=>inside([q[0],z],p)))scene.sphere([q[0],.85,z],[2.4+random()*2,1.8,2.5],C.tree[i%5]);}
+  // Lower planting masses follow the corrected canal edge near 58A / Vista,
+  // preserving a greener strip where the canal frontage steps southward.
+  const bankPlanting=smoothPath([[58,73],[148,89],[270,119],[392,154],[520,193],[652,236],[772,278],[890,322],[1010,366],[1140,412],[1233,447]].map(W),10);
+  for(let i=1;i<bankPlanting.length;i++){
+   let a=bankPlanting[i-1],b=bankPlanting[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]),steps=Math.max(1,Math.ceil(len/7.0));
+   for(let k=0;k<steps;k++){
+    let t=(k+.5)/steps,q=mix(a,b,t),z=q[1]+1.2+random()*4.4;
+    const radius=2.3+random()*2.1,p=[q[0],z],water=D.canal.map(W),pcn=D.parkConnector.map(W);
+    if(!U.GrassTrim.removed(p,'banks')&&!U.Canal.plantExcluded(p,radius*.65)&&!polys.some(poly=>inside(p,poly))&&!inside(p,water)&&!pcn.slice(1).some((b,j)=>distanceSegment(p,pcn[j],b)<4.6))scene.sphere([q[0],.85,z],[radius,1.8,2.6],C.tree[(i+k)%5]);
+   }
+  }
  }
  function skyGardens(){
   const g=D.skyGarden;if(!g)return;

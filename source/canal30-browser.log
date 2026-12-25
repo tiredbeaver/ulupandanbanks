@@ -1,0 +1,26 @@
+PASS Viewer starts with a genuine WebGL2 context
+PASS Neighbouring projects start hidden
+PASS The Banks-only reach has two walking and two cycling paths
+PASS All corrected residential opening totals remain
+PASS New both-bank inspection preset is available
+PASS New preset enables surroundings and frames the canal
+PASS West, Banks and east are all generated from the shared canal
+PASS Runtime perpendicular widths are all 30 metres
+PASS Removed infrastructure labels have not returned
+PASS Dover retains its alignment to the green plaza
+PASS Rendered meshes pick as path / path / water / path / path
+PASS Both banks are above water level, not floating water decals
+PASS Source notes disclose 30m water and path dimensions
+PASS An actual Banks #315 window is still pickable
+PASS Unit hover still displays the unit number
+PASS Facade click enters fixed-eye unit mode
+PASS HUD minimises without moving the camera
+PASS HUD restores without moving the camera
+PASS Context can be hidden without moving the unit viewpoint
+PASS Return to estate exits unit mode
+PASS PNG export works with the complete canal
+PASS Orthographic canal inspection renders successfully
+PASS No WebGL error is pending
+PASS Reset returns to the hidden-context default
+PASS No JavaScript errors or missing local resources
+COMPLETE 25 real-browser checks

@@ -1,0 +1,99 @@
+{
+  "method": "Real Chromium WebGL 2 via SwiftShader under Xvfb. Test pixel density reduced; external font downloads blocked. Not a renderer stub.",
+  "tests": [
+    {
+      "test": "Actual WebGL2 viewer starts without an application error",
+      "pass": true
+    },
+    {
+      "test": "Surroundings still start hidden",
+      "pass": true
+    },
+    {
+      "test": "Removed labels do not exist in the scene or DOM",
+      "pass": true
+    },
+    {
+      "test": "Only the seven Banks blocks are selectable",
+      "pass": true
+    },
+    {
+      "test": "Original corrected window totals remain",
+      "pass": true
+    },
+    {
+      "test": "Surrounding projects remain switchable",
+      "pass": true
+    },
+    {
+      "test": "No road labels reappear with context enabled",
+      "pass": true
+    },
+    {
+      "test": "Dover station retains its non-interactive label",
+      "pass": true
+    },
+    {
+      "test": "Runtime station midpoint matches the plaza rail coordinate",
+      "pass": true
+    },
+    {
+      "test": "Station surfaces cannot be selected as apartments",
+      "pass": true
+    },
+    {
+      "test": "A real Banks fa\u00e7ade ray still resolves #315",
+      "pass": true
+    },
+    {
+      "test": "Hover tooltip still shows the unit number",
+      "pass": true
+    },
+    {
+      "test": "Unit Perspective still opens",
+      "pass": true
+    },
+    {
+      "test": "HUD retains the merged approximate level",
+      "pass": true
+    },
+    {
+      "test": "HUD minimises without moving the viewpoint",
+      "pass": true
+    },
+    {
+      "test": "HUD restores without moving the viewpoint",
+      "pass": true
+    },
+    {
+      "test": "Return to estate works",
+      "pass": true
+    },
+    {
+      "test": "Save image exports the rendered relocation",
+      "pass": true
+    },
+    {
+      "test": "Plan inspection exports the aligned station and bridge",
+      "pass": true
+    },
+    {
+      "test": "Removed labels remain absent after exports and camera changes",
+      "pass": true
+    },
+    {
+      "test": "No pending WebGL errors",
+      "pass": true
+    },
+    {
+      "test": "Reset restores hidden surroundings",
+      "pass": true
+    },
+    {
+      "test": "No missing packaged resources or JavaScript exceptions",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "missingFiles": []
+}

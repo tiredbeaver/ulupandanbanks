@@ -1,0 +1,78 @@
+{
+  "method": "Shapely polygon set differences, independent 5m buffers, perpendicular-distance and area checks in world metres.",
+  "passed": 16,
+  "tests": [
+    {
+      "test": "All kept and removed polygons are valid",
+      "pass": true
+    },
+    {
+      "test": "banks: removed footprint equals a 5m inward strip",
+      "pass": true,
+      "differenceSqM": 9.366548959605581e-07
+    },
+    {
+      "test": "banks: no retained upper-grass face covers the removed strip",
+      "pass": true
+    },
+    {
+      "test": "banks: no grass is added outside the previous parcel",
+      "pass": true
+    },
+    {
+      "test": "banks: area is conserved as retained plus removed",
+      "pass": true,
+      "removedSqM": 1766.4783977966963
+    },
+    {
+      "test": "banks: new cut edges are 5m from the former canal-facing edge",
+      "pass": true,
+      "minDistance": 4.999998890982691,
+      "maxDistance": 5.00000000326588
+    },
+    {
+      "test": "retainedPark: removed footprint equals a 5m inward strip",
+      "pass": true,
+      "differenceSqM": 2.7177484521312895e-07
+    },
+    {
+      "test": "retainedPark: no retained upper-grass face covers the removed strip",
+      "pass": true
+    },
+    {
+      "test": "retainedPark: no grass is added outside the previous parcel",
+      "pass": true
+    },
+    {
+      "test": "retainedPark: area is conserved as retained plus removed",
+      "pass": true,
+      "removedSqM": 261.7012524634834
+    },
+    {
+      "test": "retainedPark: new cut edges are 5m from the former canal-facing edge",
+      "pass": true,
+      "minDistance": 5.0000000000581215,
+      "maxDistance": 5.000000003666215
+    },
+    {
+      "test": "banksSlab: render triangles exactly cover the retained footprint",
+      "pass": true
+    },
+    {
+      "test": "banksInfill: render triangles exactly cover the retained footprint",
+      "pass": true
+    },
+    {
+      "test": "retainedPark: render triangles exactly cover the retained footprint",
+      "pass": true
+    },
+    {
+      "test": "No Banks residential footprint intersects the removed strip",
+      "pass": true
+    },
+    {
+      "test": "Banks rear and side edges are unchanged outside the canal cut",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "originalBanksGrassArea": 49129.56652794139,
+  "retainedBanksGrassArea": 47363.08813050863,
+  "removedBanksGrassArea": 1766.4783974327593,
+  "originalParkGrassArea": 12194.057154333574,
+  "retainedParkGrassArea": 11932.355902064824,
+  "removedParkGrassArea": 261.7012522687523,
+  "banksFrontLength": 366.4946158627834,
+  "parkFrontLength": 52.37851009355858,
+  "metresPerPixelBanks": 0.27735186,
+  "metresPerPixelPark": 0.2571252875363261,
+  "canalWaterAndPathsUnchanged": true,
+  "residentialGeometryUnchanged": true,
+  "noReplacementGrassInRemovedUpperSlab": true
+}

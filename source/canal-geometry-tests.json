@@ -1,0 +1,94 @@
+{
+  "passed": 21,
+  "tests": [
+    {
+      "test": "New west water and land have valid, non-empty geometry",
+      "pass": true
+    },
+    {
+      "test": "Every water triangle is nondegenerate",
+      "pass": true
+    },
+    {
+      "test": "Water area agrees with stored mesh audit",
+      "pass": true
+    },
+    {
+      "test": "Greenery is real land without water underneath",
+      "pass": true
+    },
+    {
+      "test": "Old wrong western polygon generator is removed",
+      "pass": true
+    },
+    {
+      "test": "West and Banks water meet without a gap",
+      "pass": true
+    },
+    {
+      "test": "West near-bank seam exactly equals the Banks seam",
+      "pass": true
+    },
+    {
+      "test": "Combined water retains the existing far-bank kink",
+      "pass": true
+    },
+    {
+      "test": "Water meshes do not overlap at the seam",
+      "pass": true
+    },
+    {
+      "test": "All ten red-bank samples lie on the new shoreline",
+      "pass": true
+    },
+    {
+      "test": "Red guide reprojection remains within one screen pixel",
+      "pass": true,
+      "maximumPixels": 1.1368683772161603e-13
+    },
+    {
+      "test": "New water covers at least 99% of blue annotation pixels",
+      "pass": true,
+      "covered": 6082,
+      "sampled": 6082,
+      "fraction": 1.0
+    },
+    {
+      "test": "Corrected path does not project across the water",
+      "pass": true
+    },
+    {
+      "test": "Corrected path reaches the Banks connector",
+      "pass": true
+    },
+    {
+      "test": "The transverse promenade now meets the corrected connector",
+      "pass": true
+    },
+    {
+      "test": "All new trees stand on exposed greenery",
+      "pass": true
+    },
+    {
+      "test": "New tree trunks stay off the water",
+      "pass": true
+    },
+    {
+      "test": "New trees are set back from the park connector",
+      "pass": true
+    },
+    {
+      "test": "Context layer remains optional and hidden by default",
+      "pass": true
+    },
+    {
+      "test": "Runtime data has no nonfinite values",
+      "pass": true
+    },
+    {
+      "test": "Current canonical and runtime data agree",
+      "pass": true
+    }
+  ],
+  "note": "Reprojection quantifies agreement with the supplied screenshot, not geographic survey accuracy."
+}

@@ -1,0 +1,26 @@
+PASS Banks residential facades, cores and roof structures unchanged
+PASS Vista and Glades residential structures unchanged
+PASS All three carpark structures unchanged
+PASS Level-34 interblock bridges unchanged
+PASS MRT viaduct and track geometry unchanged
+PASS Six-car train geometry unchanged
+PASS Dover station and footbridge unchanged
+PASS Banks rooftop planting unchanged
+PASS Window schedules and 5,050 outward opening count unchanged
+PASS Selectable building bounds unchanged
+PASS Existing labels are unchanged, with no new transport labels
+PASS Dover station retains the plaza midpoint alignment
+PASS engine.js unchanged
+PASS picking.js unchanged
+PASS unit-perspective.js unchanged
+PASS Ghim Moh Link carriageway alignments unchanged
+PASS Frontage paths, cycle widths, road reserve and train settings unchanged
+PASS All generated geometry values are finite
+PASS All three canal render sections report 30m width
+PASS Actual water mesh stays clear across the full 30m at chainage 50
+PASS Actual walk and cycle meshes exist on both banks at chainage 50
+PASS Actual water mesh stays clear across the full 30m at chainage 280
+PASS Actual walk and cycle meshes exist on both banks at chainage 280
+PASS Actual water mesh stays clear across the full 30m at chainage 630
+PASS Actual walk and cycle meshes exist on both banks at chainage 630
+COMPLETE 25 preservation and rendered-mesh checks

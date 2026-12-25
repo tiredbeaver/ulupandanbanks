@@ -1,0 +1,17 @@
+PASS All kept and removed polygons are valid
+PASS banks: removed footprint equals a 5m inward strip
+PASS banks: no retained upper-grass face covers the removed strip
+PASS banks: no grass is added outside the previous parcel
+PASS banks: area is conserved as retained plus removed
+PASS banks: new cut edges are 5m from the former canal-facing edge
+PASS retainedPark: removed footprint equals a 5m inward strip
+PASS retainedPark: no retained upper-grass face covers the removed strip
+PASS retainedPark: no grass is added outside the previous parcel
+PASS retainedPark: area is conserved as retained plus removed
+PASS retainedPark: new cut edges are 5m from the former canal-facing edge
+PASS banksSlab: render triangles exactly cover the retained footprint
+PASS banksInfill: render triangles exactly cover the retained footprint
+PASS retainedPark: render triangles exactly cover the retained footprint
+PASS No Banks residential footprint intersects the removed strip
+PASS Banks rear and side edges are unchanged outside the canal cut
+COMPLETE 16 geometry checks

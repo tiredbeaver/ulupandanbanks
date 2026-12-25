@@ -1,0 +1,124 @@
+{
+  "tests": [
+    {
+      "test": "Water width is specified as 30 metres, separate from bank paths",
+      "pass": true
+    },
+    {
+      "test": "Every water edge is exactly 30m away in the perpendicular direction",
+      "pass": true,
+      "minMetres": 29.99999999999996,
+      "maxMetres": 30.000000000000036,
+      "measurements": 1002
+    },
+    {
+      "test": "Northern-bank segments are parallel to their corresponding southern segments",
+      "pass": true
+    },
+    {
+      "test": "All accepted source-bank vertices remain fixed",
+      "pass": true
+    },
+    {
+      "test": "The entire previous western bank remains on the current alignment",
+      "pass": true
+    },
+    {
+      "test": "Banks accepted bank remains fixed too",
+      "pass": true
+    },
+    {
+      "test": "Water geometry is one valid non-self-intersecting polygon",
+      "pass": true
+    },
+    {
+      "test": "Current width excludes north and south green banks",
+      "pass": true
+    },
+    {
+      "test": "Both walking paths are 2.2m wide",
+      "pass": true
+    },
+    {
+      "test": "Both cycling lanes are 3.0m wide",
+      "pass": true
+    },
+    {
+      "test": "Walking and cycling surfaces directly adjoin on both banks",
+      "pass": true
+    },
+    {
+      "test": "All paths are valid and wholly outside the water",
+      "pass": true
+    },
+    {
+      "test": "Paths are separated from the water by a one-metre verge",
+      "pass": true
+    },
+    {
+      "test": "All three project sections exist",
+      "pass": true
+    },
+    {
+      "test": "Water meshes share exact endpoints with no overlaps or holes",
+      "pass": true
+    },
+    {
+      "test": "southWalk joins continuously across both project boundaries",
+      "pass": true
+    },
+    {
+      "test": "southCycle joins continuously across both project boundaries",
+      "pass": true
+    },
+    {
+      "test": "northWalk joins continuously across both project boundaries",
+      "pass": true
+    },
+    {
+      "test": "northCycle joins continuously across both project boundaries",
+      "pass": true
+    },
+    {
+      "test": "Walking and cycling cover the full modelled canal length",
+      "pass": true
+    },
+    {
+      "test": "Banks section is always visible, extensions are optional",
+      "pass": true
+    },
+    {
+      "test": "Vista connecting promenade reaches the grey path",
+      "pass": true
+    },
+    {
+      "test": "The old west grass infill remains land, not water",
+      "pass": true
+    },
+    {
+      "test": "Bridge crossing treatments are explicit and nonempty",
+      "pass": true
+    },
+    {
+      "test": "Updated bridge underside covers transport across the complete water width",
+      "pass": true
+    },
+    {
+      "test": "No bridge rail cuts across either bank path",
+      "pass": true
+    },
+    {
+      "test": "Bank coordinates and settings are finite",
+      "pass": true
+    },
+    {
+      "test": "Source snapshot and active model data are identical",
+      "pass": true
+    },
+    {
+      "test": "Legacy water render calls have been replaced",
+      "pass": true
+    }
+  ],
+  "passed": 29
+}

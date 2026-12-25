@@ -1,0 +1,11 @@
+{
+  "method": "Chromium 144, real WebGL2 via SwiftShader under Xvfb; files served from local package; external fonts blocked for deterministic offline testing",
+  "tests": [
+    {
+      "test": "Full viewer starts with real WebGL",
+      "pass": false
+    }
+  ],
+  "errors": [],
+  "missingFiles": []
+}

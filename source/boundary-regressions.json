@@ -1,0 +1,37 @@
+{
+  "suites": [
+    {
+      "suite": "test-window-layout",
+      "checks": 21,
+      "passed": true,
+      "returnCode": 0
+    },
+    {
+      "suite": "test-unit-picker",
+      "checks": 10,
+      "passed": true,
+      "returnCode": 0
+    },
+    {
+      "suite": "test-unit-tooltip",
+      "checks": 22,
+      "passed": true,
+      "returnCode": 0
+    },
+    {
+      "suite": "test-sky-gardens",
+      "checks": 24,
+      "passed": true,
+      "returnCode": 0
+    },
+    {
+      "suite": "test-surroundings",
+      "checks": 25,
+      "passed": true,
+      "returnCode": 0
+    }
+  ],
+  "totalChecks": 102,
+  "allPassed": true,
+  "complete": true
+}

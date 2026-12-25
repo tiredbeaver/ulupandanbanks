@@ -1,0 +1,108 @@
+{
+  "method": "Actual Chromium/WebGL2 using SwiftShader under Xvfb; reduced pixel density, shadows disabled for testing; external fonts blocked. No renderer stub.",
+  "tests": [
+    {
+      "test": "Viewer starts with a genuine WebGL2 context",
+      "pass": true
+    },
+    {
+      "test": "Neighbouring projects start hidden",
+      "pass": true
+    },
+    {
+      "test": "The Banks-only reach has two walking and two cycling paths",
+      "pass": true
+    },
+    {
+      "test": "All corrected residential opening totals remain",
+      "pass": true
+    },
+    {
+      "test": "New both-bank inspection preset is available",
+      "pass": true
+    },
+    {
+      "test": "New preset enables surroundings and frames the canal",
+      "pass": true
+    },
+    {
+      "test": "West, Banks and east are all generated from the shared canal",
+      "pass": true
+    },
+    {
+      "test": "Runtime perpendicular widths are all 30 metres",
+      "pass": true
+    },
+    {
+      "test": "Removed infrastructure labels have not returned",
+      "pass": true
+    },
+    {
+      "test": "Dover retains its alignment to the green plaza",
+      "pass": true
+    },
+    {
+      "test": "Rendered meshes pick as path / path / water / path / path",
+      "pass": true
+    },
+    {
+      "test": "Both banks are above water level, not floating water decals",
+      "pass": true
+    },
+    {
+      "test": "Source notes disclose 30m water and path dimensions",
+      "pass": true
+    },
+    {
+      "test": "An actual Banks #315 window is still pickable",
+      "pass": true
+    },
+    {
+      "test": "Unit hover still displays the unit number",
+      "pass": true
+    },
+    {
+      "test": "Facade click enters fixed-eye unit mode",
+      "pass": true
+    },
+    {
+      "test": "HUD minimises without moving the camera",
+      "pass": true
+    },
+    {
+      "test": "HUD restores without moving the camera",
+      "pass": true
+    },
+    {
+      "test": "Context can be hidden without moving the unit viewpoint",
+      "pass": true
+    },
+    {
+      "test": "Return to estate exits unit mode",
+      "pass": true
+    },
+    {
+      "test": "PNG export works with the complete canal",
+      "pass": true
+    },
+    {
+      "test": "Orthographic canal inspection renders successfully",
+      "pass": true
+    },
+    {
+      "test": "No WebGL error is pending",
+      "pass": true
+    },
+    {
+      "test": "Reset returns to the hidden-context default",
+      "pass": true
+    },
+    {
+      "test": "No JavaScript errors or missing local resources",
+      "pass": true
+    }
+  ],
+  "passed": 25,
+  "errors": [],
+  "missingFiles": []
+}

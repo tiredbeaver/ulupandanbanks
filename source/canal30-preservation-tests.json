@@ -1,0 +1,105 @@
+{
+  "passed": 25,
+  "tests": [
+    {
+      "test": "Banks residential facades, cores and roof structures unchanged",
+      "pass": true
+    },
+    {
+      "test": "Vista and Glades residential structures unchanged",
+      "pass": true
+    },
+    {
+      "test": "All three carpark structures unchanged",
+      "pass": true
+    },
+    {
+      "test": "Level-34 interblock bridges unchanged",
+      "pass": true
+    },
+    {
+      "test": "MRT viaduct and track geometry unchanged",
+      "pass": true
+    },
+    {
+      "test": "Six-car train geometry unchanged",
+      "pass": true
+    },
+    {
+      "test": "Dover station and footbridge unchanged",
+      "pass": true
+    },
+    {
+      "test": "Banks rooftop planting unchanged",
+      "pass": true
+    },
+    {
+      "test": "Window schedules and 5,050 outward opening count unchanged",
+      "pass": true
+    },
+    {
+      "test": "Selectable building bounds unchanged",
+      "pass": true
+    },
+    {
+      "test": "Existing labels are unchanged, with no new transport labels",
+      "pass": true
+    },
+    {
+      "test": "Dover station retains the plaza midpoint alignment",
+      "pass": true
+    },
+    {
+      "test": "engine.js unchanged",
+      "pass": true
+    },
+    {
+      "test": "picking.js unchanged",
+      "pass": true
+    },
+    {
+      "test": "unit-perspective.js unchanged",
+      "pass": true
+    },
+    {
+      "test": "Ghim Moh Link carriageway alignments unchanged",
+      "pass": true
+    },
+    {
+      "test": "Frontage paths, cycle widths, road reserve and train settings unchanged",
+      "pass": true
+    },
+    {
+      "test": "All generated geometry values are finite",
+      "pass": true
+    },
+    {
+      "test": "All three canal render sections report 30m width",
+      "pass": true
+    },
+    {
+      "test": "Actual water mesh stays clear across the full 30m at chainage 50",
+      "pass": true
+    },
+    {
+      "test": "Actual walk and cycle meshes exist on both banks at chainage 50",
+      "pass": true
+    },
+    {
+      "test": "Actual water mesh stays clear across the full 30m at chainage 280",
+      "pass": true
+    },
+    {
+      "test": "Actual walk and cycle meshes exist on both banks at chainage 280",
+      "pass": true
+    },
+    {
+      "test": "Actual water mesh stays clear across the full 30m at chainage 630",
+      "pass": true
+    },
+    {
+      "test": "Actual walk and cycle meshes exist on both banks at chainage 630",
+      "pass": true
+    }
+  ]
+}
