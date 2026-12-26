@@ -1,0 +1,15 @@
+{
+  "edition": "Interface update",
+  "browserChecksPassed": 35,
+  "method": "Actual Chromium / WebGL2 via SwiftShader under Xvfb. Font requests blocked. Desktop, tablet-size and emulated touch checks.",
+  "changedRuntimeFiles": [
+    "index.html",
+    "css/style.css",
+    "js/app.js"
+  ],
+  "modelGeometryAndEngineUnchanged": true,
+  "planSourceButtonAndSidebarAndViewportSynchronised": true,
+  "fidelityRemoved": true,
+  "mobilePhysicalDeviceTested": false,
+  "otherBrowserEnginesTested": false
+}

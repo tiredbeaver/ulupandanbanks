@@ -1,0 +1,26 @@
+PASS Surroundings default to hidden in data and renderer
+PASS Banks instances remain byte-for-byte unchanged
+PASS Banks static geometry remains byte-for-byte unchanged
+PASS Banks window and unit schedules remain unchanged
+PASS No new selectable bounds were introduced
+PASS Five context blocks in two projects
+PASS 23 traced context wings cover 44 flat stacks
+PASS Vista storeys: 64A 45, 65A 34, 65B 45
+PASS Glades contains 34/43-storey stepped wings in both blocks
+PASS Context sky terraces follow levels 18 / 35, not Banks 17 / 34
+PASS Source unit schedules reconcile to 890 Vista flats and 732 Glades flats
+PASS Vista carpark 61 has five levels; Glades carpark 55 has four
+PASS Core accents use red for Vista and green for Glades
+PASS Vista is west of Banks; Glades is east
+PASS Retained park is a separate planted context feature
+PASS Every appended instance is tagged as context
+PASS Every appended triangle is tagged as context
+PASS All geometry values are finite
+PASS Context labels are non-interactive, not block / stack controls
+PASS Re-adding context is idempotent
+PASS All 23 context wings can obstruct rays when shown
+PASS Hidden context never obstructs a ray
+PASS Context remains uncut and visible during Banks isolation
+PASS UnitPerspective.valid rejects every context surface
+PASS Banks vertical faces remain valid
+COMPLETE 25

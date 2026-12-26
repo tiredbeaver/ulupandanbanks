@@ -15,7 +15,7 @@
  <header class="header">
   <button id="menuToggle" class="icon-button menu-toggle" aria-label="Toggle model controls">☰</button>
   <a class="brand" href="./index.html" aria-label="Ulu Pandan Banks home"><span class="brand-mark"><img class="brand-logo" src="assets/branding/logo-olive.svg" width="42" height="42" alt="" aria-hidden="true"></span><span><strong>ULU PANDAN BANKS</strong><small>ARCHITECTURAL MODEL STUDY</small></span></a>
-  <div class="header-middle"><span class="live-dot"></span> Plan-led windows · interactive 3D</div>
+  <div class="header-middle"><span class="live-dot" aria-hidden="true"></span><span>Interactive models are best viewed on larger screens (e.g. iPad, laptop, desktop)</span></div>
   <div class="header-actions"><button id="sourcesButton" class="button quiet"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="m4 14 4-4 3 3 3-5 3 4"/></svg><span>Source material</span></button><button id="exportButton" class="button primary"><svg viewBox="0 0 20 20"><path d="M10 3v9m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>Save image</span></button></div>
  </header>
  <main class="workspace">
@@ -46,7 +46,7 @@
     <div class="layer-options"><label class="toggle-row"><input type="checkbox" id="labels" checked><span class="switch"></span><span>Block labels</span></label><label class="toggle-row"><input type="checkbox" id="stacks"><span class="switch"></span><span>Paired-stack labels</span></label><label class="toggle-row"><input type="checkbox" id="trees" checked><span class="switch"></span><span>Landscape planting</span></label><label class="toggle-row"><input type="checkbox" id="amenities" checked><span class="switch"></span><span>Amenities & car park</span></label><label class="toggle-row"><input type="checkbox" id="planOverlay"><span class="switch"></span><span>Registered source plan</span></label></div>
     <div class="slice-control"><div><label for="slice">Height cut</label><output id="sliceValue">Full model</output></div><input id="slice" type="range" min="2" max="45" value="45" step="1" aria-label="Cut model at storey level"><div class="slider-ends"><span>Level 2</span><span>Level 44 + roof</span></div><p>Exterior section only; no apartment interiors.</p></div>
    </section>
-   <div class="fidelity-note"><span class="note-dot"></span><div><strong>What is exact, and what isn’t?</strong><p>Footprints and storey schedules are source-traced. Window groups follow a supplied 58C floor plan; repeats on other blocks/floors and dimensions remain inferred.</p><button id="fidelityButton" class="text-button">Read the reconstruction notes ↗</button></div></div>
+   <div class="fidelity-note"><span class="note-dot"></span><div><strong>What is exact, and what isn’t?</strong><p>Footprints and storey schedules are source-traced. Window groups follow a supplied 58C floor plan; repeats on other blocks/floors and dimensions remain inferred.</p></div></div>
    <div class="sidebar-footer"><a href="source/model-data.json" download>Model data</a><span>·</span><a href="assets/plans/Ulu-Pandan-Banks-source.pdf" target="_blank" rel="noopener">Original PDF</a><span>·</span><button id="helpButton" class="text-button">Help</button></div>
   </aside>
   <section class="viewport" id="viewport" aria-label="Interactive three-dimensional estate model">
@@ -94,12 +94,14 @@
      <div class="sun-day-profile"><span>Sun height through the day</span><svg viewBox="0 0 300 62" aria-hidden="true"><path d="M8 53H292" class="sun-profile-base"/><path id="sunDayCurve" class="sun-day-curve" d="M8 53H292"/><line id="sunDayCursor" x1="221" x2="221" y1="30" y2="53"/><circle id="sunDayDot" cx="221" cy="30" r="3.8"/></svg></div>
      <div class="sun-day-events"><span>Sunrise <strong id="sunRise">—</strong></span><span>Sunset <strong id="sunSet">—</strong></span></div>
      <p id="sunHorizonNote" class="sun-horizon-note"></p>
+     <p id="sunWindowNote" class="sun-window-note" role="status" aria-live="polite"></p>
      <p id="sunContextNote" class="sun-context-note"></p>
      <p id="sunAssumptions" class="sun-assumptions">Uses the 15th of each month. Clear-sky illustration; not a weather or indoor heat-gain prediction.</p>
      <button id="sunDefaults" class="text-button sun-reset" type="button">Reset to April · 4 pm</button>
     </div>
     <button id="sunExit" class="button primary sun-exit" type="button">Exit sun mode</button>
    </section>
+   <button id="hidePlanButton" class="button quiet plan-overlay-control" type="button" aria-controls="modelCanvas" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg><span>Hide registered plan</span></button>
    <div class="view-toolbar"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><div class="separator"></div><button id="fullscreen" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button></div>
    <div class="compass" aria-label="North direction"><svg id="compassNeedle" viewBox="0 0 60 60"><path d="M30 9 37 39 30 34 23 39Z" fill="#294c40"/><path d="m30 9 7 30-7-5Z" fill="#8a9b85"/></svg><span>N</span></div>
    <div class="canvas-footer"><div class="navigation-hint"><span>Drag <b>orbit</b></span><i></i><span>Right-drag <b>pan</b></span><i></i><span>Scroll <b>zoom</b></span></div><span class="datum-note">Source-based study · not an as-built survey</span></div>
@@ -108,7 +110,7 @@
   </section>
   <aside id="sourcePanel" class="source-panel" aria-label="Reference sources" hidden>
    <div class="source-heading"><div class="eyebrow">THE EVIDENCE</div><div><h2>Source material</h2><button id="closeSources" class="icon-button" aria-label="Close source material">×</button></div><p>Compare the reconstruction with the supplied references.</p></div>
-   <div class="source-tabs" role="tablist"><button data-source="photos" class="active" role="tab">Photos</button><button data-source="plan" role="tab">Plan</button><button data-source="heights" role="tab">Heights</button><button data-source="windows" role="tab">Windows</button><button data-source="surroundings" role="tab">Context</button><button data-source="notes" role="tab">Fidelity</button></div>
+   <div class="source-tabs" role="tablist"><button data-source="photos" class="active" role="tab">Photos</button><button data-source="plan" role="tab">Plan</button><button data-source="heights" role="tab">Heights</button><button data-source="windows" role="tab">Windows</button><button data-source="surroundings" role="tab">Context</button></div>
    <div id="sourceContent" class="source-content"></div>
   </aside>
  </main>

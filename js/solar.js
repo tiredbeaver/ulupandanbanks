@@ -73,6 +73,11 @@
   const sunrise=root(0,clamp(noon,0,1440),-.833,true),sunset=root(clamp(noon,0,1440),1440,-.833,false);
   return {sunrise,sunset,noon};
  }
+ // Clock-time lighting windows, inclusive of all four endpoints. These are
+ // user-requested visual occupancy periods, not sunrise/sunset thresholds.
+ function windowLightsAt(minutes){
+  return Number.isFinite(minutes)&&((minutes>=420&&minutes<=480)||(minutes>=1080&&minutes<=1140));
+ }
  function lighting(p) {
   const h=p.apparentElevation,above=Math.max(0,h),s=Math.sin(above*RAD);
   const daylight=smooth(-6,8,h),warm=1-smooth(4,24,h);
@@ -86,10 +91,10 @@
   const horizon=mix([.16,.20,.29],[.69,.51,.40],smooth(-6,3,h));
   const background=mix(horizon,[.77,.85,.89],smooth(3,21,h));
   let phase=h<=0?(p.hourAngle<0?'Before sunrise':'After sunset'):h<8?(p.hourAngle<0?'Soft sunrise light':'Warm evening light'):h<18?'Low-angle sunlight':'Daylight';
-  return {direction:p.direction.slice(),sunColor,skyColor,background,direct,ambient,phase,daylight,apparentElevation:h,azimuth:p.azimuth};
+  return {direction:p.direction.slice(),sunColor,skyColor,background,direct,ambient,phase,daylight,apparentElevation:h,azimuth:p.azimuth,minutes:p.minutes,windowLightsActive:windowLightsAt(p.minutes)};
  }
  function sample(month=4,minutes=960){const p=position({month,minutes});return {...p,lighting:lighting(p)};}
  const cardinal=az=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(wrap(az)/22.5)%16];
  function clock(minutes){if(!Number.isFinite(minutes))return '—';const m=wrap(Math.round(minutes),1440),h=Math.floor(m/60);return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'am':'pm'}`;}
- U.Solar={config,months,monthNames,position,ephemeris,dayEvents,lighting,sample,cardinal,clock};
+ U.Solar={config,months,monthNames,position,ephemeris,dayEvents,lighting,sample,cardinal,clock,windowLightsAt};
 })(window.UPB=window.UPB||{});

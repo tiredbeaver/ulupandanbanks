@@ -1,0 +1,243 @@
+{
+  "method": "Real Chromium/WebGL2 SwiftShader under Xvfb. Reduced test rendering density; external fonts blocked.",
+  "checks": [
+    {
+      "test": "Viewer starts with genuine WebGL2",
+      "pass": true,
+      "error": null
+    },
+    {
+      "test": "Default studio mode has no window emission",
+      "pass": true
+    },
+    {
+      "test": "Residential selection matches the actual geometry audit",
+      "pass": true
+    },
+    {
+      "test": "April 4pm default remains unlit",
+      "pass": true
+    },
+    {
+      "test": "Live GPU gate at 07:00 is True",
+      "pass": true
+    },
+    {
+      "test": "Live GPU gate at 08:00 is True",
+      "pass": true
+    },
+    {
+      "test": "Live GPU gate at 08:05 is False",
+      "pass": true
+    },
+    {
+      "test": "Live GPU gate at 17:55 is False",
+      "pass": true
+    },
+    {
+      "test": "Live GPU gate at 18:00 is True",
+      "pass": true
+    },
+    {
+      "test": "Live GPU gate at 19:00 is True",
+      "pass": true
+    },
+    {
+      "test": "Time changes do not move the camera",
+      "pass": true
+    },
+    {
+      "test": "Morning month change keeps identical window selection",
+      "pass": true
+    },
+    {
+      "test": "Evening month change keeps identical window selection",
+      "pass": true
+    },
+    {
+      "test": "Minimise keeps lights active",
+      "pass": true
+    },
+    {
+      "test": "Expand keeps time and lights",
+      "pass": true
+    },
+    {
+      "test": "Exit disables emission and restores exact studio pixels",
+      "pass": true
+    },
+    {
+      "test": "Selected glazing emits light without any direct sun",
+      "pass": true,
+      "pixels": {
+        "selected": 4,
+        "off": [
+          [
+            2,
+            2,
+            3,
+            255
+          ],
+          [
+            2,
+            2,
+            3,
+            255
+          ],
+          [
+            2,
+            2,
+            3,
+            255
+          ],
+          [
+            2,
+            2,
+            3,
+            255
+          ],
+          [
+            2,
+            2,
+            3,
+            255
+          ]
+        ],
+        "on": [
+          [
+            2,
+            2,
+            3,
+            255
+          ],
+          [
+            2,
+            2,
+            3,
+            255
+          ],
+          [
+            2,
+            2,
+            3,
+            255
+          ],
+          [
+            2,
+            2,
+            3,
+            255
+          ],
+          [
+            251,
+            181,
+            96,
+            255
+          ]
+        ],
+        "glError": 0
+      }
+    },
+    {
+      "test": "Emissive colour is warm",
+      "pass": true
+    },
+    {
+      "test": "Unselected glazings are pixel-identical",
+      "pass": true
+    },
+    {
+      "test": "GPU fixture has no WebGL errors",
+      "pass": true
+    },
+    {
+      "test": "Actual estate pixels show the new illumination",
+      "pass": true
+    },
+    {
+      "test": "Neighbour visibility preserves fixed selection",
+      "pass": true
+    },
+    {
+      "test": "HMC keeps the translucent draw pass",
+      "pass": true
+    },
+    {
+      "test": "Real facade picking works with glowing windows",
+      "pass": true
+    },
+    {
+      "test": "Lights switch off without moving unit camera",
+      "pass": true
+    },
+    {
+      "test": "Inclusive 8am lights switch on without moving unit camera",
+      "pass": true
+    },
+    {
+      "test": "Unit HUD minimise preserves emission",
+      "pass": true
+    },
+    {
+      "test": "Unit exit retains sunlight and lights",
+      "pass": true
+    },
+    {
+      "test": "Source-plan show/hide button remains available",
+      "pass": true
+    },
+    {
+      "test": "Hiding source plan preserves sunlight",
+      "pass": true
+    },
+    {
+      "test": "Latest header and four viewpoints retained",
+      "pass": true
+    },
+    {
+      "test": "Export caption records active window lights",
+      "pass": true
+    },
+    {
+      "test": "Final exit disables all emission",
+      "pass": true
+    },
+    {
+      "test": "Desktop WebGL reports no errors",
+      "pass": true
+    },
+    {
+      "test": "Viewer starts with genuine WebGL2",
+      "pass": true,
+      "error": null
+    },
+    {
+      "test": "Fresh mobile page builds the same fixed selection",
+      "pass": true
+    },
+    {
+      "test": "Mobile sunrise lights work and popup fits",
+      "pass": true
+    },
+    {
+      "test": "Touch minimise preserves window lights",
+      "pass": true
+    },
+    {
+      "test": "Touch expand preserves window lights",
+      "pass": true
+    },
+    {
+      "test": "Mobile has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "test": "No JavaScript errors or missing local files",
+      "pass": true,
+      "errors": [],
+      "missing": []
+    }
+  ],
+  "errors": [],
+  "missingFiles": []
+}

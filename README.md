@@ -1,56 +1,80 @@
-# Ulu Pandan Banks — low-rise window heights
+# Ulu Pandan Banks — dawn and dusk window lighting
 
-Extract the complete ZIP and open **`Ulu_Pandan_Banks_Lowrise_Windows/index.html`** in a browser with WebGL 2 enabled. No build step or external JavaScript library is required. For a local server, run:
+Extract the entire ZIP and open **`Ulu_Pandan_Banks_Window_Lighting/index.html`**
+in a WebGL 2-capable browser. Keep all folders together. The included launcher
+`python start-local-server.py` is available where browsers restrict local files.
+No build step, external JavaScript library or API key is required. Lato is
+requested from Google Fonts when online; an installed font or system fallback
+is used offline. No font files are bundled.
 
-```sh
-python start-local-server.py
-```
+## Using the feature
 
-## Changed glazing
+Open **Sun direction → Explore sun direction**. A fixed selection of about 20%
+of the residential window-glazing groups glows warm white during either of these
+Singapore clock-time intervals, for every selected month:
 
-This revision applies the user's window-height correction to **58A, 58B, 57B and 57C**, on every occupied residential floor of all four paired wings in each block (16 pairs total).
+- **7:00 am through 8:00 am, inclusive** (420–480 minutes after midnight).
+- **6:00 pm through 7:00 pm, inclusive** (1080–1140 minutes after midnight).
 
-In each pair, the **two central recessed living/dining window groups are completely unchanged**, including their original 2.40 m glass height, 0.30 m sill, width, recess, location and frames. One is assigned to each flat in the pair. The middle openings are selected by projection onto each wing's horizontal axis, not by array order; this also handles rotated/mirrored wings and the six-opening three-room layout.
+The normal five-minute slider step remains. Thus 8:00 am is on, 8:05 am is off;
+5:55 pm is off, 6:00 pm is on, and 7:00 pm is on. The April / 4:00 pm default
+has window lights off. These periods implement the requested visual schedule,
+not a sunrise/sunset or automatic occupancy calculation.
 
-**All other outward windows in these pairs are halved from 2.40 m to 1.20 m.** The top edge stays at 2.70 m above its floor: the sill is raised from 0.30 m to 1.50 m. Keeping the heads aligned is a modelling assumption, not a measured elevation. The original solid wall is exposed below the smaller glass; no additional side or corridor windows are introduced. Window jambs, horizontal frames and mullions use the new opening dimensions; the architectural façade bands/fins remain.
+The same window selection is used on every load, date/month, time change and
+context toggle. No per-frame randomisation, flickering or animated occupancy is
+used. Banks has **1,010 selected window groups out of 5,050**. With Vista and
+Glades shown, **2,196 out of 10,978** residential glazing groups are selected.
+The count is rounded to 20% separately for each residential block.
 
-| Block | Full-height central instances retained | Half-height instances |
-|---|---:|---:|
-| 58A | 48 | 130 |
-| 58B | 48 | 134 |
-| 57B | 80 | 218 |
-| 57C | 80 | 222 |
-| **Total** | **256** | **704** |
+The popup reports whether window lights are on. Minimise/expand leaves lighting
+active. Unit Perspective, source-plan controls, surrounding-project visibility,
+height cuts and block isolation retain their existing behaviour. Exiting Sun
+Direction Mode returns the panes to the original unlit studio appearance.
 
-These are repeated rendered window-group counts, not unit counts or individual glass-pane counts. Total Banks opening count stays 5,050: 4,346 full-height and 704 half-height.
+## Rendering and scope
 
-## Preserved
+The effect uses a warm **emissive glazing shader**. Selected panes remain visibly
+lit in exterior shadow and at twilight while their existing frames and mullions
+stay dark. It applies to full-height and the corrected half-height residential
+windows, including Vista/Glades when those context models are visible. Train
+windows, service-yard grilles, core details and the H&MC cuboid are excluded.
 
-Geometry comparison with the Canal Trough Fixed edition checks that **only the vertical position and height of the affected glazing and its opening frames/mullions change**. All static triangles are identical. The recessed central windows, tall Banks blocks, Vista and Glades façades, solid wall shells, service yards, cores, floor/roof schedules, planting, ground meshes, roads, carparks, sky gardens/bridges, H&MC, Dover MRT and train remain unchanged.
+This is an illustrative interior-light appearance, not individually simulated
+point lights, interior room geometry, light spill onto neighbouring surfaces,
+or a photometric/energy calculation. The implementation does not add geometry,
+extra light shadow maps or per-window draw calls. The existing source geometry,
+opening schedules and picking metadata remain unchanged; a fixed 0/1 flag is
+written only to the GPU upload copy of each glazing instance.
 
-The 30 m canal trough, 5 m depth, 5 m central stream and unobstructed base clearance are retained. Sun Direction Mode, Unit Perspective picking/hover unit numbers, minimisable HUDs, mobile advisory, four Viewpoint buttons, reordered sidebar, olive logo and Lato typography remain. Surrounding projects still start hidden. Lato is requested online; installed-font/system fallbacks are used offline. No font files are bundled.
+## Changed runtime files
 
-## Inspect
+- `js/engine.js`: fixed selection and GPU glazing emission.
+- `js/solar.js`: inclusive clock-time gate in the solar-light state.
+- `js/sun-mode.js`: window-light status and export-caption annotation.
+- `index.html` and `css/style.css`: a small status line in the existing popup.
 
-Use **Explore a block** to focus 58A, 58B, 57B or 57C. Isolation helps compare the central full-height pair against the higher-sill bedroom windows. No new viewpoint preset has been added.
-
-- `preview.png`: real-rendered Block 58A overview.
-- `preview-detail.png`: real-rendered paired stacks 281 / 283, with retained central glazing and shorter outer glazing.
-
-## Editable source
-
-- `source/model-data.json`: canonical opening schedules; half-height openings have `kind: "halfHeight"`, `height: 1.2` and `sill: 1.5`.
-- `source/lowrise-window-rule.json`: exact central/shortened IDs for all 16 pairs, assumptions and counts.
-- `js/data.js`: browser copy; regenerate using `python source/sync-model-data.py`.
-- `js/model.js`: both outward window types share the same placement, frame/mullion generation and unit-instance mapping.
-- `js/app.js`: live source notes distinguish the user-corrected low-rise heights from the 58C reference topology.
-
-Opening IDs are intentionally stable. `W1` within an existing ID refers to its original reference/template, not its current rendered height; the `kind` and dimensions are authoritative. Reference drawings and their original legends have not been edited.
+All geometry generators/data, `js/app.js`, and Unit Perspective/picking scripts
+are unchanged. This includes the canal trough/base correction, H&MC, lower-block
+window heights, 57C drop-off, roads, landscaping and MRT features. The latest
+header notice, source-plan show/hide buttons, absent Fidelity tab, four Viewpoint
+presets and sidebar section order are retained.
 
 ## Validation
 
-**62 geometry/preservation checks, 32 actual Chromium/WebGL checks and 132 regression checks passed.**
+Current-edition reports use the `source/window-lighting-*` prefix. The pure
+geometry/time test is `source/test-window-lighting.cjs`; supply the extracted
+previous Interface Update directory as an optional argument to compare every
+instance/static vertex and relevant metadata. The real-browser test is
+`source/test-window-lighting-browser.py` (Chromium/Playwright under Xvfb).
 
-Current-edition reports and reproducible scripts are named **`source/lowrise-*`**, **`source/test-lowrise-windows.cjs`** and **`source/test-lowrise-browser.py`**. Geometry checks include every pair/floor schedule, exact non-window preservation, actual ray hits on upper glass versus lower wall, metadata preservation and source/browser data parity. Browser checks use real Chromium WebGL 2 with SwiftShader under Xvfb, not a renderer stub. External web fonts are blocked during testing.
+Browser tests use actual WebGL2 with SwiftShader, reduced test rendering density,
+and blocked external font requests. They include a five-window GPU fixture with
+identical sunlight in both frames so emission can be tested independently of
+sunlight changes. Physical devices and other browser engines are not certified.
+Earlier QA reports/previews are historical, not evidence they were rerun for this
+release. The preceding README is under `source/history/pre-window-lighting/`.
 
-Historical reports retained elsewhere under `source/` describe their original editions, not additional current-release tests. The previous README and root previews are archived under `source/history/pre-lowrise-windows/`. Physical devices, other browser engines and live web-font loading are not independently verified for this release.
+Release verification: **59 new geometry/time/preservation checks, 41 real
+Chromium/WebGL2 checks, and 132 existing regression checks passed.** Current
+results are summarised in `source/window-lighting-qa-summary.json`.

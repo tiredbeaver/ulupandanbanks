@@ -1,0 +1,184 @@
+{
+  "method": "Actual Chromium / WebGL2 via SwiftShader under Xvfb. Font requests blocked. Desktop, tablet-size and emulated touch checks.",
+  "tests": [
+    {
+      "test": "Viewer starts with actual WebGL2",
+      "pass": true,
+      "error": null
+    },
+    {
+      "test": "Header contains exactly the requested notice",
+      "pass": true
+    },
+    {
+      "test": "Removed Fidelity tab and dangling notes link are absent",
+      "pass": true
+    },
+    {
+      "test": "Source tabs are Photos, Plan, Heights, Windows and Context",
+      "pass": true
+    },
+    {
+      "test": "Initial plan state is hidden everywhere",
+      "pass": true
+    },
+    {
+      "test": "Four viewpoints and sidebar order retained",
+      "pass": true
+    },
+    {
+      "test": "Low-rise corrections retained in live model",
+      "pass": true
+    },
+    {
+      "test": "Plan action is below PDF link with matching link styling",
+      "pass": true,
+      "sample": {
+        "below": true,
+        "left": true,
+        "sameColor": true,
+        "sameFont": true,
+        "sameUnderline": true,
+        "tag": "BUTTON"
+      }
+    },
+    {
+      "test": "Original PDF link remains intact",
+      "pass": true
+    },
+    {
+      "test": "Source action shows plan and all controls synchronise",
+      "pass": true
+    },
+    {
+      "test": "Showing plan selects the existing north-up viewpoint",
+      "pass": true
+    },
+    {
+      "test": "Source action hides plan without moving camera",
+      "pass": true
+    },
+    {
+      "test": "Keyboard can activate registered plan action",
+      "pass": true
+    },
+    {
+      "test": "Plan state remains accurate after source tab changes",
+      "pass": true
+    },
+    {
+      "test": "Viewport hide button remains available with sources closed",
+      "pass": true
+    },
+    {
+      "test": "Viewport hide button removes overlay without moving camera",
+      "pass": true
+    },
+    {
+      "test": "Existing sidebar toggle also shows the hide button",
+      "pass": true
+    },
+    {
+      "test": "Existing sidebar toggle can hide the plan",
+      "pass": true
+    },
+    {
+      "test": "A real facade hit opens unit perspective",
+      "pass": true
+    },
+    {
+      "test": "Unit perspective temporarily hides plan and remove control",
+      "pass": true
+    },
+    {
+      "test": "Leaving unit perspective restores the plan and controls",
+      "pass": true
+    },
+    {
+      "test": "A second real facade hit opens unit perspective",
+      "pass": true
+    },
+    {
+      "test": "Showing plan from a unit view exits cleanly and keeps plan visible",
+      "pass": true
+    },
+    {
+      "test": "Sun mode coexists with registered plan controls",
+      "pass": true
+    },
+    {
+      "test": "Hiding plan does not turn off sun mode",
+      "pass": true
+    },
+    {
+      "test": "Surroundings and translucent H&MC remain available",
+      "pass": true
+    },
+    {
+      "test": "1280px responsive notice and viewport fit",
+      "pass": true,
+      "sample": {
+        "notice": true,
+        "overflow": false,
+        "workspace": true
+      }
+    },
+    {
+      "test": "1024px responsive notice and viewport fit",
+      "pass": true,
+      "sample": {
+        "notice": true,
+        "overflow": false,
+        "workspace": true
+      }
+    },
+    {
+      "test": "800px responsive notice and viewport fit",
+      "pass": true,
+      "sample": {
+        "notice": true,
+        "overflow": false,
+        "workspace": true
+      }
+    },
+    {
+      "test": "430px responsive notice and viewport fit",
+      "pass": true,
+      "sample": {
+        "notice": true,
+        "overflow": false,
+        "workspace": true
+      }
+    },
+    {
+      "test": "360px responsive notice and viewport fit",
+      "pass": true,
+      "sample": {
+        "notice": true,
+        "overflow": false,
+        "workspace": true
+      }
+    },
+    {
+      "test": "Viewer starts with actual WebGL2",
+      "pass": true,
+      "error": null
+    },
+    {
+      "test": "Touch plan action shows registered plan",
+      "pass": true
+    },
+    {
+      "test": "Touch viewport button hides registered plan",
+      "pass": true
+    },
+    {
+      "test": "No uncaught script, missing-local-file or WebGL errors",
+      "pass": true,
+      "errors": [],
+      "missing": []
+    }
+  ],
+  "errors": [],
+  "missingFiles": []
+}

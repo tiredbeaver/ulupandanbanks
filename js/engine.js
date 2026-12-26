@@ -58,6 +58,33 @@ window.UPB = window.UPB || {};
   }
   strip(points,width,y,h,c,cat=9,block=0,mat=0){for(let i=1;i<points.length;i++){let a=points[i-1],b=points[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);this.box([(a[0]+b[0])/2,y+h/2,(a[1]+b[1])/2],[l,h,width],c,cat,block,mat,Math.atan2(dz,dx));}}
  }
+ // Fixed apartment-window lighting selection. No geometry, material IDs or
+ // picking metadata are changed in the source scene. Only the GPU upload copy
+ // receives a 0/1 flag in the otherwise unused glazing extra component.
+ function windowLightingSelection(scene){
+  const masks={},groups=new Map();
+  const rank=key=>{let h=2166136261;for(let i=0;i<key.length;i++)h=Math.imul(h^key.charCodeAt(i),16777619);return h>>>0;};
+  for(const [type,all] of Object.entries(scene.instances)){
+   masks[type]=new Uint8Array(all.length/19);
+   for(let i=0;i<all.length;i+=19){
+    const material=Math.round(all[i+15]),category=Math.round(all[i+16]),block=Math.round(all[i+17]);
+    if(type!=='box'||material!==1||category!==2||block<=0)continue;
+    const position=all.slice(i,i+3),key=[block,...position.map(x=>x.toFixed(5))].join('|');
+    if(!groups.has(block))groups.set(block,[]);
+    groups.get(block).push({type,index:i/19,block,position,key,rank:rank(key)});
+   }
+  }
+  const byBlock=[],selected=[];let total=0;
+  for(const [block,entries] of [...groups].sort((a,b)=>a[0]-b[0])){
+   // Fixed coordinate-based ordering is independent of visibility, time, month,
+   // array insertion order and machine clock. Round 20% separately per block.
+   entries.sort((a,b)=>a.rank-b.rank||(a.key<b.key?-1:a.key>b.key?1:0));
+   const count=Math.round(entries.length*.20);total+=entries.length;
+   for(const entry of entries.slice(0,count)){masks[entry.type][entry.index]=1;selected.push({type:entry.type,index:entry.index,block,position:entry.position});}
+   byBlock.push({block,total:entries.length,illuminated:count});
+  }
+  return {masks,selected,total,illuminated:selected.length,fraction:total?selected.length/total:0,byBlock,method:'Fixed coordinate-ranked 20% of residential glazing per block; no per-frame randomisation.'};
+ }
  const VS=`#version 300 es
  precision highp float;
  layout(location=0) in vec3 aPos;layout(location=1) in vec3 aNorm;layout(location=2) in vec2 aUV;
@@ -70,7 +97,7 @@ window.UPB = window.UPB || {};
  const FS=`#version 300 es
  precision highp float;in vec3 vWorld,vNorm,vCol;in vec2 vUV;flat in vec4 vMeta;in vec4 vShadow;out vec4 outColor;
  uniform sampler2D uShadow,uPlanTex,uLabels;uniform vec3 uEye,uSun;uniform int uMode,uSelected;uniform bool uShadows;uniform float uExposure,uFogOffset;
- uniform bool uSolar;uniform vec3 uSunColor,uSkyColor,uBackground;uniform float uDirect,uAmbient,uShadowBias,uShadowTexel;
+ uniform bool uSolar,uWindowLights;uniform vec3 uSunColor,uSkyColor,uBackground;uniform float uDirect,uAmbient,uShadowBias,uShadowTexel;
  ${filters}
  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float shadow(vec3 n){
@@ -80,8 +107,8 @@ window.UPB = window.UPB || {};
   for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){float d=texture(uShadow,s.xy+vec2(float(x),float(y))*uShadowTexel).r;sum+=(s.z-bias<d)?1.:0.;}
   return uSolar?sum/9.:.36+.64*sum/9.;
  }
- void main(){if(hidden())discard;vec3 c=vCol,n=normalize(vNorm);int material=int(vMeta.x+.5),cat=int(vMeta.y+.5),bl=int(vMeta.z+.5);
- if(material==1){vec2 uv=vUV;float mull=step(.962,fract(uv.x*3.0));float crossbar=step(abs(uv.y-.37),.018);float frame=max(max(step(uv.x,.018),step(.982,uv.x)),max(step(uv.y,.025),step(.975,uv.y)));float lines=max(frame,max(mull,crossbar));c=mix(c*mix(.72,1.18,uv.y),vec3(.55,.56,.52),lines*.8);c+=vec3(.03,.04,.05)*pow(max(0.,dot(reflect(-uSun,n),normalize(uEye-vWorld))),12.)*(uSolar?uDirect:1.);}
+ void main(){if(hidden())discard;vec3 c=vCol,n=normalize(vNorm);float paneGlow=0.;int material=int(vMeta.x+.5),cat=int(vMeta.y+.5),bl=int(vMeta.z+.5);
+ if(material==1){vec2 uv=vUV;float mull=step(.962,fract(uv.x*3.0));float crossbar=step(abs(uv.y-.37),.018);float frame=max(max(step(uv.x,.018),step(.982,uv.x)),max(step(uv.y,.025),step(.975,uv.y)));float lines=max(frame,max(mull,crossbar));paneGlow=(1.-lines)*(.88+.12*smoothstep(0.,1.,uv.y));c=mix(c*mix(.72,1.18,uv.y),vec3(.55,.56,.52),lines*.8);c+=vec3(.03,.04,.05)*pow(max(0.,dot(reflect(-uSun,n),normalize(uEye-vWorld))),12.)*(uSolar?uDirect:1.);}
  else if(material==2){float slat=step(.42,fract(vUV.y*8.));float vert=step(.955,fract(vUV.x*4.));c=mix(c*.38,vec3(.65,.65,.59),max(slat,vert));}
  else if(material==3){c*=.94+.09*hash(floor(vWorld.xz*5.));}
  else if(material==4){float grain=hash(floor(vWorld.xz*3.));c*=.89+.18*grain;c+=.015*sin(vWorld.x*.65)*cos(vWorld.z*.72);}
@@ -116,6 +143,12 @@ window.UPB = window.UPB || {};
  lit*=mix(.89,1.,smoothstep(0.,6.,vWorld.y));
  if(uSelected>0&&bl>0&&bl<100&&bl!=uSelected)lit=uSolar?lit*.9:mix(lit,vec3(.79,.79,.74),.33);
  if(uSelected==bl&&bl>0)lit=mix(lit,lit*vec3(1.035,1.02,.98),.8);
+ // Warm self-lit panes are not extinguished by exterior solar shadows. The
+ // existing dark frames/mullions remain; no point-light/shadow-map proliferation.
+ if(uSolar&&uWindowLights&&material==1&&cat==2&&vMeta.w>.5){
+  vec3 interior=vec3(1.,.72,.38)*(.86+.10*smoothstep(0.,1.,vUV.y));
+  lit=mix(lit,interior+lit*.06,paneGlow);
+ }
  float fog=smoothstep(700.+uFogOffset,1500.+uFogOffset,distance(uEye,vWorld));lit=mix(lit,uSolar?uBackground:vec3(.91,.91,.87),fog);
  // Material 10 is reserved for conceptual translucent massing. Its opacity is
  // stored in the unused material extra component, leaving all older materials intact.
@@ -132,10 +165,13 @@ window.UPB = window.UPB || {};
    this.upload(scene);this.setupTextures();gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);this.resize();
   }
   upload(scene){
-   const gl=this.gl;
+   const gl=this.gl;this.windowLighting=windowLightingSelection(scene);
    for(const [name,all] of Object.entries(scene.instances)){
     if(!all.length)continue;const groups=new Map();
-    for(let i=0;i<all.length;i+=19){const key=all[i+17];if(!groups.has(key))groups.set(key,[]);groups.get(key).push(...all.slice(i,i+19));}
+    for(let i=0;i<all.length;i+=19){const key=all[i+17];if(!groups.has(key))groups.set(key,[]);const row=all.slice(i,i+19);
+     if(Math.round(row[15])===1&&Math.round(row[16])===2&&row[17]>0)row[18]=this.windowLighting.masks[name][i/19];
+     groups.get(key).push(...row);
+    }
     for(const [block,arr] of groups){
      const vao=gl.createVertexArray();gl.bindVertexArray(vao);
      const verts=primitive(name),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
@@ -270,6 +306,7 @@ window.UPB = window.UPB || {};
    gl.uniform1i(this.u(this.main,'uMode'),s.mode);gl.uniform1i(this.u(this.main,'uSelected'),s.selected);gl.uniform1i(this.u(this.main,'uShadows'),useShadows);
    gl.uniform1f(this.u(this.main,'uExposure'),s.exposure);gl.uniform1f(this.u(this.main,'uFogOffset'),this.fogOffset);
    gl.uniform1i(this.u(this.main,'uSolar'),!!solar);
+   gl.uniform1i(this.u(this.main,'uWindowLights'),!!solar&&solar.windowLightsActive===true);
    gl.uniform3fv(this.u(this.main,'uSunColor'),solar?.sunColor||[1,1,1]);gl.uniform3fv(this.u(this.main,'uSkyColor'),solar?.skyColor||[1,1,1]);gl.uniform3fv(this.u(this.main,'uBackground'),bg);
    gl.uniform1f(this.u(this.main,'uDirect'),solar?.direct??.48);gl.uniform1f(this.u(this.main,'uAmbient'),solar?.ambient??.42);
    gl.uniform1f(this.u(this.main,'uShadowBias'),this.solarShadowBias||.0005);gl.uniform1f(this.u(this.main,'uShadowTexel'),1/this.shadowSize);
@@ -280,5 +317,5 @@ window.UPB = window.UPB || {};
   project(p){let v=M.transform(this.vp,p),w=v[3];return {x:(v[0]/w*.5+.5)*this.canvas.clientWidth,y:(-.5*v[1]/w+.5)*this.canvas.clientHeight,z:v[2]/w,visible:w>0&&Math.abs(v[0]/w)<1.1&&Math.abs(v[1]/w)<1.1&&Math.abs(v[2]/w)<1.01}}
   ray(px,py){let c=this.cam,forward=V.norm(V.sub(this.viewTarget,this.eye)),right=V.norm(V.cross(forward,[0,1,0])),up=V.cross(right,forward),aspect=this.canvas.clientWidth/this.canvas.clientHeight,nx=2*px/this.canvas.clientWidth-1,ny=1-2*py/this.canvas.clientHeight;if(c.ortho&&!this.fp)return {origin:V.add(this.eye,V.add(V.mul(right,nx*c.distance*aspect/2),V.mul(up,ny*c.distance/2))),direction:forward};let t=Math.tan((this.fp?this.fp.fov:42)*Math.PI/360);return {origin:this.eye,direction:V.norm(V.add(forward,V.add(V.mul(right,nx*t*aspect),V.mul(up,ny*t))))}}
  }
- Object.assign(U,{V,M,color,Scene,Renderer,earclip,primitive});
+ Object.assign(U,{V,M,color,Scene,Renderer,earclip,primitive,windowLightingSelection});
 })(window.UPB);

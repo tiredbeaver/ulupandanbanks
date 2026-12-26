@@ -69,6 +69,9 @@
    $('sunCompactValue').textContent=`${S.months[this.month-1]} · ${S.clock(this.minutes)}`;
    const h=p.apparentElevation;
    $('sunHorizonNote').textContent=h<=0?'The sun’s centre is below the horizon. Diffuse twilight only; no direct beam.':h<8?'Low-angle sun: warmer, weaker light and longer shadows.':'Sun direction and shadow length update with both sliders.';
+   const illuminated=p.lighting.windowLightsActive;
+   $('sunWindowNote').textContent=illuminated?'Window lights on · fixed 20% of residential glazing.':'Window lights off · active 7–8 am and 6–7 pm, inclusive.';
+   $('sunWindowNote').dataset.active=String(illuminated);
    $('sunHUD').dataset.phase=h<=0?'twilight':h<18?'low-sun':'day';
    // A north-up compass shows the source direction, never the shadow direction.
    const a=p.azimuth*Math.PI/180,x=38+23*Math.sin(a),y=38-23*Math.cos(a);
@@ -125,7 +128,7 @@
   }
   exportCaption(){
    if(!this.active)return null;const p=this.sample;
-   return `15 ${S.months[this.month-1]} ${S.config.year} / ${S.clock(this.minutes)} SGT / ${p.azimuth.toFixed(1)}° ${S.cardinal(p.azimuth)} / elevation ${p.apparentElevation.toFixed(1)}°`;
+   return `15 ${S.months[this.month-1]} ${S.config.year} / ${S.clock(this.minutes)} SGT / ${p.azimuth.toFixed(1)}° ${S.cardinal(p.azimuth)} / elevation ${p.apparentElevation.toFixed(1)}°${p.lighting.windowLightsActive?' / window lights on':''}`;
   }
  }
  U.SunDirection=SunDirection;
