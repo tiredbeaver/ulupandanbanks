@@ -15,7 +15,7 @@
     "typicalFloorHeight": 3.0,
     "groundFloorHeight": 4.2,
     "datum": "Common flat datum; terrain levels not supplied",
-    "facade": "Only explicit outward W1 full-height window groups are generated. No residential glazing is generated on corridor-facing faces or side gables. The previously rendered squarish side windows are removed and treated as solid wall per user correction. Other blocks/floors use inferred repeated 3-/4-room layouts; dimensions are schematic.",
+    "facade": "Only explicit outward W1 full-height window groups are generated. No residential glazing is generated on corridor-facing faces or side gables. The previously rendered squarish side windows are removed and treated as solid wall per user correction. Other blocks/floors use inferred repeated 3-/4-room layouts; dimensions are schematic. Low-rise blocks 58A, 58B, 57B and 57C keep only the central two recessed windows of each pair at full height; other outward windows are half-height, per user correction. Original heads are retained; the increased sill height is inferred.",
     "core": "Common-core positions traced from plan; lift/stair shaft allocation and internal equipment inferred."
   },
   "blocks": {
@@ -440,7 +440,7 @@
       "windows": [
         {
           "id": "58A-275-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 275,
           "room": "main bedroom",
           "face": "outward",
@@ -457,18 +457,19 @@
             0.9991178
           ],
           "width": 2.5598,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             23
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-275-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 275,
           "room": "bedroom",
           "face": "outward",
@@ -485,18 +486,19 @@
             0.9990908
           ],
           "width": 2.1072,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             21
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-275-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 275,
           "room": "bedroom",
           "face": "outward",
@@ -513,14 +515,15 @@
             0.9990908
           ],
           "width": 2.1072,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             21
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-275-W1-4",
@@ -580,7 +583,7 @@
         },
         {
           "id": "58A-273-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 273,
           "room": "bedroom",
           "face": "outward",
@@ -597,18 +600,19 @@
             0.9991105
           ],
           "width": 2.1072,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             15
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-273-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 273,
           "room": "bedroom",
           "face": "outward",
@@ -625,18 +629,19 @@
             0.9991105
           ],
           "width": 2.1072,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             15
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-273-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 273,
           "room": "main bedroom",
           "face": "outward",
@@ -653,14 +658,15 @@
             0.9990923
           ],
           "width": 2.5849,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             13
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -809,7 +815,7 @@
       "windows": [
         {
           "id": "58A-277-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 277,
           "room": "main bedroom",
           "face": "outward",
@@ -826,18 +832,19 @@
             -0.9990427
           ],
           "width": 2.4462,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             28
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-277-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 277,
           "room": "bedroom",
           "face": "outward",
@@ -854,18 +861,19 @@
             -0.9990532
           ],
           "width": 2.1165,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             1
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-277-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 277,
           "room": "bedroom",
           "face": "outward",
@@ -882,14 +890,15 @@
             -0.9990532
           ],
           "width": 2.1165,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             1
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-277-W1-4",
@@ -949,7 +958,7 @@
         },
         {
           "id": "58A-279-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 279,
           "room": "bedroom",
           "face": "outward",
@@ -966,18 +975,19 @@
             -0.9990426
           ],
           "width": 1.7136,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             7
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-279-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 279,
           "room": "bedroom",
           "face": "outward",
@@ -994,18 +1004,19 @@
             -0.9990426
           ],
           "width": 1.7136,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             7
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-279-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 279,
           "room": "main bedroom",
           "face": "outward",
@@ -1022,14 +1033,15 @@
             -0.9990562
           ],
           "width": 2.4656,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             9
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -1182,7 +1194,7 @@
       "windows": [
         {
           "id": "58A-281-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 281,
           "room": "main bedroom",
           "face": "outward",
@@ -1199,18 +1211,19 @@
             -0.9109103
           ],
           "width": 2.7002,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             1
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-281-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 281,
           "room": "bedroom",
           "face": "outward",
@@ -1227,18 +1240,19 @@
             -0.9110557
           ],
           "width": 2.1183,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             3
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-281-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 281,
           "room": "bedroom",
           "face": "outward",
@@ -1255,14 +1269,15 @@
             -0.9110557
           ],
           "width": 2.1183,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             3
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-281-W1-4",
@@ -1322,7 +1337,7 @@
         },
         {
           "id": "58A-283-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 283,
           "room": "bedroom",
           "face": "outward",
@@ -1339,18 +1354,19 @@
             -0.9109426
           ],
           "width": 2.1183,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             9
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-283-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 283,
           "room": "bedroom",
           "face": "outward",
@@ -1367,18 +1383,19 @@
             -0.9109426
           ],
           "width": 2.1183,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             9
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-283-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 283,
           "room": "main bedroom",
           "face": "outward",
@@ -1395,14 +1412,15 @@
             -0.9111968
           ],
           "width": 2.2312,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             11
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -1515,7 +1533,7 @@
       "windows": [
         {
           "id": "58A-287-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 287,
           "room": "bedroom",
           "face": "outward",
@@ -1532,18 +1550,19 @@
             0.910402
           ],
           "width": 2.3263,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             17
           ],
           "templateIndex": 1,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-287-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 287,
           "room": "bedroom",
           "face": "outward",
@@ -1560,14 +1579,15 @@
             0.910402
           ],
           "width": 2.3263,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             17
           ],
           "templateIndex": 0,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-287-W1-3",
@@ -1627,7 +1647,7 @@
         },
         {
           "id": "58A-285-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 285,
           "room": "bedroom",
           "face": "outward",
@@ -1644,18 +1664,19 @@
             0.910535
           ],
           "width": 2.3239,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             11
           ],
           "templateIndex": 5,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58A-285-W1-5",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 285,
           "room": "bedroom",
           "face": "outward",
@@ -1672,14 +1693,15 @@
             0.910535
           ],
           "width": 2.3263,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             11
           ],
           "templateIndex": 4,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "317-319"
@@ -1832,7 +1854,7 @@
       "windows": [
         {
           "id": "58B-289-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 289,
           "room": "main bedroom",
           "face": "outward",
@@ -1849,18 +1871,19 @@
             -0.9826651
           ],
           "width": 2.4578,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             28
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-289-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 289,
           "room": "bedroom",
           "face": "outward",
@@ -1877,18 +1900,19 @@
             -0.9826706
           ],
           "width": 2.1439,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             0
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-289-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 289,
           "room": "bedroom",
           "face": "outward",
@@ -1905,14 +1929,15 @@
             -0.9826706
           ],
           "width": 2.1439,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             0
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-289-W1-4",
@@ -1972,7 +1997,7 @@
         },
         {
           "id": "58B-291-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 291,
           "room": "bedroom",
           "face": "outward",
@@ -1989,18 +2014,19 @@
             -0.9826822
           ],
           "width": 2.1,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             6
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-291-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 291,
           "room": "bedroom",
           "face": "outward",
@@ -2017,18 +2043,19 @@
             -0.9826822
           ],
           "width": 2.1,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             6
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-291-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 291,
           "room": "main bedroom",
           "face": "outward",
@@ -2045,14 +2072,15 @@
             -0.9826676
           ],
           "width": 2.733,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             9
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -2205,7 +2233,7 @@
       "windows": [
         {
           "id": "58B-295-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 295,
           "room": "main bedroom",
           "face": "outward",
@@ -2222,18 +2250,19 @@
             0.9822149
           ],
           "width": 2.2755,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             24
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-295-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 295,
           "room": "bedroom",
           "face": "outward",
@@ -2250,18 +2279,19 @@
             0.9823585
           ],
           "width": 2.1359,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             22
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-295-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 295,
           "room": "bedroom",
           "face": "outward",
@@ -2278,14 +2308,15 @@
             0.9823585
           ],
           "width": 2.1359,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             22
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-295-W1-4",
@@ -2345,7 +2376,7 @@
         },
         {
           "id": "58B-293-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 293,
           "room": "bedroom",
           "face": "outward",
@@ -2362,18 +2393,19 @@
             0.9952048
           ],
           "width": 1.5064,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             16
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-293-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 293,
           "room": "bedroom",
           "face": "outward",
@@ -2390,18 +2422,19 @@
             0.982374
           ],
           "width": 2.1359,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             15
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-293-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 293,
           "room": "main bedroom",
           "face": "outward",
@@ -2418,14 +2451,15 @@
             0.9824174
           ],
           "width": 1.8741,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             13
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -2570,7 +2604,7 @@
       "windows": [
         {
           "id": "58B-299-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 299,
           "room": "main bedroom",
           "face": "outward",
@@ -2587,18 +2621,19 @@
             0.9312702
           ],
           "width": 2.6939,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             23
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-299-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 299,
           "room": "bedroom",
           "face": "outward",
@@ -2615,18 +2650,19 @@
             0.9312572
           ],
           "width": 2.1133,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             21
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-299-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 299,
           "room": "bedroom",
           "face": "outward",
@@ -2643,14 +2679,15 @@
             0.9312572
           ],
           "width": 2.1133,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             21
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-297-W1-5",
@@ -2712,7 +2749,7 @@
         },
         {
           "id": "58B-297-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 297,
           "room": "bedroom",
           "face": "outward",
@@ -2729,18 +2766,19 @@
             0.9313259
           ],
           "width": 2.1133,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             15
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-297-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 297,
           "room": "bedroom",
           "face": "outward",
@@ -2757,18 +2795,19 @@
             0.9313259
           ],
           "width": 2.1133,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             15
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-297-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 297,
           "room": "main bedroom",
           "face": "outward",
@@ -2785,14 +2824,15 @@
             0.931501
           ],
           "width": 2.4116,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             13
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -2909,7 +2949,7 @@
       "windows": [
         {
           "id": "58B-301-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 301,
           "room": "bedroom",
           "face": "outward",
@@ -2926,18 +2966,19 @@
             -0.9332914
           ],
           "width": 2.3043,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             1
           ],
           "templateIndex": 0,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-301-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 301,
           "room": "bedroom",
           "face": "outward",
@@ -2954,14 +2995,15 @@
             -0.9332914
           ],
           "width": 2.3043,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             1
           ],
           "templateIndex": 1,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-301-W1-3",
@@ -3023,7 +3065,7 @@
         },
         {
           "id": "58B-303-W1-5",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 303,
           "room": "bedroom",
           "face": "outward",
@@ -3040,18 +3082,19 @@
             -0.9333456
           ],
           "width": 2.3043,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             7
           ],
           "templateIndex": 4,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "58B-303-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 303,
           "room": "bedroom",
           "face": "outward",
@@ -3068,14 +3111,15 @@
             -0.9333456
           ],
           "width": 2.3018,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             7
           ],
           "templateIndex": 5,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "317-319"
@@ -3228,7 +3272,7 @@
       "windows": [
         {
           "id": "57B-223-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 223,
           "room": "main bedroom",
           "face": "outward",
@@ -3245,18 +3289,19 @@
             0.9586361
           ],
           "width": 2.7031,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             24
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-223-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 223,
           "room": "bedroom",
           "face": "outward",
@@ -3273,18 +3318,19 @@
             0.9969275
           ],
           "width": 1.338,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             23
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-223-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 223,
           "room": "bedroom",
           "face": "outward",
@@ -3301,14 +3347,15 @@
             0.9969275
           ],
           "width": 1.338,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             23
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-223-W1-4",
@@ -3368,7 +3415,7 @@
         },
         {
           "id": "57B-221-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 221,
           "room": "bedroom",
           "face": "outward",
@@ -3385,18 +3432,19 @@
             0.996915
           ],
           "width": 2.1205,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             16
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-221-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 221,
           "room": "bedroom",
           "face": "outward",
@@ -3413,18 +3461,19 @@
             0.996915
           ],
           "width": 2.1205,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             16
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-221-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 221,
           "room": "main bedroom",
           "face": "outward",
@@ -3441,14 +3490,15 @@
             0.9968751
           ],
           "width": 2.2129,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             14
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -3601,7 +3651,7 @@
       "windows": [
         {
           "id": "57B-225-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 225,
           "room": "main bedroom",
           "face": "outward",
@@ -3618,18 +3668,19 @@
             -0.997524
           ],
           "width": 2.6889,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             8
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-225-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 225,
           "room": "bedroom",
           "face": "outward",
@@ -3646,18 +3697,19 @@
             -0.9975305
           ],
           "width": 2.1094,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             10
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-225-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 225,
           "room": "bedroom",
           "face": "outward",
@@ -3674,14 +3726,15 @@
             -0.9975305
           ],
           "width": 2.1094,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             10
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-225-W1-4",
@@ -3741,7 +3794,7 @@
         },
         {
           "id": "57B-227-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 227,
           "room": "bedroom",
           "face": "outward",
@@ -3758,18 +3811,19 @@
             -0.9975688
           ],
           "width": 1.9292,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             16
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-227-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 227,
           "room": "bedroom",
           "face": "outward",
@@ -3786,18 +3840,19 @@
             -0.9975688
           ],
           "width": 1.9292,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             16
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-227-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 227,
           "room": "main bedroom",
           "face": "outward",
@@ -3814,14 +3869,15 @@
             -0.9975007
           ],
           "width": 2.3892,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             18
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -3970,7 +4026,7 @@
       "windows": [
         {
           "id": "57B-229-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 229,
           "room": "main bedroom",
           "face": "outward",
@@ -3987,18 +4043,19 @@
             -0.8053369
           ],
           "width": 2.6955,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             1
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-229-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 229,
           "room": "bedroom",
           "face": "outward",
@@ -4015,18 +4072,19 @@
             -0.8057994
           ],
           "width": 2.122,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             3
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-229-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 229,
           "room": "bedroom",
           "face": "outward",
@@ -4043,14 +4101,15 @@
             -0.8057994
           ],
           "width": 2.122,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             3
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-229-W1-4",
@@ -4110,7 +4169,7 @@
         },
         {
           "id": "57B-231-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 231,
           "room": "bedroom",
           "face": "outward",
@@ -4127,18 +4186,19 @@
             -0.8059981
           ],
           "width": 1.4059,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             10
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-231-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 231,
           "room": "bedroom",
           "face": "outward",
@@ -4155,18 +4215,19 @@
             -0.8059981
           ],
           "width": 1.4059,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             10
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-231-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 231,
           "room": "main bedroom",
           "face": "outward",
@@ -4183,14 +4244,15 @@
             -0.8057873
           ],
           "width": 2.5769,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             12
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -4307,7 +4369,7 @@
       "windows": [
         {
           "id": "57B-235-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 235,
           "room": "bedroom",
           "face": "outward",
@@ -4324,18 +4386,19 @@
             0.8058579
           ],
           "width": 2.3185,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             18
           ],
           "templateIndex": 1,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-235-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 235,
           "room": "bedroom",
           "face": "outward",
@@ -4352,14 +4415,15 @@
             0.8058579
           ],
           "width": 2.3185,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             18
           ],
           "templateIndex": 0,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-235-W1-3",
@@ -4419,7 +4483,7 @@
         },
         {
           "id": "57B-233-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 233,
           "room": "bedroom",
           "face": "outward",
@@ -4436,18 +4500,19 @@
             0.8634616
           ],
           "width": 2.316,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             12
           ],
           "templateIndex": 5,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57B-233-W1-5",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 233,
           "room": "bedroom",
           "face": "outward",
@@ -4464,14 +4529,15 @@
             0.8634616
           ],
           "width": 2.3185,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             12
           ],
           "templateIndex": 4,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "317-319"
@@ -4616,7 +4682,7 @@
       "windows": [
         {
           "id": "57C-237-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 237,
           "room": "main bedroom",
           "face": "outward",
@@ -4633,18 +4699,19 @@
             -0.9988561
           ],
           "width": 2.3301,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             27
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-237-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 237,
           "room": "bedroom",
           "face": "outward",
@@ -4661,18 +4728,19 @@
             -0.9988754
           ],
           "width": 2.1295,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             1
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-237-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 237,
           "room": "bedroom",
           "face": "outward",
@@ -4689,14 +4757,15 @@
             -0.9988754
           ],
           "width": 2.1295,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             1
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-237-W1-4",
@@ -4756,7 +4825,7 @@
         },
         {
           "id": "57C-239-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 239,
           "room": "bedroom",
           "face": "outward",
@@ -4773,18 +4842,19 @@
             -0.998867
           ],
           "width": 2.1295,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             7
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-239-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 239,
           "room": "bedroom",
           "face": "outward",
@@ -4801,18 +4871,19 @@
             -0.998867
           ],
           "width": 2.1295,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             7
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-239-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 239,
           "room": "main bedroom",
           "face": "outward",
@@ -4829,14 +4900,15 @@
             -0.9988485
           ],
           "width": 2.6106,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             9
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -4985,7 +5057,7 @@
       "windows": [
         {
           "id": "57C-243-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 243,
           "room": "main bedroom",
           "face": "outward",
@@ -5002,18 +5074,19 @@
             0.9987523
           ],
           "width": 2.6081,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             23
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-243-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 243,
           "room": "bedroom",
           "face": "outward",
@@ -5030,18 +5103,19 @@
             0.9987598
           ],
           "width": 2.1174,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             21
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-243-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 243,
           "room": "bedroom",
           "face": "outward",
@@ -5058,14 +5132,15 @@
             0.9987598
           ],
           "width": 2.1174,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             21
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-243-W1-4",
@@ -5125,7 +5200,7 @@
         },
         {
           "id": "57C-241-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 241,
           "room": "bedroom",
           "face": "outward",
@@ -5142,18 +5217,19 @@
             0.9987328
           ],
           "width": 2.1174,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             15
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-241-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 241,
           "room": "bedroom",
           "face": "outward",
@@ -5170,18 +5246,19 @@
             0.9987328
           ],
           "width": 2.1174,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             15
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-241-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 241,
           "room": "main bedroom",
           "face": "outward",
@@ -5198,14 +5275,15 @@
             0.9987499
           ],
           "width": 2.5498,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             13
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -5366,7 +5444,7 @@
       "windows": [
         {
           "id": "57C-247-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 247,
           "room": "main bedroom",
           "face": "outward",
@@ -5383,18 +5461,19 @@
             0.8724164
           ],
           "width": 2.3587,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             30
           ],
           "templateIndex": 0,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-247-W1-3",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 247,
           "room": "bedroom",
           "face": "outward",
@@ -5411,18 +5490,19 @@
             0.8721324
           ],
           "width": 2.1604,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             28
           ],
           "templateIndex": 2,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-247-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 247,
           "room": "bedroom",
           "face": "outward",
@@ -5439,14 +5519,15 @@
             0.8721324
           ],
           "width": 2.1604,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             28
           ],
           "templateIndex": 1,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-247-W1-4",
@@ -5506,7 +5587,7 @@
         },
         {
           "id": "57C-245-W1-7",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 245,
           "room": "bedroom",
           "face": "outward",
@@ -5523,18 +5604,19 @@
             0.8723647
           ],
           "width": 2.1232,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             22
           ],
           "templateIndex": 6,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-245-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 245,
           "room": "bedroom",
           "face": "outward",
@@ -5551,18 +5633,19 @@
             0.8723647
           ],
           "width": 2.1232,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             22
           ],
           "templateIndex": 5,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-245-W1-8",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 245,
           "room": "main bedroom",
           "face": "outward",
@@ -5579,14 +5662,15 @@
             0.8722204
           ],
           "width": 2.7027,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             20
           ],
           "templateIndex": 7,
           "referenceGroup": "321-323",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "321-323"
@@ -5699,7 +5783,7 @@
       "windows": [
         {
           "id": "57C-249-W1-1",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 249,
           "room": "bedroom",
           "face": "outward",
@@ -5716,18 +5800,19 @@
             -0.9301359
           ],
           "width": 2.2655,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             1
           ],
           "templateIndex": 0,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-249-W1-2",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 249,
           "room": "bedroom",
           "face": "outward",
@@ -5744,14 +5829,15 @@
             -0.9301359
           ],
           "width": 2.2655,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             1
           ],
           "templateIndex": 1,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-249-W1-3",
@@ -5811,7 +5897,7 @@
         },
         {
           "id": "57C-251-W1-5",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 251,
           "room": "bedroom",
           "face": "outward",
@@ -5828,18 +5914,19 @@
             -0.8722299
           ],
           "width": 2.2655,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             7
           ],
           "templateIndex": 4,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         },
         {
           "id": "57C-251-W1-6",
-          "kind": "W1",
+          "kind": "halfHeight",
           "unit": 251,
           "room": "bedroom",
           "face": "outward",
@@ -5856,14 +5943,15 @@
             -0.8722299
           ],
           "width": 2.2631,
-          "sill": 0.3,
-          "height": 2.4,
+          "sill": 1.5,
+          "height": 1.2,
           "edgeIndices": [
             7
           ],
           "templateIndex": 5,
           "referenceGroup": "317-319",
-          "sourceStatus": "inferred repeated layout"
+          "sourceStatus": "inferred repeated layout; half-height per user correction",
+          "referenceKind": "W1"
         }
       ],
       "windowTemplate": "317-319"
@@ -396277,6 +396365,500 @@
         ]
       ],
       "previousSamplesPerSpan": 16
+    }
+  },
+  "lowRiseWindowRule": {
+    "version": "1.0-lowrise-central-windows",
+    "blocks": [
+      "58A",
+      "58B",
+      "57B",
+      "57C"
+    ],
+    "pairsPerBlock": 4,
+    "basis": "User correction: only the two central recessed living/dining windows in each paired wing retain the previous full height; all other outward windows are half height.",
+    "selection": "Middle two openings after projecting and sorting along each wing axis; verified as one living/dining opening per flat.",
+    "headAlignment": "Keep original window heads at 2.70 m above floor level; raise sills from 0.30 m to 1.50 m. This sill placement is a modelling assumption.",
+    "fullHeightMetres": 2.4,
+    "halfHeightMetres": 1.2,
+    "halfHeightSillMetres": 1.5,
+    "horizontalGeometry": "Original x/z centres, widths, normals, tangents and recessed shell positions retained.",
+    "openingIds": "Existing IDs are retained for stable unit/picking identity. W1 inside an ID refers to the prior source/template; kind=halfHeight is the current representation.",
+    "schedule": [
+      {
+        "block": "58A",
+        "pairedStacks": [
+          273,
+          275
+        ],
+        "centralUnchangedOpeningIds": [
+          "58A-275-W1-4",
+          "58A-273-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "58A-275-W1-1",
+          "58A-275-W1-3",
+          "58A-275-W1-2",
+          "58A-273-W1-7",
+          "58A-273-W1-6",
+          "58A-273-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "block": "58A",
+        "pairedStacks": [
+          277,
+          279
+        ],
+        "centralUnchangedOpeningIds": [
+          "58A-277-W1-4",
+          "58A-279-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "58A-277-W1-1",
+          "58A-277-W1-2",
+          "58A-277-W1-3",
+          "58A-279-W1-6",
+          "58A-279-W1-7",
+          "58A-279-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "block": "58A",
+        "pairedStacks": [
+          281,
+          283
+        ],
+        "centralUnchangedOpeningIds": [
+          "58A-281-W1-4",
+          "58A-283-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "58A-281-W1-1",
+          "58A-281-W1-2",
+          "58A-281-W1-3",
+          "58A-283-W1-6",
+          "58A-283-W1-7",
+          "58A-283-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "block": "58A",
+        "pairedStacks": [
+          285,
+          287
+        ],
+        "centralUnchangedOpeningIds": [
+          "58A-287-W1-3",
+          "58A-285-W1-4"
+        ],
+        "halfHeightOpeningIds": [
+          "58A-287-W1-2",
+          "58A-287-W1-1",
+          "58A-285-W1-6",
+          "58A-285-W1-5"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "block": "58B",
+        "pairedStacks": [
+          289,
+          291
+        ],
+        "centralUnchangedOpeningIds": [
+          "58B-289-W1-4",
+          "58B-291-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "58B-289-W1-1",
+          "58B-289-W1-2",
+          "58B-289-W1-3",
+          "58B-291-W1-6",
+          "58B-291-W1-7",
+          "58B-291-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "block": "58B",
+        "pairedStacks": [
+          293,
+          295
+        ],
+        "centralUnchangedOpeningIds": [
+          "58B-295-W1-4",
+          "58B-293-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "58B-295-W1-1",
+          "58B-295-W1-3",
+          "58B-295-W1-2",
+          "58B-293-W1-6",
+          "58B-293-W1-7",
+          "58B-293-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "block": "58B",
+        "pairedStacks": [
+          297,
+          299
+        ],
+        "centralUnchangedOpeningIds": [
+          "58B-299-W1-4",
+          "58B-297-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "58B-299-W1-1",
+          "58B-299-W1-3",
+          "58B-299-W1-2",
+          "58B-297-W1-7",
+          "58B-297-W1-6",
+          "58B-297-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "block": "58B",
+        "pairedStacks": [
+          301,
+          303
+        ],
+        "centralUnchangedOpeningIds": [
+          "58B-301-W1-3",
+          "58B-303-W1-4"
+        ],
+        "halfHeightOpeningIds": [
+          "58B-301-W1-1",
+          "58B-301-W1-2",
+          "58B-303-W1-5",
+          "58B-303-W1-6"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "block": "57B",
+        "pairedStacks": [
+          221,
+          223
+        ],
+        "centralUnchangedOpeningIds": [
+          "57B-223-W1-4",
+          "57B-221-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "57B-223-W1-1",
+          "57B-223-W1-3",
+          "57B-223-W1-2",
+          "57B-221-W1-7",
+          "57B-221-W1-6",
+          "57B-221-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "block": "57B",
+        "pairedStacks": [
+          225,
+          227
+        ],
+        "centralUnchangedOpeningIds": [
+          "57B-225-W1-4",
+          "57B-227-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "57B-225-W1-1",
+          "57B-225-W1-2",
+          "57B-225-W1-3",
+          "57B-227-W1-6",
+          "57B-227-W1-7",
+          "57B-227-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "block": "57B",
+        "pairedStacks": [
+          229,
+          231
+        ],
+        "centralUnchangedOpeningIds": [
+          "57B-229-W1-4",
+          "57B-231-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "57B-229-W1-1",
+          "57B-229-W1-2",
+          "57B-229-W1-3",
+          "57B-231-W1-6",
+          "57B-231-W1-7",
+          "57B-231-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "block": "57B",
+        "pairedStacks": [
+          233,
+          235
+        ],
+        "centralUnchangedOpeningIds": [
+          "57B-235-W1-3",
+          "57B-233-W1-4"
+        ],
+        "halfHeightOpeningIds": [
+          "57B-235-W1-2",
+          "57B-235-W1-1",
+          "57B-233-W1-6",
+          "57B-233-W1-5"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "block": "57C",
+        "pairedStacks": [
+          237,
+          239
+        ],
+        "centralUnchangedOpeningIds": [
+          "57C-237-W1-4",
+          "57C-239-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "57C-237-W1-1",
+          "57C-237-W1-2",
+          "57C-237-W1-3",
+          "57C-239-W1-6",
+          "57C-239-W1-7",
+          "57C-239-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "block": "57C",
+        "pairedStacks": [
+          241,
+          243
+        ],
+        "centralUnchangedOpeningIds": [
+          "57C-243-W1-4",
+          "57C-241-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "57C-243-W1-1",
+          "57C-243-W1-3",
+          "57C-243-W1-2",
+          "57C-241-W1-7",
+          "57C-241-W1-6",
+          "57C-241-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "block": "57C",
+        "pairedStacks": [
+          245,
+          247
+        ],
+        "centralUnchangedOpeningIds": [
+          "57C-247-W1-4",
+          "57C-245-W1-5"
+        ],
+        "halfHeightOpeningIds": [
+          "57C-247-W1-1",
+          "57C-247-W1-3",
+          "57C-247-W1-2",
+          "57C-245-W1-7",
+          "57C-245-W1-6",
+          "57C-245-W1-8"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "block": "57C",
+        "pairedStacks": [
+          249,
+          251
+        ],
+        "centralUnchangedOpeningIds": [
+          "57C-249-W1-3",
+          "57C-251-W1-4"
+        ],
+        "halfHeightOpeningIds": [
+          "57C-249-W1-1",
+          "57C-249-W1-2",
+          "57C-251-W1-5",
+          "57C-251-W1-6"
+        ],
+        "occupiedLevels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "counts": {
+      "58A": {
+        "retainedCentralGlazingInstances": 48,
+        "halfHeightGlazingInstances": 130
+      },
+      "58B": {
+        "retainedCentralGlazingInstances": 48,
+        "halfHeightGlazingInstances": 134
+      },
+      "57B": {
+        "retainedCentralGlazingInstances": 80,
+        "halfHeightGlazingInstances": 218
+      },
+      "57C": {
+        "retainedCentralGlazingInstances": 80,
+        "halfHeightGlazingInstances": 222
+      }
     }
   }
 }

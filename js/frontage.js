@@ -207,6 +207,12 @@
        blockY=topo.blockY||0,canalLift=topo.canalDelta||0,
        landY=c.landY+canalLift,pathY=c.pathY+canalLift,waterY=c.waterY+canalLift,
        southOuter=topo.canalSouthOuter??(c.bands.southGrass[0]-5),northOuter=topo.canalNorthOuter??(c.bands.northGrass[1]+5);
+ // Publish the actual rendered cross-section, not the legacy flat-water datum.
+ // Supporting model boards must remain below this base even if depth changes.
+ const profile=Object.freeze({
+  topWidth:30,depth:5.0,baseWidth:10.0,streamWidth:5.0,
+  lipY:pathY-.02,baseY:pathY-.02-5.0,streamY:pathY-.02-5.0+.08
+ });
  const P=c.nearBank,M=c.offsetVectors,S=c.stations,C=c.colors;
  const point=(i,d)=>[P[i][0]+M[i][0]*d,P[i][1]+M[i][1]*d];
  function inPoly(p,poly){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){
@@ -241,23 +247,26 @@
     sc.triangle([A[0],y0,A[1]],[Q[0],y1,Q[1]],[R[0],y1,R[1]],[0,1,0],col,cat,id,mat);
    }
   }
-  strip(0,30,waterY,C.water,11,5);
-  // Water-facing edge of each wall is exactly on the bank, not inside the water.
-  for(const [lo,hi] of [[-.22,0],[30,30.22]]){
-   strip(lo,hi,.16,C.wall,0);
-   for(let i=a;i<z;i++){
-    const d=lo===30?lo:hi,A=point(i,d),B=point(i+1,d),dx=B[0]-A[0],dz=B[1]-A[1],l=Math.hypot(dx,dz),sign=lo===30?-1:1;
-    const n=[sign*dz/l,0,-sign*dx/l],p=[A[0],waterY-.17,A[1]],q=[B[0],waterY-.17,B[1]],r=[B[0],landY+.11,B[1]],t=[A[0],landY+.11,A[1]];
-    sc.triangle(p,q,r,n,C.wall,0,id);sc.triangle(p,r,t,n,C.wall,0,id);
-   }
-  }
+  const canalTopY=profile.lipY,troughDepth=profile.depth,troughBottomY=profile.baseY,
+        troughBottomLo=10.0,troughBottomHi=20.0,streamWidth=profile.streamWidth,
+        streamLo=15.0-streamWidth/2,streamHi=15.0+streamWidth/2,
+        streamY=profile.streamY,concrete='#aba79b',concreteEdge='#b7b2a7';
+  // Dry trapezoidal canal trough: retain the 30 m top width, drop about 5 m
+  // to a flat base, and keep only a narrow 5 m stream in the middle.
+  slopeStrip(0,troughBottomLo,canalTopY,troughBottomY,concrete,0,4);
+  slopeStrip(troughBottomHi,30,troughBottomY,canalTopY,concrete,0,4);
+  strip(troughBottomLo,streamLo,troughBottomY,concrete,0,4);
+  strip(streamHi,troughBottomHi,troughBottomY,concrete,0,4);
+  strip(streamLo,streamHi,streamY,C.water,11,5);
+  // Slight top edging to read as the concrete canal lip.
+  strip(-.14,0,canalTopY+.015,concreteEdge,0,4);
+  strip(30,30.14,canalTopY+.015,concreteEdge,0,4);
   // North bank stays as a conventional planted verge. On the south bank,
   // rebuild the whole embankment as a stepped slope so no flat site/park slab
   // can visually cover the lower path corridor.
   strip(...c.bands.northGrass,landY,C.grass,0,4);
   slopeStrip(c.bands.northGrass[1],northOuter,landY,blockY+.02,C.grass,0,4);
   slopeStrip(southOuter,c.bands.southCycle[0],blockY+.03,pathY-.03,C.grass,0,4);
-  slopeStrip(c.bands.southWalk[1],c.bands.water[0],pathY-.03,landY,C.grass,0,4);
   // Bank-side ground is real infill, never a water polygon covered by a path.
   for(const k of ['southWalk','northWalk'])strip(...c.bands[k],pathY,C.walk,9,3);
   for(const k of ['southCycle','northCycle'])strip(...c.bands[k],pathY,C.cycle,9,3);
@@ -296,7 +305,7 @@
   }
   sc.canalAudit.segments.push({key,layerId:id,length:seg.length,range:[s0,s1],nearStart:point(a,0),nearEnd:point(z,0),farStart:point(a,30),farEnd:point(z,30),walkingPaths:2,cyclingLanes:2});
  }
- U.Canal={data:c,add,at,point,plantExcluded,isWater:p=>inPoly(p,c.waterPolygon)};
+ U.Canal={data:c,profile,add,at,point,plantExcluded,isWater:p=>inPoly(p,c.waterPolygon)};
 })(window.UPB,window.UPB_DATA);
 
 

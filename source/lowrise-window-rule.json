@@ -1,0 +1,494 @@
+{
+  "version": "1.0-lowrise-central-windows",
+  "blocks": [
+    "58A",
+    "58B",
+    "57B",
+    "57C"
+  ],
+  "pairsPerBlock": 4,
+  "basis": "User correction: only the two central recessed living/dining windows in each paired wing retain the previous full height; all other outward windows are half height.",
+  "selection": "Middle two openings after projecting and sorting along each wing axis; verified as one living/dining opening per flat.",
+  "headAlignment": "Keep original window heads at 2.70 m above floor level; raise sills from 0.30 m to 1.50 m. This sill placement is a modelling assumption.",
+  "fullHeightMetres": 2.4,
+  "halfHeightMetres": 1.2,
+  "halfHeightSillMetres": 1.5,
+  "horizontalGeometry": "Original x/z centres, widths, normals, tangents and recessed shell positions retained.",
+  "openingIds": "Existing IDs are retained for stable unit/picking identity. W1 inside an ID refers to the prior source/template; kind=halfHeight is the current representation.",
+  "schedule": [
+    {
+      "block": "58A",
+      "pairedStacks": [
+        273,
+        275
+      ],
+      "centralUnchangedOpeningIds": [
+        "58A-275-W1-4",
+        "58A-273-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "58A-275-W1-1",
+        "58A-275-W1-3",
+        "58A-275-W1-2",
+        "58A-273-W1-7",
+        "58A-273-W1-6",
+        "58A-273-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "block": "58A",
+      "pairedStacks": [
+        277,
+        279
+      ],
+      "centralUnchangedOpeningIds": [
+        "58A-277-W1-4",
+        "58A-279-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "58A-277-W1-1",
+        "58A-277-W1-2",
+        "58A-277-W1-3",
+        "58A-279-W1-6",
+        "58A-279-W1-7",
+        "58A-279-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "block": "58A",
+      "pairedStacks": [
+        281,
+        283
+      ],
+      "centralUnchangedOpeningIds": [
+        "58A-281-W1-4",
+        "58A-283-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "58A-281-W1-1",
+        "58A-281-W1-2",
+        "58A-281-W1-3",
+        "58A-283-W1-6",
+        "58A-283-W1-7",
+        "58A-283-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "block": "58A",
+      "pairedStacks": [
+        285,
+        287
+      ],
+      "centralUnchangedOpeningIds": [
+        "58A-287-W1-3",
+        "58A-285-W1-4"
+      ],
+      "halfHeightOpeningIds": [
+        "58A-287-W1-2",
+        "58A-287-W1-1",
+        "58A-285-W1-6",
+        "58A-285-W1-5"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "block": "58B",
+      "pairedStacks": [
+        289,
+        291
+      ],
+      "centralUnchangedOpeningIds": [
+        "58B-289-W1-4",
+        "58B-291-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "58B-289-W1-1",
+        "58B-289-W1-2",
+        "58B-289-W1-3",
+        "58B-291-W1-6",
+        "58B-291-W1-7",
+        "58B-291-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "block": "58B",
+      "pairedStacks": [
+        293,
+        295
+      ],
+      "centralUnchangedOpeningIds": [
+        "58B-295-W1-4",
+        "58B-293-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "58B-295-W1-1",
+        "58B-295-W1-3",
+        "58B-295-W1-2",
+        "58B-293-W1-6",
+        "58B-293-W1-7",
+        "58B-293-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "block": "58B",
+      "pairedStacks": [
+        297,
+        299
+      ],
+      "centralUnchangedOpeningIds": [
+        "58B-299-W1-4",
+        "58B-297-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "58B-299-W1-1",
+        "58B-299-W1-3",
+        "58B-299-W1-2",
+        "58B-297-W1-7",
+        "58B-297-W1-6",
+        "58B-297-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "block": "58B",
+      "pairedStacks": [
+        301,
+        303
+      ],
+      "centralUnchangedOpeningIds": [
+        "58B-301-W1-3",
+        "58B-303-W1-4"
+      ],
+      "halfHeightOpeningIds": [
+        "58B-301-W1-1",
+        "58B-301-W1-2",
+        "58B-303-W1-5",
+        "58B-303-W1-6"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "block": "57B",
+      "pairedStacks": [
+        221,
+        223
+      ],
+      "centralUnchangedOpeningIds": [
+        "57B-223-W1-4",
+        "57B-221-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "57B-223-W1-1",
+        "57B-223-W1-3",
+        "57B-223-W1-2",
+        "57B-221-W1-7",
+        "57B-221-W1-6",
+        "57B-221-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "block": "57B",
+      "pairedStacks": [
+        225,
+        227
+      ],
+      "centralUnchangedOpeningIds": [
+        "57B-225-W1-4",
+        "57B-227-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "57B-225-W1-1",
+        "57B-225-W1-2",
+        "57B-225-W1-3",
+        "57B-227-W1-6",
+        "57B-227-W1-7",
+        "57B-227-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "block": "57B",
+      "pairedStacks": [
+        229,
+        231
+      ],
+      "centralUnchangedOpeningIds": [
+        "57B-229-W1-4",
+        "57B-231-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "57B-229-W1-1",
+        "57B-229-W1-2",
+        "57B-229-W1-3",
+        "57B-231-W1-6",
+        "57B-231-W1-7",
+        "57B-231-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "block": "57B",
+      "pairedStacks": [
+        233,
+        235
+      ],
+      "centralUnchangedOpeningIds": [
+        "57B-235-W1-3",
+        "57B-233-W1-4"
+      ],
+      "halfHeightOpeningIds": [
+        "57B-235-W1-2",
+        "57B-235-W1-1",
+        "57B-233-W1-6",
+        "57B-233-W1-5"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "block": "57C",
+      "pairedStacks": [
+        237,
+        239
+      ],
+      "centralUnchangedOpeningIds": [
+        "57C-237-W1-4",
+        "57C-239-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "57C-237-W1-1",
+        "57C-237-W1-2",
+        "57C-237-W1-3",
+        "57C-239-W1-6",
+        "57C-239-W1-7",
+        "57C-239-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "block": "57C",
+      "pairedStacks": [
+        241,
+        243
+      ],
+      "centralUnchangedOpeningIds": [
+        "57C-243-W1-4",
+        "57C-241-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "57C-243-W1-1",
+        "57C-243-W1-3",
+        "57C-243-W1-2",
+        "57C-241-W1-7",
+        "57C-241-W1-6",
+        "57C-241-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "block": "57C",
+      "pairedStacks": [
+        245,
+        247
+      ],
+      "centralUnchangedOpeningIds": [
+        "57C-247-W1-4",
+        "57C-245-W1-5"
+      ],
+      "halfHeightOpeningIds": [
+        "57C-247-W1-1",
+        "57C-247-W1-3",
+        "57C-247-W1-2",
+        "57C-245-W1-7",
+        "57C-245-W1-6",
+        "57C-245-W1-8"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "block": "57C",
+      "pairedStacks": [
+        249,
+        251
+      ],
+      "centralUnchangedOpeningIds": [
+        "57C-249-W1-3",
+        "57C-251-W1-4"
+      ],
+      "halfHeightOpeningIds": [
+        "57C-249-W1-1",
+        "57C-249-W1-2",
+        "57C-251-W1-5",
+        "57C-251-W1-6"
+      ],
+      "occupiedLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "counts": {
+    "58A": {
+      "retainedCentralGlazingInstances": 48,
+      "halfHeightGlazingInstances": 130
+    },
+    "58B": {
+      "retainedCentralGlazingInstances": 48,
+      "halfHeightGlazingInstances": 134
+    },
+    "57B": {
+      "retainedCentralGlazingInstances": 80,
+      "halfHeightGlazingInstances": 218
+    },
+    "57C": {
+      "retainedCentralGlazingInstances": 80,
+      "halfHeightGlazingInstances": 222
+    }
+  }
+}

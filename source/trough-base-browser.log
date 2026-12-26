@@ -1,0 +1,18 @@
+PASS Full viewer starts using actual WebGL2
+PASS Surroundings initially remain hidden
+PASS Four Viewpoint buttons and reordered sidebar retained
+PASS Prior window and unit geometry retained
+PASS west stream visible as water, not cream model base
+PASS west flat concrete bed visible on both sides
+PASS banks stream visible as water, not cream model base
+PASS banks flat concrete bed visible on both sides
+PASS east stream visible as water, not cream model base
+PASS east flat concrete bed visible on both sides
+PASS Enabling neighbourhood base does not cover Banks water
+PASS Sun mode still opens with April / 4 pm defaults
+PASS Sun popup can minimise without moving the camera
+PASS Exiting sun mode restores studio lighting
+PASS PNG export remains available
+PASS No pending WebGL errors
+PASS No JavaScript errors or missing local assets
+COMPLETE 17 browser checks

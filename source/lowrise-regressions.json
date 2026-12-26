@@ -1,0 +1,44 @@
+[
+  {
+    "script": "test-window-layout.cjs",
+    "exitCode": 0,
+    "pass": true,
+    "passLines": 21,
+    "checks": 21
+  },
+  {
+    "script": "test-unit-picker.cjs",
+    "exitCode": 0,
+    "pass": true,
+    "passLines": 0,
+    "checks": 10
+  },
+  {
+    "script": "test-unit-tooltip.cjs",
+    "exitCode": 0,
+    "pass": true,
+    "passLines": 22,
+    "checks": 22
+  },
+  {
+    "script": "test-sky-gardens.cjs",
+    "exitCode": 0,
+    "pass": true,
+    "passLines": 24,
+    "checks": 24
+  },
+  {
+    "script": "test-surroundings.cjs",
+    "exitCode": 0,
+    "pass": true,
+    "passLines": 25,
+    "checks": 25
+  },
+  {
+    "script": "test-solar.cjs",
+    "exitCode": 0,
+    "pass": true,
+    "passLines": 30,
+    "checks": 30
+  }
+]

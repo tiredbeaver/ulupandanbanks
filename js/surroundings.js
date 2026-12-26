@@ -261,7 +261,9 @@
   // Broad context plinth is below the pre-existing Banks base; it vanishes with the layer.
   const roadExtent=U.Frontage.config.segments.flatMap(s=>[s.s0,s.s1].flatMap(x=>[U.Frontage.green[0],U.Frontage.config.medianOffset+U.Frontage.config.centralReserveWidth/2+U.Frontage.config.carriagewayWidth].map(t=>U.Frontage.point(x,t))));
   const all=projects.flatMap(p=>p.boundary).concat(park,roadExtent,U.BoundaryRoutes.data?.extentPoints||[],data.westCanal.extentPoints,U.Canal.data.extentPoints),extent={minX:Math.min(...all.map(p=>p[0]),-200),maxX:Math.max(...all.map(p=>p[0]),200),minZ:Math.min(...all.map(p=>p[1]),-170),maxZ:Math.max(...all.map(p=>p[1]),190)};
-  sc.box([(extent.minX+extent.maxX)/2,-4.5,(extent.minZ+extent.maxZ)/2],[extent.maxX-extent.minX+80,.8,extent.maxZ-extent.minZ+80],'#d9d8ca',0,310);
+  // Keep this board below both the trough floor and the Banks-only board.
+  const baseThickness=.8,baseTop=U.Canal.profile.baseY-.95;
+  sc.box([(extent.minX+extent.maxX)/2,baseTop-baseThickness/2,(extent.minZ+extent.maxZ)/2],[extent.maxX-extent.minX+80,baseThickness,extent.maxZ-extent.minZ+80],'#d9d8ca',0,310);
   audit.park={footprint:park,trimmedFootprint:U.GrassTrim.data.surfaces.retainedPark.parts,grassSetbackMetres:5,treeCount:plants.filter(p=>!U.GrassTrim.removed(p,'retainedPark')&&!U.Canal.plantExcluded(p,3.0)).length,sourceNote:data.park.note};audit.treeCount=treeCount;
   audit.instanceCount=Object.values(sc.instances).reduce((n,a)=>n+a.length/19,0);audit.triangleCount=sc.static.length/45;
   // Append without changing any Banks vertex, opening, unit map or selection bounds.

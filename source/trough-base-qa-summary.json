@@ -1,0 +1,30 @@
+{
+  "inputPackage": "Ulu_Pandan_Banks_Canal_Trough.zip",
+  "change": "Lower two cream model base slabs beneath actual trough floor. All other scene geometry unchanged.",
+  "geometryChecks": 28,
+  "downwardMeshSamples": 135,
+  "browserChecks": 17,
+  "allPassed": true,
+  "rendering": "Actual Chromium WebGL2 / SwiftShader / Xvfb",
+  "physicalDevicesTested": false,
+  "baseSlabs": [
+    {
+      "layer": 0,
+      "center": -7.9350000000000005,
+      "top": -7.535,
+      "thickness": 0.8,
+      "width": 400,
+      "depth": 350,
+      "clearance": 0.75
+    },
+    {
+      "layer": 310,
+      "center": -8.135,
+      "top": -7.734999999999999,
+      "thickness": 0.8,
+      "width": 875.7997252499283,
+      "depth": 666.2808838407216,
+      "clearance": 0.9499999999999993
+    }
+  ]
+}

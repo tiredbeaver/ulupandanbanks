@@ -1,0 +1,63 @@
+PASS Rule applies to exactly 58A, 58B, 57B and 57C
+PASS Four paired wings per short block; sixteen pairs in total
+PASS 58A: exactly two central full-height windows per pair
+PASS 58A: central openings are the actual middle two after projection
+PASS 58A: both recessed central windows remain byte-for-byte unchanged
+PASS 58A: other windows have half-height glass and original head levels
+PASS 58A: every occupied level has the corrected glazing
+PASS 58B: exactly two central full-height windows per pair
+PASS 58B: central openings are the actual middle two after projection
+PASS 58B: both recessed central windows remain byte-for-byte unchanged
+PASS 58B: other windows have half-height glass and original head levels
+PASS 58B: every occupied level has the corrected glazing
+PASS 57B: exactly two central full-height windows per pair
+PASS 57B: central openings are the actual middle two after projection
+PASS 57B: both recessed central windows remain byte-for-byte unchanged
+PASS 57B: other windows have half-height glass and original head levels
+PASS 57B: every occupied level has the corrected glazing
+PASS 57C: exactly two central full-height windows per pair
+PASS 57C: central openings are the actual middle two after projection
+PASS 57C: both recessed central windows remain byte-for-byte unchanged
+PASS 57C: other windows have half-height glass and original head levels
+PASS 57C: every occupied level has the corrected glazing
+PASS 704 glazing instances shortened, 256 central low-rise instances retained
+PASS Model still has 5,050 total glazing instances with correct separate counts
+PASS No side or corridor windows reintroduced
+PASS All original opening widths, positions in plan, directions and unit IDs retained
+PASS High-rise Banks opening schedules unchanged
+PASS box instance count unchanged
+PASS cylinder instance count unchanged
+PASS sphere instance count unchanged
+PASS Only low-rise glass/frame vertical positions and heights change
+PASS Exactly 704 actual rendered glass boxes change
+PASS Every static triangle remains unchanged, including solid walls and terrain
+PASS All non-window instance geometry remains unchanged
+PASS Unit-instance metadata and labels unchanged
+PASS Pickable wing bounds unchanged apart from their opening schedules
+PASS Context models, Dover, H&MC and landscape audits unchanged
+PASS Canal trough dimensions, profile and clear base unchanged
+PASS All generated geometry is finite
+PASS index.html is byte-for-byte unchanged
+PASS css/style.css is byte-for-byte unchanged
+PASS js/engine.js is byte-for-byte unchanged
+PASS js/frontage.js is byte-for-byte unchanged
+PASS js/surroundings.js is byte-for-byte unchanged
+PASS js/surroundings-data.js is byte-for-byte unchanged
+PASS js/picking.js is byte-for-byte unchanged
+PASS js/unit-perspective.js is byte-for-byte unchanged
+PASS js/solar.js is byte-for-byte unchanged
+PASS js/sun-mode.js is byte-for-byte unchanged
+PASS 58A: ray hits glass in upper half and solid wall beneath
+PASS 58A: preserved central recess still has lower glazing
+PASS 58A: shortened glass retains correct unit and level in perspective
+PASS 58B: ray hits glass in upper half and solid wall beneath
+PASS 58B: preserved central recess still has lower glazing
+PASS 58B: shortened glass retains correct unit and level in perspective
+PASS 57B: ray hits glass in upper half and solid wall beneath
+PASS 57B: preserved central recess still has lower glazing
+PASS 57B: shortened glass retains correct unit and level in perspective
+PASS 57C: ray hits glass in upper half and solid wall beneath
+PASS 57C: preserved central recess still has lower glazing
+PASS 57C: shortened glass retains correct unit and level in perspective
+PASS Browser data matches canonical editable data
+COMPLETE 62 checks

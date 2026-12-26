@@ -27,14 +27,22 @@ try:
         assert pair["rooms"] in (3, 4), "Flat type must be three- or four-room."
         openings = pair.get("windows", [])
         assert len(openings) > 0, "Every paired wing needs an explicit window schedule."
-        w1 = [o for o in openings if o["kind"] == "W1"]
-        assert len(w1) == 2 * pair["rooms"], "W1 group count must match this revision's source-based flat-type template."
+        w1 = [o for o in openings if o["kind"] in ("W1", "halfHeight")]
+        assert len(w1) == 2 * pair["rooms"], "Outward opening count must match the source-based flat-type template."
         for o in openings:
             assert o["unit"] in pair["units"], "Opening assigned to the wrong paired wing."
             assert o["width"] > 0 and o["height"] > 0 and o["sill"] >= 0, "Invalid window dimensions."
             normal = o["normal"]
             facing = sum(normal[i] * pair["outward"][i] for i in range(2))
-            assert facing > 0.6 if o["kind"] == "W1" else abs(facing) < 0.2, "Window faces a corridor or is not on its specified façade."
+            assert facing > 0.6 if o["kind"] in ("W1", "halfHeight") else abs(facing) < 0.2, "Window faces a corridor or is not on its specified façade."
+        rule = data.get("lowRiseWindowRule", {})
+        if pair["block"] in rule.get("blocks", []):
+            assert sum(o["kind"] == "W1" for o in openings) == 2, "Low-rise pair must retain exactly two full-height windows."
+            for o in openings:
+                if o["kind"] == "halfHeight":
+                    assert o["height"] == rule["halfHeightMetres"] and o["sill"] == rule["halfHeightSillMetres"], "Half-height schedule is inconsistent."
+        elif rule:
+            assert not any(o["kind"] == "halfHeight" for o in openings), "Do not shorten other blocks."
         floors = range(pair["firstResidential"], pair["storeys"] + 1)
         n = sum(1 for f in floors if not (pair["storeys"] >= 33 and f in (17, 34)))
         counts[pair["block"]][pair["rooms"]] += n * len(pair["units"])

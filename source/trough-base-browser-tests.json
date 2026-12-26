@@ -1,0 +1,173 @@
+{
+  "method": "Actual Chromium WebGL2 via SwiftShader under Xvfb. DPR 0.75; external font loading blocked.",
+  "tests": [
+    {
+      "test": "Full viewer starts using actual WebGL2",
+      "pass": true
+    },
+    {
+      "test": "Surroundings initially remain hidden",
+      "pass": true
+    },
+    {
+      "test": "Four Viewpoint buttons and reordered sidebar retained",
+      "pass": true
+    },
+    {
+      "test": "Prior window and unit geometry retained",
+      "pass": true
+    },
+    {
+      "test": "west stream visible as water, not cream model base",
+      "pass": true,
+      "pixels": {
+        "pixels": [
+          {
+            "offset": 11,
+            "rgba": [
+              180,
+              176,
+              163,
+              255
+            ]
+          },
+          {
+            "offset": 15,
+            "rgba": [
+              154,
+              185,
+              188,
+              255
+            ]
+          },
+          {
+            "offset": 19,
+            "rgba": [
+              190,
+              186,
+              172,
+              255
+            ]
+          }
+        ],
+        "error": 0
+      }
+    },
+    {
+      "test": "west flat concrete bed visible on both sides",
+      "pass": true
+    },
+    {
+      "test": "banks stream visible as water, not cream model base",
+      "pass": true,
+      "pixels": {
+        "pixels": [
+          {
+            "offset": 11,
+            "rgba": [
+              195,
+              190,
+              176,
+              255
+            ]
+          },
+          {
+            "offset": 15,
+            "rgba": [
+              155,
+              187,
+              189,
+              255
+            ]
+          },
+          {
+            "offset": 19,
+            "rgba": [
+              186,
+              182,
+              169,
+              255
+            ]
+          }
+        ],
+        "error": 0
+      }
+    },
+    {
+      "test": "banks flat concrete bed visible on both sides",
+      "pass": true
+    },
+    {
+      "test": "east stream visible as water, not cream model base",
+      "pass": true,
+      "pixels": {
+        "pixels": [
+          {
+            "offset": 11,
+            "rgba": [
+              183,
+              179,
+              166,
+              255
+            ]
+          },
+          {
+            "offset": 15,
+            "rgba": [
+              158,
+              190,
+              193,
+              255
+            ]
+          },
+          {
+            "offset": 19,
+            "rgba": [
+              164,
+              160,
+              148,
+              255
+            ]
+          }
+        ],
+        "error": 0
+      }
+    },
+    {
+      "test": "east flat concrete bed visible on both sides",
+      "pass": true
+    },
+    {
+      "test": "Enabling neighbourhood base does not cover Banks water",
+      "pass": true
+    },
+    {
+      "test": "Sun mode still opens with April / 4 pm defaults",
+      "pass": true
+    },
+    {
+      "test": "Sun popup can minimise without moving the camera",
+      "pass": true
+    },
+    {
+      "test": "Exiting sun mode restores studio lighting",
+      "pass": true
+    },
+    {
+      "test": "PNG export remains available",
+      "pass": true
+    },
+    {
+      "test": "No pending WebGL errors",
+      "pass": true
+    },
+    {
+      "test": "No JavaScript errors or missing local assets",
+      "pass": true,
+      "errors": [],
+      "missing": []
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

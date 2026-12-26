@@ -115,7 +115,8 @@
  const inGardenPath=p=>D.skyGarden?.routeClearance.some(t=>inside(p,t))||false;
  function floorMarker(p,u,n,level,b){scene.orientedBox(p,1.35,.85,.035,u,n,C.trim,3,b,8,level)}
  function slab(poly,y,b,c=C.trim,thick=.22,cat=1){scene.polygon(poly,y,y+thick,c,cat,b)}
- // Version 3: glazing comes ONLY from explicit plan-based opening schedules.
+ // Glazing comes ONLY from explicit opening schedules. Low-rise half-height
+ // windows preserve the source head, width and recess, exposing solid wall below.
  // Wall length never implies a window. Corridor-facing walls receive joints, not glazing.
  function facade(pair,poly,c,axis,out){
   const b=D.blocks[pair.block].id,H=top(pair.storeys),start=F(pair.firstResidential),tall=pair.storeys>20;
@@ -138,8 +139,8 @@
   if(!Array.isArray(pair.windows))throw new Error('Missing explicit window schedule for '+pair.block+' '+pair.units.join('/'));
   scene.windowAudit=scene.windowAudit||[];
   for(let [index,o] of pair.windows.entries()){
-   const q=W(o.position),u=o.tangent,n=o.normal,w=o.width,h=o.height,sill=o.sill,front=o.kind==='W1';
-   if(front&&dot(n,out)<.60)throw new Error('W1 window must face outward: '+o.id);
+   const q=W(o.position),u=o.tangent,n=o.normal,w=o.width,h=o.height,sill=o.sill,front=o.kind==='W1'||o.kind==='halfHeight';
+   if(front&&dot(n,out)<.60)throw new Error('Scheduled outward window must face outward: '+o.id);
    if(!front&&Math.abs(dot(n,out))>.20)throw new Error('Standard gable window must not face a corridor: '+o.id);
    const B=(x,y,ww,hh,dd,col,cat=3,mat=0,off=.08)=>{
     // Sidecar metadata for hover labels; no changes to geometry or GPU buffers.
@@ -250,8 +251,10 @@
  function site(){
   let boundary=D.boundary.map(W);U.GrassTrim.render(scene,'banksSlab',-3.0,-.08,'#9b9980',0);U.GrassTrim.render(scene,'banksSlab',-.08,0,D.groundFinish.banksColor,0,D.groundFinish.banksMaterial);
   // Pale context board and canal, with pedestrian / cycle ribbons following the drawing.
-  // Keep the district plinth fully below the canal water and paths.
-  scene.box([0,-4.3,4],[400,.8,350],'#d9d8ca',0,0);
+  // Reference the trough floor, not the former flat canal water plane.
+  // The top face (not merely the box centre) has 0.75 m clear below the bed.
+  const baseThickness=.8,baseTop=U.Canal.profile.baseY-.75;
+  scene.box([0,baseTop-baseThickness/2,4],[400,baseThickness,350],'#d9d8ca',0,0);
   // Screenshot-driven green infill belongs beneath the rebuilt canal bank.
   U.GrassTrim.render(scene,'banksInfill',.024,.024,D.groundFinish.banksColor,0,D.groundFinish.banksMaterial);
   U.Canal.add(scene,'banks');
@@ -341,7 +344,7 @@
   scene.stats.skyBridges=g.bridges.length;scene.stats.connectedSkyGardenBlocks=g.blocks.length;
  }
  function build(){site();for(let pair of D.pairs)buildWing(pair);for(let [name,bd]of Object.entries(D.blocks))buildCore(name,bd);amenities();landscaping();skyGardens();
-  scene.stats.fullHeightWindows=scene.windowAudit.filter(w=>w.kind==='W1').length;scene.stats.standardSideWindows=scene.windowAudit.filter(w=>w.kind==='standard').length;scene.stats.corridorWindows=scene.windowAudit.filter(w=>w.outwardDot<-.2).length;
+  scene.stats.fullHeightWindows=scene.windowAudit.filter(w=>w.kind==='W1').length;scene.stats.halfHeightWindows=scene.windowAudit.filter(w=>w.kind==='halfHeight').length;scene.stats.standardSideWindows=scene.windowAudit.filter(w=>w.kind==='standard').length;scene.stats.corridorWindows=scene.windowAudit.filter(w=>w.outwardDot<-.2).length;
   U.model={scene,data:D,W,P,F,top,inside,colors:C};return U.model;}
  U.buildModel=build;
 })(window.UPB,window.UPB_DATA);

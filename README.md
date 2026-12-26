@@ -1,51 +1,56 @@
-# Ulu Pandan Banks — Sun direction mode
+# Ulu Pandan Banks — low-rise window heights
 
-Complete HTML/CSS/JavaScript website based on the accepted H&MC edition. Extract the **entire ZIP** and open **`Ulu_Pandan_Banks_Sun_Direction/index.html`** in a browser with WebGL 2 enabled. Keep the directory structure intact. No build step or external JavaScript library is required.
-
-For browsers that restrict local files, run the included launcher from the extracted folder:
+Extract the complete ZIP and open **`Ulu_Pandan_Banks_Lowrise_Windows/index.html`** in a browser with WebGL 2 enabled. No build step or external JavaScript library is required. For a local server, run:
 
 ```sh
 python start-local-server.py
 ```
 
-The model and solar calculations work offline. Lato is requested from Google Fonts when online; offline an installed Lato or a system sans-serif fallback is used. No font files are bundled.
+## Changed glazing
 
-## Open the new mode
+This revision applies the user's window-height correction to **58A, 58B, 57B and 57C**, on every occupied residential floor of all four paired wings in each block (16 pairs total).
 
-**Sun direction** is in the left sidebar **after Explore a block and before Representation**. Select **Explore sun direction** to open the floating popup.
+In each pair, the **two central recessed living/dining window groups are completely unchanged**, including their original 2.40 m glass height, 0.30 m sill, width, recess, location and frames. One is assigned to each flat in the pair. The middle openings are selected by projection onto each wing's horizontal axis, not by array order; this also handles rotated/mirrored wings and the six-opening three-room layout.
 
-The **Month** slider runs from **Jan to Dec**, initially **April**. The **Time of day** slider runs from **7 am to 7 pm** in five-minute steps, initially **4 pm**. Each selection represents the **15th of that month in 2026**, in **Singapore time (UTC+8)**. Sunrise, sunset, sun bearing and elevation are displayed alongside a north-up bearing indicator and a daily elevation profile.
+**All other outward windows in these pairs are halved from 2.40 m to 1.20 m.** The top edge stays at 2.70 m above its floor: the sill is raised from 0.30 m to 1.50 m. Keeping the heads aligned is a modelling assumption, not a measured elevation. The original solid wall is exposed below the smaller glass; no additional side or corridor windows are introduced. Window jambs, horizontal frames and mullions use the new opening dimensions; the architectural façade bands/fins remain.
 
-Changing either slider updates the actual directional light, façade shading, cast shadows, light colour and scene brightness. Low sun is weaker and warmer; below-horizon selections show diffuse twilight without a direct beam. The calendar and longitude correction are calculated, so neither solar noon nor sunset is forced to a fixed clock hour.
+| Block | Full-height central instances retained | Half-height instances |
+|---|---:|---:|
+| 58A | 48 | 130 |
+| 58B | 48 | 134 |
+| 57B | 80 | 218 |
+| 57C | 80 | 222 |
+| **Total** | **256** | **704** |
 
-**Minimise/expand** is at the popup's top-right. Minimising does not stop the study, move the camera or reset the sliders. The model remains orbitable while the popup is expanded. **Exit sun mode** restores the previous studio light. Global Reset exits the mode as well.
+These are repeated rendered window-group counts, not unit counts or individual glass-pane counts. Total Banks opening count stays 5,050: 4,346 full-height and 704 half-height.
 
-## Unit perspectives and neighbouring projects
+## Preserved
 
-Sun direction can run alongside **Unit Perspective Mode**. Changing the sunlight does not move the fixed unit eye, viewing direction or lens. Either mode can be exited independently. On mobile layouts, the popup collapses while selecting a façade; reopening it in a unit view minimises the unit HUD to leave room for the solar controls.
+Geometry comparison with the Canal Trough Fixed edition checks that **only the vertical position and height of the affected glazing and its opening frames/mullions change**. All static triangles are identical. The recessed central windows, tall Banks blocks, Vista and Glades façades, solid wall shells, service yards, cores, floor/roof schedules, planting, ground meshes, roads, carparks, sky gardens/bridges, H&MC, Dover MRT and train remain unchanged.
 
-Neighbours remain hidden initially. Enable **Neighbouring projects → Show surrounding projects** to include Vista, Glades, the retained park, Dover MRT and other modelled context in the sun study. The popup warns when hidden neighbours, isolation, a height cut or disabled planting omit possible shadow casters. The translucent H&MC concept mass retains its existing transparency and does not cast an opaque building shadow.
+The 30 m canal trough, 5 m depth, 5 m central stream and unobstructed base clearance are retained. Sun Direction Mode, Unit Perspective picking/hover unit numbers, minimisable HUDs, mobile advisory, four Viewpoint buttons, reordered sidebar, olive logo and Lato typography remain. Surrounding projects still start hidden. Lato is requested online; installed-font/system fallbacks are used offline. No font files are bundled.
 
-**Save image** includes the selected month/date, SGT time and solar bearing/elevation in the PNG. Existing unit-view annotations are retained too.
+## Inspect
 
-## Scope and assumptions
+Use **Explore a block** to focus 58A, 58B, 57B or 57C. Isolation helps compare the central full-height pair against the higher-sill bedroom windows. No new viewpoint preset has been added.
 
-The solar geometry uses NOAA/Meeus equations at approximate estate coordinates **1.31° N, 103.78° E**, with the model's existing north-up orientation. The 15th is a representative day, **not a monthly average**.
+- `preview.png`: real-rendered Block 58A overview.
+- `preview-detail.png`: real-rendered paired stacks 281 / 283, with retained central glazing and shorter outer glazing.
 
-Light colour, ambient illumination and attenuation are an **illustrative clear-sky treatment**, not measured weather, irradiance, indoor daylight or heat gain. Shadows are limited by the reconstructed geometry, active layers and the finite-resolution shadow map. This is not a surveyed or engineered sunlight assessment. Detailed assumptions, sources and editable files are in **`source/sun-direction-notes.md`** and **Source material → Fidelity**.
+## Editable source
 
-## Preserved from the accepted model
+- `source/model-data.json`: canonical opening schedules; half-height openings have `kind: "halfHeight"`, `height: 1.2` and `sill: 1.5`.
+- `source/lowrise-window-rule.json`: exact central/shortened IDs for all 16 pairs, assumptions and counts.
+- `js/data.js`: browser copy; regenerate using `python source/sync-model-data.py`.
+- `js/model.js`: both outward window types share the same placement, frame/mullion generation and unit-instance mapping.
+- `js/app.js`: live source notes distinguish the user-corrected low-rise heights from the 58C reference topology.
 
-All instance positions, dimensions, colours/material metadata and static geometry remain identical to the input H&MC package. No canal, road, building, carpark, tree, sky bridge, station or H&MC footprint has moved. The corrected ground meshes and five-metre setbacks remain. Unit picking and hover numbering are unchanged.
+Opening IDs are intentionally stable. `W1` within an existing ID refers to its original reference/template, not its current rendered height; the `kind` and dimensions are authoritative. Reference drawings and their original legends have not been edited.
 
-The sidebar retains **only four Viewpoint presets** and keeps **Neighbouring projects above Viewpoints**. The olive logo, Lato font request, mobile unit advisory, streamlined/minimisable unit HUD, labels and optional context remain.
+## Validation
 
-## Validation and previews
+**62 geometry/preservation checks, 32 actual Chromium/WebGL checks and 132 regression checks passed.**
 
-Validation passed: **30 solar numeric checks, 22 geometry/preservation checks, 56 actual Chromium/WebGL browser checks and 102 existing core regression checks**.
+Current-edition reports and reproducible scripts are named **`source/lowrise-*`**, **`source/test-lowrise-windows.cjs`** and **`source/test-lowrise-browser.py`**. Geometry checks include every pair/floor schedule, exact non-window preservation, actual ray hits on upper glass versus lower wall, metadata preservation and source/browser data parity. Browser checks use real Chromium WebGL 2 with SwiftShader under Xvfb, not a renderer stub. External web fonts are blocked during testing.
 
-Current-release reports and screenshots use the **`source/sun-*`** prefix. The tests include numerical solar checks against an independent NOAA approximation, unchanged model geometry, real WebGL shadow pixels, seasonal/time slider changes, popup state, Unit Perspective interoperability, PNG export and emulated touch layout. External font loading is blocked in browser tests for deterministic offline results.
-
-`preview.png` shows the new panel with April afternoon light. `preview-evening.png` shows the same camera under lower, warmer evening sunlight. These are actual browser renders, not image-generated scenes.
-
-Historical reports/previews remain in the package for provenance and do not imply that every old browser suite was rerun. Physical devices, Safari/Firefox and live font delivery have not been independently tested.
+Historical reports retained elsewhere under `source/` describe their original editions, not additional current-release tests. The previous README and root previews are archived under `source/history/pre-lowrise-windows/`. Physical devices, other browser engines and live web-font loading are not independently verified for this release.

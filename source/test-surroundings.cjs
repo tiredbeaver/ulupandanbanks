@@ -11,7 +11,7 @@ const c=U.addSurroundings(m,data),s=m.scene;
 check('Surroundings default to hidden in data and renderer',data.defaultVisible===false&&fs.readFileSync(path.join(root,'js/engine.js'),'utf8').includes('surroundings:false'));
 check('Banks instances remain byte-for-byte unchanged',Object.entries(initial.instances).every(([k,old])=>hash(s.instances[k].slice(0,old.length))===old.hash));
 check('Banks static geometry remains byte-for-byte unchanged',hash(s.static.slice(0,initial.static.length))===initial.static.hash);
-check('Banks window and unit schedules remain unchanged',initial.windows===JSON.stringify(s.windowAudit)&&s.stats.fullHeightWindows===5050&&s.stats.standardSideWindows===0&&s.stats.corridorWindows===0);
+check('Banks window and unit schedules remain unchanged',initial.windows===JSON.stringify(s.windowAudit)&&s.stats.fullHeightWindows===4346&&s.stats.halfHeightWindows===704&&s.stats.standardSideWindows===0&&s.stats.corridorWindows===0);
 check('No new selectable bounds were introduced',s.bounds.length===initial.bounds&&s.bounds.every(b=>b.block>0&&b.block<100));
 check('Five context blocks in two projects',c.audit.blocks.length===5&&data.projects.length===2);
 check('23 traced context wings cover 44 flat stacks',c.audit.wings.length===23&&c.audit.wings.reduce((n,w)=>n+w.units.length,0)===44);

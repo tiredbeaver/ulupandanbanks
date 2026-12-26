@@ -99,7 +99,7 @@ test('PNG annotation includes the same assigned unit number',()=>{
  mode.spot.unit=null;assert.ok(!mode.exportCaption().includes('#'));
 });
 test('Window-removal and corridor-glazing corrections are retained',()=>{
- assert.equal(model.scene.stats.fullHeightWindows,5050);assert.equal(model.scene.stats.standardSideWindows,0);assert.equal(model.scene.stats.corridorWindows,0);
+ assert.equal(model.scene.stats.fullHeightWindows,4346);assert.equal(model.scene.stats.halfHeightWindows,704);assert.equal(model.scene.stats.standardSideWindows,0);assert.equal(model.scene.stats.corridorWindows,0);
 });
 // Exercise the actual hover callback and its text / position updates without
 // requiring a GPU or fabricating a successful WebGL browser render.

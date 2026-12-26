@@ -1,0 +1,31 @@
+PASS Defaults are April at 16:00 SGT
+PASS Month slider represents all 12 months and time spans 07:00–19:00 in 5-minute steps
+PASS Reference day and year are fixed and disclosed
+PASS SGT 07:00 converts to the previous UTC day at 23:00
+PASS The default 16:00 converts to 08:00 UTC
+PASS Solar noon is solved instead of assuming 12:00 civil time
+PASS June morning sun is north-east; December morning sun is south-east
+PASS June evening sun is north-west; December evening sun is south-west
+PASS June solar noon lights north-facing normals; December lights south-facing normals
+PASS Morning light is from +X east, afternoon light from -X west
+PASS Default 16:00 bearing and elevation lie in a reasonable WNW afternoon sector
+PASS January 07:00 is below the horizon with zero direct beam
+PASS 19:00 is not artificially forced to be sunset
+PASS Low sun is warmer and weaker than midday
+PASS Sunrise light is weaker than midday
+PASS All 1,740 month/time samples are finite
+PASS All 1,740 light vectors have unit length
+PASS Azimuth and elevation stay in valid ranges
+PASS Meeus implementation agrees with independent NOAA Fourier approximation within 1.2°
+PASS Sunrise/noon/sunset are ordered in every month
+PASS Sunrise and sunset roots meet the -0.833° geometric definition
+PASS Rejects NaN time
+PASS Rejects month zero
+PASS Rejects month thirteen
+PASS Rejects invalid day
+PASS Rejects unsupported clock
+PASS Rejects invalid latitude
+PASS UTC configuration produces the same instant and solar vector
+PASS Near-equatorial overhead sun remains numerically stable
+PASS Source includes both primary-method attribution and no fetched weather dependence
+COMPLETE 30
