@@ -1,0 +1,18 @@
+{
+  "release": "Sun direction mode",
+  "input": "Ulu_Pandan_Banks_HMC.zip",
+  "numericChecks": 30,
+  "preservationChecks": 22,
+  "actualWebGLBrowserChecks": 56,
+  "coreRegressionChecks": 102,
+  "javascriptFilesSyntaxChecked": 12,
+  "localHTMLReferencesChecked": 18,
+  "fontFilesBundled": 0,
+  "browserMethod": "Actual Chromium WebGL2 / SwiftShader under Xvfb. Test DPR .70. External fonts blocked. No renderer stub.",
+  "limitations": [
+    "Representative date: 15th of each month in 2026, UTC+8, approximate 1.31 N / 103.78 E.",
+    "Colours and intensity are illustrative clear-sky values, not actual weather or heat gain.",
+    "Only enabled reconstructed geometry casts shadows.",
+    "Finite-resolution single shadow map; physical devices and other browser engines not verified."
+  ]
+}

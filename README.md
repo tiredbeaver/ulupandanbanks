@@ -1,43 +1,51 @@
-# Ulu Pandan Banks — H&MC landscaped parcel
+# Ulu Pandan Banks — Sun direction mode
 
-Complete HTML/CSS/JavaScript viewer based on the accepted **Viewpoints Simplified** edition. Extract the whole ZIP and open `Ulu_Pandan_Banks_HMC/index.html` in a desktop browser with WebGL 2 enabled. No build step or external JavaScript dependency is required. The included local-server option is:
+Complete HTML/CSS/JavaScript website based on the accepted H&MC edition. Extract the **entire ZIP** and open **`Ulu_Pandan_Banks_Sun_Direction/index.html`** in a browser with WebGL 2 enabled. Keep the directory structure intact. No build step or external JavaScript library is required.
+
+For browsers that restrict local files, run the included launcher from the extracted folder:
 
 ```sh
 python start-local-server.py
 ```
 
-Lato is requested from Google Fonts when online. Offline the viewer uses an installed Lato or a system sans-serif fallback. No font files are bundled.
+The model and solar calculations work offline. Lato is requested from Google Fonts when online; offline an installed Lato or a system sans-serif fallback is used. No font files are bundled.
 
-## Added in this edition
+## Open the new mode
 
-The formerly empty parcel **between Glades Block 53A and the canal** now has a green landscaped ground surface, perimeter planting and a small footpath around a **translucent white five-storey cuboid**, labelled **H&MC**.
+**Sun direction** is in the left sidebar **after Explore a block and before Representation**. Select **Explore sun direction** to open the floating popup.
 
-The ground uses the same `#8c9761` colour and grass material as Vista and Glades. Its footprint is clipped against the existing Glades boundary, retained-park edge, accepted canal embankment boundary and Ghim Moh Link road corridor. Neither canal-bank path is covered or moved. Twenty-eight new trees are confined to the new parcel; all earlier planting is unchanged.
+The **Month** slider runs from **Jan to Dec**, initially **April**. The **Time of day** slider runs from **7 am to 7 pm** in five-minute steps, initially **4 pm**. Each selection represents the **15th of that month in 2026**, in **Singapore time (UTC+8)**. Sunrise, sunset, sun bearing and elevation are displayed alongside a north-up bearing indicator and a daily elevation profile.
 
-The mass is an **illustrative placeholder, not an approved building design**. The model footprint is 62 × 17 metres and its height is 16.2 metres, using the existing 4.2-metre first storey and 3.0-metre subsequent storeys. Its ground level matches the residential datum. Fine white outlines indicate the cuboid edges and five-storey division, without adding windows, apartment units or internal layouts.
+Changing either slider updates the actual directional light, façade shading, cast shadows, light colour and scene brightness. Low sun is weaker and warmer; below-horizon selections show diffuse twilight without a direct beam. The calendar and longitude correction are calculated, so neither solar noon nor sunset is forced to a fixed clock hour.
 
-White faces use actual alpha blending at 28% opacity per face. Both near and far faces are drawn back-to-front, with depth testing enabled and depth writes disabled for the translucent pass. Opaque model elements retain their original rendering. The conceptual volume does not cast an opaque building shadow.
+**Minimise/expand** is at the popup's top-right. Minimising does not stop the study, move the camera or reset the sliders. The model remains orbitable while the popup is expanded. **Exit sun mode** restores the previous studio light. Global Reset exits the mode as well.
 
-## Show the addition
+## Unit perspectives and neighbouring projects
 
-Enable **Neighbouring projects → Show surrounding projects**, then orbit towards Glades 53A at the eastern end. **Fit all projects** is still available. The new parcel and H&MC are hidden initially with the other contextual projects; they are not independently selectable residential units. The H&MC label participates in the normal label switch and PNG export.
+Sun direction can run alongside **Unit Perspective Mode**. Changing the sunlight does not move the fixed unit eye, viewing direction or lens. Either mode can be exited independently. On mobile layouts, the popup collapses while selecting a façade; reopening it in a unit view minimises the unit HUD to leave room for the solar controls.
 
-The sidebar still contains exactly **four** Viewpoint presets: Canal frontage, Aerial oblique, Street / rear and Plan · north up. No extra preset was reintroduced. Neighbouring projects remains above Viewpoints.
+Neighbours remain hidden initially. Enable **Neighbouring projects → Show surrounding projects** to include Vista, Glades, the retained park, Dover MRT and other modelled context in the sun study. The popup warns when hidden neighbours, isolation, a height cut or disabled planting omit possible shadow casters. The translucent H&MC concept mass retains its existing transparency and does not cast an opaque building shadow.
 
-## Preserved
+**Save image** includes the selected month/date, SGT time and solar bearing/elevation in the PNG. Existing unit-view annotations are retained too.
 
-All existing instance records and static geometry, after excluding the newly added layer 410, are byte-for-byte unchanged from the supplied edition. This includes residential blocks, facade/window schedules, all three carparks, corrected canal water/paths, ground clearances, accepted five-metre setbacks, the continuous road spine, reduced 57C drop-off, sky bridges, Dover station/connector, viaduct, tracks, train and previous landscaping.
+## Scope and assumptions
 
-The HTML, CSS, Banks-model generator, frontage/roads generator, picker and Unit Perspective scripts are unchanged. Unit-number tooltips, mobile advisory, minimisable HUD, the four presets, olive logo and default-hidden context remain intact. The renderer now has a separate translucent-face pass; source-panel notes describe the new placeholder.
+The solar geometry uses NOAA/Meeus equations at approximate estate coordinates **1.31° N, 103.78° E**, with the model's existing north-up orientation. The 15th is a representative day, **not a monthly average**.
 
-## Editable files
+Light colour, ambient illumination and attenuation are an **illustrative clear-sky treatment**, not measured weather, irradiance, indoor daylight or heat gain. Shadows are limited by the reconstructed geometry, active layers and the finite-resolution shadow map. This is not a surveyed or engineered sunlight assessment. Detailed assumptions, sources and editable files are in **`source/sun-direction-notes.md`** and **Source material → Fidelity**.
 
-`source/hmc-layout.json` records the parcel, cuboid, paths and trees. The same data is stored under `hmc` in `source/surroundings-data.json` and its offline browser copy `js/surroundings-data.js`. `source/build-hmc.py` regenerates those shapes using the accepted existing boundaries; its authoring dependencies are numpy and shapely, neither of which is needed by the website. The H&MC renderer is the `addHmc()` function in `js/surroundings.js`. Material 10 in `js/engine.js` is reserved for its translucent faces.
+## Preserved from the accepted model
 
-## Validation
+All instance positions, dimensions, colours/material metadata and static geometry remain identical to the input H&MC package. No canal, road, building, carpark, tree, sky bridge, station or H&MC footprint has moved. The corrected ground meshes and five-metre setbacks remain. Unit picking and hover numbering are unchanged.
 
-**32 runtime/geometry-preservation checks**, **23 actual Chromium/WebGL browser checks**, and **102 existing core regression checks** passed. Checks include unchanged original geometry, canal/road clearance, five-storey height, real framebuffer alpha blending, non-interactivity, context visibility, label/export behaviour, unit 315 picking and HUD controls.
+The sidebar retains **only four Viewpoint presets** and keeps **Neighbouring projects above Viewpoints**. The olive logo, Lato font request, mobile unit advisory, streamlined/minimisable unit HUD, labels and optional context remain.
 
-Current reports use the `source/hmc-*` prefix. Screenshots in `source/hmc-screenshots/` are actual renders, not image-generated approximations. `preview.png` shows the addition obliquely; `preview-plan.png` shows its relationship to 53A, the canal and Ghim Moh Link.
+## Validation and previews
 
-Browser testing used Chromium with SwiftShader under Xvfb and reduced pixel density. Physical devices, other browser engines and live font delivery were not independently tested. Earlier reports/previews are historical, not claims about tests rerun for this release.
+Validation passed: **30 solar numeric checks, 22 geometry/preservation checks, 56 actual Chromium/WebGL browser checks and 102 existing core regression checks**.
+
+Current-release reports and screenshots use the **`source/sun-*`** prefix. The tests include numerical solar checks against an independent NOAA approximation, unchanged model geometry, real WebGL shadow pixels, seasonal/time slider changes, popup state, Unit Perspective interoperability, PNG export and emulated touch layout. External font loading is blocked in browser tests for deterministic offline results.
+
+`preview.png` shows the new panel with April afternoon light. `preview-evening.png` shows the same camera under lower, warmer evening sunlight. These are actual browser renders, not image-generated scenes.
+
+Historical reports/previews remain in the package for provenance and do not imply that every old browser suite was rerun. Physical devices, Safari/Firefox and live font delivery have not been independently tested.

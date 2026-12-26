@@ -1,0 +1,93 @@
+{
+  "passed": 22,
+  "tests": [
+    {
+      "test": "Every box instance is numerically identical",
+      "pass": true
+    },
+    {
+      "test": "Every cylinder instance is numerically identical",
+      "pass": true
+    },
+    {
+      "test": "Every sphere instance is numerically identical",
+      "pass": true
+    },
+    {
+      "test": "All static triangles are identical",
+      "pass": true
+    },
+    {
+      "test": "Labels and their positions are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Window audit and unit mapping are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Building selection bounds are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Connected gardens and smaller 57C drop-off are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Context audit, H&MC, station, road spine and topography are unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/data.js is byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/model.js is byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/frontage.js is byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/surroundings-data.js is byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/surroundings.js is byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/picking.js is byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/unit-perspective.js is byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "source/model-data.json is byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "source/surroundings-data.json is byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "assets/branding/logo-olive.svg is byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "Existing renderer geometry construction functions are unchanged",
+      "pass": true
+    },
+    {
+      "test": "New shaders retain real alpha material and transparent depth handling",
+      "pass": true
+    },
+    {
+      "test": "Viewpoint count is still four",
+      "pass": true
+    }
+  ]
+}

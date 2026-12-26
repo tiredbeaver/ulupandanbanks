@@ -1,0 +1,128 @@
+{
+  "passed": 30,
+  "tests": [
+    {
+      "test": "Defaults are April at 16:00 SGT",
+      "pass": true
+    },
+    {
+      "test": "Month slider represents all 12 months and time spans 07:00–19:00 in 5-minute steps",
+      "pass": true
+    },
+    {
+      "test": "Reference day and year are fixed and disclosed",
+      "pass": true
+    },
+    {
+      "test": "SGT 07:00 converts to the previous UTC day at 23:00",
+      "pass": true
+    },
+    {
+      "test": "The default 16:00 converts to 08:00 UTC",
+      "pass": true
+    },
+    {
+      "test": "Solar noon is solved instead of assuming 12:00 civil time",
+      "pass": true
+    },
+    {
+      "test": "June morning sun is north-east; December morning sun is south-east",
+      "pass": true
+    },
+    {
+      "test": "June evening sun is north-west; December evening sun is south-west",
+      "pass": true
+    },
+    {
+      "test": "June solar noon lights north-facing normals; December lights south-facing normals",
+      "pass": true
+    },
+    {
+      "test": "Morning light is from +X east, afternoon light from -X west",
+      "pass": true
+    },
+    {
+      "test": "Default 16:00 bearing and elevation lie in a reasonable WNW afternoon sector",
+      "pass": true
+    },
+    {
+      "test": "January 07:00 is below the horizon with zero direct beam",
+      "pass": true
+    },
+    {
+      "test": "19:00 is not artificially forced to be sunset",
+      "pass": true
+    },
+    {
+      "test": "Low sun is warmer and weaker than midday",
+      "pass": true
+    },
+    {
+      "test": "Sunrise light is weaker than midday",
+      "pass": true
+    },
+    {
+      "test": "All 1,740 month/time samples are finite",
+      "pass": true
+    },
+    {
+      "test": "All 1,740 light vectors have unit length",
+      "pass": true
+    },
+    {
+      "test": "Azimuth and elevation stay in valid ranges",
+      "pass": true
+    },
+    {
+      "test": "Meeus implementation agrees with independent NOAA Fourier approximation within 1.2°",
+      "pass": true,
+      "maximumSeparationDegrees": 0.3291811230950494
+    },
+    {
+      "test": "Sunrise/noon/sunset are ordered in every month",
+      "pass": true
+    },
+    {
+      "test": "Sunrise and sunset roots meet the -0.833° geometric definition",
+      "pass": true,
+      "maximumRootError": 1.2108031244295603e-9
+    },
+    {
+      "test": "Rejects NaN time",
+      "pass": true
+    },
+    {
+      "test": "Rejects month zero",
+      "pass": true
+    },
+    {
+      "test": "Rejects month thirteen",
+      "pass": true
+    },
+    {
+      "test": "Rejects invalid day",
+      "pass": true
+    },
+    {
+      "test": "Rejects unsupported clock",
+      "pass": true
+    },
+    {
+      "test": "Rejects invalid latitude",
+      "pass": true
+    },
+    {
+      "test": "UTC configuration produces the same instant and solar vector",
+      "pass": true
+    },
+    {
+      "test": "Near-equatorial overhead sun remains numerically stable",
+      "pass": true
+    },
+    {
+      "test": "Source includes both primary-method attribution and no fetched weather dependence",
+      "pass": true
+    }
+  ],
+  "method": "Offline NOAA/Meeus solar geometry checked against independent NOAA Fourier approximation and physical/sign invariants."
+}

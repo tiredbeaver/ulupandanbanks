@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),path=require('path'),crypto=require('crypto');
+const root=path.resolve(__dirname,'..'),old=process.argv[2];if(!old)throw Error('Supply extracted previous HMC website path.');
+function build(r){const c={window:{},console,performance};vm.createContext(c);for(const f of ['data','engine','frontage','model','surroundings-data','surroundings','picking','unit-perspective'])vm.runInContext(fs.readFileSync(path.join(r,'js',f+'.js'),'utf8'),c);const U=c.window.UPB,m=U.buildModel();U.addSurroundings(m,c.window.UPB_SURROUNDINGS);return {m,U};}
+const a=build(old),b=build(root),tests=[];
+const hash=x=>crypto.createHash('sha256').update(Buffer.from(new Float64Array(x).buffer)).digest('hex');
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const check=(test,pass)=>{tests.push({test,pass:!!pass});console.log((pass?'PASS ':'FAIL ')+test);if(!pass)throw Error(test);};
+for(const type of Object.keys(a.m.scene.instances))check('Every '+type+' instance is numerically identical',hash(a.m.scene.instances[type])===hash(b.m.scene.instances[type]));
+check('All static triangles are identical',hash(a.m.scene.static)===hash(b.m.scene.static));
+check('Labels and their positions are unchanged',same(a.m.scene.labels,b.m.scene.labels));
+check('Window audit and unit mapping are unchanged',same(a.m.scene.windowAudit,b.m.scene.windowAudit)&&same(a.m.scene.unitByInstance,b.m.scene.unitByInstance));
+check('Building selection bounds are unchanged',same(a.m.scene.bounds,b.m.scene.bounds));
+check('Connected gardens and smaller 57C drop-off are unchanged',same(a.m.scene.skyGardenAudit,b.m.scene.skyGardenAudit)&&same(a.m.scene.dropoff57cAudit,b.m.scene.dropoff57cAudit));
+check('Context audit, H&MC, station, road spine and topography are unchanged',same(a.m.context.audit,b.m.context.audit));
+for(const file of ['js/data.js','js/model.js','js/frontage.js','js/surroundings-data.js','js/surroundings.js','js/picking.js','js/unit-perspective.js','source/model-data.json','source/surroundings-data.json','assets/branding/logo-olive.svg'])check(file+' is byte-for-byte unchanged',fs.readFileSync(path.join(root,file)).equals(fs.readFileSync(path.join(old,file))));
+check('Existing renderer geometry construction functions are unchanged',['instance(type','box(p,s','orientedBox(p','cylinder(p','sphere(p','triangle(p','polygon(poly','strip(points'].every(x=>{const p=fs.readFileSync(path.join(old,'js/engine.js'),'utf8'),q=fs.readFileSync(path.join(root,'js/engine.js'),'utf8');const line=s=>s.split('\n').find(l=>l.includes(x));return line(p)===line(q);}));
+check('New shaders retain real alpha material and transparent depth handling',fs.readFileSync(path.join(root,'js/engine.js'),'utf8').includes('gl.depthMask(false)')&&b.m.scene.static.some((v,i)=>i%45===11&&v===10));
+check('Viewpoint count is still four',(fs.readFileSync(path.join(root,'index.html'),'utf8').match(/class="preset(?: active)?"/g)||[]).length===4);
+fs.writeFileSync(path.join(root,'source/sun-preservation-tests.json'),JSON.stringify({passed:tests.length,tests},null,2));console.log('COMPLETE',tests.length);

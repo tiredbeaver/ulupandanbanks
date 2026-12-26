@@ -1,0 +1,57 @@
+PASS Real WebGL2 viewer starts
+PASS Sun section is between block inspection and Representation
+PASS Only four Viewpoint presets remain
+PASS Neighbouring projects stays above Viewpoints
+PASS Initial state uses original lighting and hidden surroundings
+PASS Entering the mode opens a non-modal popup
+PASS April and 4 pm are the defaults
+PASS Slider labels and Singapore date are visible
+PASS Focus lands on the month slider
+PASS Entering sun mode does not change the camera or enable neighbours
+PASS Live directional light and fitted shadow matrix are active
+PASS Default sun is west/north of the model, not camera-relative
+PASS Solar lighting changes actual framebuffer pixels
+PASS Hidden-neighbour shadow limitation is shown
+PASS Minimising hides sliders but leaves exit and restore available
+PASS Minimising keeps sun, shadows and camera unchanged
+PASS Restoring preserves selected sliders
+PASS Keyboard changes time by five minutes without orbiting
+PASS Seasonal inputs reverse the north/south sun component
+PASS Changing month recomputes the shadow projection
+PASS Morning and afternoon illuminate opposite east/west facades
+PASS Before sunrise has no direct beam
+PASS Sunrise and midday produce different real pixels
+PASS Evening light is warm and attenuated
+PASS Reset within popup restores April at 4 pm
+PASS Exit restores the exact original light and camera
+PASS Exit restores the same studio framebuffer
+PASS Actual GPU shadow darkens the correct side of a test building
+PASS Moving the sun releases that point from shadow
+PASS Shadow fixture has no WebGL error
+PASS Neighbouring-project shadows follow the existing toggle
+PASS H&MC retains its genuinely translucent draw pass
+PASS Removed infrastructure labels remain absent
+PASS PNG export filename includes the selected sun date/time
+PASS Solar PNG export creates a nonempty image
+PASS Original facade picking still finds unit #315
+PASS Unit hover tooltip is retained during the sun study
+PASS Unit Perspective opens under solar lighting
+PASS Changing sunlight keeps the unit eye, bearing and lens fixed
+PASS Unit HUD minimises independently of sun controls
+PASS Exiting Unit Perspective retains the new sun selection
+PASS Exiting sun mode retains the current unit camera
+PASS Exiting a unit after sun exit does not resurrect solar lighting
+PASS Escape from the popup exits sun mode and restores focus
+PASS Global Reset exits solar mode and returns to hidden-context default
+PASS Window fixes, logo and Lato remain
+PASS Desktop WebGL reports no pending errors
+PASS Real WebGL2 viewer starts
+PASS Mobile entry closes sidebar and opens the sun popup
+PASS Popup fits the mobile viewport without page overflow
+PASS Touch changes the time slider
+PASS Mobile minimisation keeps the study active
+PASS Existing mobile Unit Perspective advisory is retained
+PASS Sun lighting remains active during mobile unit picking
+PASS Mobile WebGL reports no pending errors
+PASS No JavaScript errors or missing local files
+COMPLETE 56 real-browser checks

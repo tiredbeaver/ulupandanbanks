@@ -1,0 +1,42 @@
+[
+  {
+    "test": "Visible occluder is hit before the residential façade",
+    "pass": true
+  },
+  {
+    "test": "Hidden planting no longer occludes",
+    "pass": true
+  },
+  {
+    "test": "Picking respects block isolation",
+    "pass": true
+  },
+  {
+    "test": "Picking respects the height cut",
+    "pass": true
+  },
+  {
+    "test": "Height clipping does not invent a pickable cut cap",
+    "pass": true
+  },
+  {
+    "test": "Ray misses are not treated as façade hits",
+    "pass": true
+  },
+  {
+    "test": "Ray parallel to a box face remains finite",
+    "pass": true
+  },
+  {
+    "test": "Rotated façade normal and intersection use the actual oriented box",
+    "pass": true
+  },
+  {
+    "test": "Concave-wing shell triangles are picked by triangle, not bounding box",
+    "pass": true
+  },
+  {
+    "test": "Curved roof plant uses the renderer tessellation and is categorised as roof",
+    "pass": true
+  }
+]

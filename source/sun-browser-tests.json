@@ -1,0 +1,259 @@
+{
+  "method": "Actual Chromium WebGL2 / SwiftShader under Xvfb. Test DPR .70. External fonts blocked. No renderer stub.",
+  "tests": [
+    {
+      "test": "Real WebGL2 viewer starts",
+      "pass": true
+    },
+    {
+      "test": "Sun section is between block inspection and Representation",
+      "pass": true
+    },
+    {
+      "test": "Only four Viewpoint presets remain",
+      "pass": true
+    },
+    {
+      "test": "Neighbouring projects stays above Viewpoints",
+      "pass": true
+    },
+    {
+      "test": "Initial state uses original lighting and hidden surroundings",
+      "pass": true
+    },
+    {
+      "test": "Entering the mode opens a non-modal popup",
+      "pass": true
+    },
+    {
+      "test": "April and 4 pm are the defaults",
+      "pass": true
+    },
+    {
+      "test": "Slider labels and Singapore date are visible",
+      "pass": true
+    },
+    {
+      "test": "Focus lands on the month slider",
+      "pass": true
+    },
+    {
+      "test": "Entering sun mode does not change the camera or enable neighbours",
+      "pass": true
+    },
+    {
+      "test": "Live directional light and fitted shadow matrix are active",
+      "pass": true
+    },
+    {
+      "test": "Default sun is west/north of the model, not camera-relative",
+      "pass": true
+    },
+    {
+      "test": "Solar lighting changes actual framebuffer pixels",
+      "pass": true
+    },
+    {
+      "test": "Hidden-neighbour shadow limitation is shown",
+      "pass": true
+    },
+    {
+      "test": "Minimising hides sliders but leaves exit and restore available",
+      "pass": true
+    },
+    {
+      "test": "Minimising keeps sun, shadows and camera unchanged",
+      "pass": true
+    },
+    {
+      "test": "Restoring preserves selected sliders",
+      "pass": true
+    },
+    {
+      "test": "Keyboard changes time by five minutes without orbiting",
+      "pass": true
+    },
+    {
+      "test": "Seasonal inputs reverse the north/south sun component",
+      "pass": true
+    },
+    {
+      "test": "Changing month recomputes the shadow projection",
+      "pass": true
+    },
+    {
+      "test": "Morning and afternoon illuminate opposite east/west facades",
+      "pass": true
+    },
+    {
+      "test": "Before sunrise has no direct beam",
+      "pass": true
+    },
+    {
+      "test": "Sunrise and midday produce different real pixels",
+      "pass": true
+    },
+    {
+      "test": "Evening light is warm and attenuated",
+      "pass": true
+    },
+    {
+      "test": "Reset within popup restores April at 4 pm",
+      "pass": true
+    },
+    {
+      "test": "Exit restores the exact original light and camera",
+      "pass": true
+    },
+    {
+      "test": "Exit restores the same studio framebuffer",
+      "pass": true
+    },
+    {
+      "test": "Actual GPU shadow darkens the correct side of a test building",
+      "pass": true,
+      "pixels": {
+        "shaded": [
+          66,
+          70,
+          75,
+          255
+        ],
+        "unshaded": [
+          177,
+          178,
+          174,
+          255
+        ],
+        "opposite": [
+          183,
+          184,
+          180,
+          255
+        ],
+        "point": [
+          -8.3072778063518,
+          0.01,
+          1.7885799612850286
+        ],
+        "error": 0
+      }
+    },
+    {
+      "test": "Moving the sun releases that point from shadow",
+      "pass": true
+    },
+    {
+      "test": "Shadow fixture has no WebGL error",
+      "pass": true
+    },
+    {
+      "test": "Neighbouring-project shadows follow the existing toggle",
+      "pass": true
+    },
+    {
+      "test": "H&MC retains its genuinely translucent draw pass",
+      "pass": true
+    },
+    {
+      "test": "Removed infrastructure labels remain absent",
+      "pass": true
+    },
+    {
+      "test": "PNG export filename includes the selected sun date/time",
+      "pass": true
+    },
+    {
+      "test": "Solar PNG export creates a nonempty image",
+      "pass": true
+    },
+    {
+      "test": "Original facade picking still finds unit #315",
+      "pass": true
+    },
+    {
+      "test": "Unit hover tooltip is retained during the sun study",
+      "pass": true
+    },
+    {
+      "test": "Unit Perspective opens under solar lighting",
+      "pass": true
+    },
+    {
+      "test": "Changing sunlight keeps the unit eye, bearing and lens fixed",
+      "pass": true
+    },
+    {
+      "test": "Unit HUD minimises independently of sun controls",
+      "pass": true
+    },
+    {
+      "test": "Exiting Unit Perspective retains the new sun selection",
+      "pass": true
+    },
+    {
+      "test": "Exiting sun mode retains the current unit camera",
+      "pass": true
+    },
+    {
+      "test": "Exiting a unit after sun exit does not resurrect solar lighting",
+      "pass": true
+    },
+    {
+      "test": "Escape from the popup exits sun mode and restores focus",
+      "pass": true
+    },
+    {
+      "test": "Global Reset exits solar mode and returns to hidden-context default",
+      "pass": true
+    },
+    {
+      "test": "Window fixes, logo and Lato remain",
+      "pass": true
+    },
+    {
+      "test": "Desktop WebGL reports no pending errors",
+      "pass": true
+    },
+    {
+      "test": "Real WebGL2 viewer starts",
+      "pass": true
+    },
+    {
+      "test": "Mobile entry closes sidebar and opens the sun popup",
+      "pass": true
+    },
+    {
+      "test": "Popup fits the mobile viewport without page overflow",
+      "pass": true
+    },
+    {
+      "test": "Touch changes the time slider",
+      "pass": true
+    },
+    {
+      "test": "Mobile minimisation keeps the study active",
+      "pass": true
+    },
+    {
+      "test": "Existing mobile Unit Perspective advisory is retained",
+      "pass": true
+    },
+    {
+      "test": "Sun lighting remains active during mobile unit picking",
+      "pass": true
+    },
+    {
+      "test": "Mobile WebGL reports no pending errors",
+      "pass": true
+    },
+    {
+      "test": "No JavaScript errors or missing local files",
+      "pass": true,
+      "errors": [],
+      "missing": []
+    }
+  ],
+  "errors": [],
+  "missingFiles": []
+}

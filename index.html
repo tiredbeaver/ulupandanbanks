@@ -37,6 +37,11 @@
    </section>
    <section class="control-section block-section"><div class="section-heading"><h2>Explore a block</h2><span class="micro">CLICK TO FOCUS</span></div><div id="blockList" class="block-list"></div><label class="toggle-row isolate-row"><input type="checkbox" id="isolate" disabled><span class="switch"></span><span>Isolate selected block</span></label></section>
    <section id="blockDetail" class="control-section detail-section" hidden></section>
+   <section class="control-section sun-section" aria-labelledby="sunSectionTitle">
+    <div class="section-heading"><h2 id="sunSectionTitle">Sun direction</h2><span class="micro">7 AM – 7 PM</span></div>
+    <button id="sunModeButton" class="sun-mode-button" type="button" aria-pressed="false" aria-controls="sunHUD" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="sunButtonText">Explore sun direction</span></button>
+    <p id="sunModeStatus" class="sun-mode-status" role="status">Study seasonal light and façade shadows.</p>
+   </section>
    <section class="control-section"><div class="section-heading"><h2>Representation</h2></div><div class="modes" role="group" aria-label="Render style"><button data-mode="0" class="active">Model</button><button data-mode="1">Clay</button><button data-mode="2">Anatomy</button><button data-mode="3">Height</button></div><div id="anatomyLegend" class="anatomy-legend" hidden><span><i class="core"></i>Lift / stair cores</span><span><i class="yard"></i>Service-yard bays</span><span><i class="terrace"></i>Sky terraces</span><span><i class="window"></i>Glazing</span><p>Exterior reconstruction. Shaft allocation and hidden service details are inferred.</p></div>
     <div class="layer-options"><label class="toggle-row"><input type="checkbox" id="labels" checked><span class="switch"></span><span>Block labels</span></label><label class="toggle-row"><input type="checkbox" id="stacks"><span class="switch"></span><span>Paired-stack labels</span></label><label class="toggle-row"><input type="checkbox" id="trees" checked><span class="switch"></span><span>Landscape planting</span></label><label class="toggle-row"><input type="checkbox" id="amenities" checked><span class="switch"></span><span>Amenities & car park</span></label><label class="toggle-row"><input type="checkbox" id="planOverlay"><span class="switch"></span><span>Registered source plan</span></label></div>
     <div class="slice-control"><div><label for="slice">Height cut</label><output id="sliceValue">Full model</output></div><input id="slice" type="range" min="2" max="45" value="45" step="1" aria-label="Cut model at storey level"><div class="slider-ends"><span>Level 2</span><span>Level 44 + roof</span></div><p>Exterior section only; no apartment interiors.</p></div>
@@ -67,6 +72,34 @@
     <button id="unitExit" class="button primary unit-exit">← Return to estate</button>
     <p id="unitHUDNote" class="unit-view-note">*Approximate heights; camera 0.6 m outside the clicked face. Full estate shown. Surroundings beyond this model are not reconstructed.</p>
    </section>
+   <section id="sunHUD" class="sun-hud" role="dialog" aria-modal="false" aria-labelledby="sunHUDTitle" aria-describedby="sunAssumptions" hidden>
+    <button id="sunHUDToggle" class="sun-hud-toggle" type="button" aria-label="Minimise sun direction controls" title="Minimise sun controls" aria-controls="sunHUDDetails" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="sunHUDToggleIcon" d="M4 10h12"/></svg></button>
+    <header class="sun-hud-heading"><span class="eyebrow">SUNLIGHT · SINGAPORE</span><h2 id="sunHUDTitle">Sun direction</h2><strong id="sunCompactValue" hidden>Apr · 4:00 pm</strong></header>
+    <div id="sunHUDDetails">
+     <p id="sunDate" class="sun-date">15 Apr 2026 · Singapore time (UTC+8)</p>
+     <div class="sun-slider-group">
+      <div class="sun-slider-heading"><label for="sunMonth">Month</label><output id="sunMonthValue" for="sunMonth">April</output></div>
+      <input id="sunMonth" type="range" min="1" max="12" step="1" value="4" aria-valuetext="April">
+      <div class="sun-month-ticks" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+     </div>
+     <div class="sun-slider-group">
+      <div class="sun-slider-heading"><label for="sunTime">Time of day</label><output id="sunTimeValue" for="sunTime">4:00 pm</output></div>
+      <input id="sunTime" type="range" min="420" max="1140" step="5" value="960" aria-valuetext="4:00 pm Singapore time">
+      <div class="sun-time-ticks" aria-hidden="true"><span>7 am</span><span>10 am</span><span>1 pm</span><span>4 pm</span><span>7 pm</span></div>
+     </div>
+     <div class="sun-geometry">
+      <svg id="sunCompass" class="sun-compass" viewBox="0 0 76 76" role="img" aria-label="Sun bearing from model north"><circle cx="38" cy="38" r="25"/><path d="M38 13v50M13 38h50" class="sun-compass-cross"/><text x="38" y="8" text-anchor="middle">N</text><text x="70" y="41" text-anchor="middle">E</text><text x="38" y="73" text-anchor="middle">S</text><text x="6" y="41" text-anchor="middle">W</text><line id="sunCompassLine" x1="38" y1="38" x2="15" y2="38"/><circle id="sunCompassDot" cx="15" cy="38" r="4"/></svg>
+      <div class="sun-measures"><div><span>Sun bearing</span><strong id="sunBearing">—</strong></div><div><span>Elevation</span><strong id="sunAltitude">—</strong></div><p id="sunPhase">Daylight</p></div>
+     </div>
+     <div class="sun-day-profile"><span>Sun height through the day</span><svg viewBox="0 0 300 62" aria-hidden="true"><path d="M8 53H292" class="sun-profile-base"/><path id="sunDayCurve" class="sun-day-curve" d="M8 53H292"/><line id="sunDayCursor" x1="221" x2="221" y1="30" y2="53"/><circle id="sunDayDot" cx="221" cy="30" r="3.8"/></svg></div>
+     <div class="sun-day-events"><span>Sunrise <strong id="sunRise">—</strong></span><span>Sunset <strong id="sunSet">—</strong></span></div>
+     <p id="sunHorizonNote" class="sun-horizon-note"></p>
+     <p id="sunContextNote" class="sun-context-note"></p>
+     <p id="sunAssumptions" class="sun-assumptions">Uses the 15th of each month. Clear-sky illustration; not a weather or indoor heat-gain prediction.</p>
+     <button id="sunDefaults" class="text-button sun-reset" type="button">Reset to April · 4 pm</button>
+    </div>
+    <button id="sunExit" class="button primary sun-exit" type="button">Exit sun mode</button>
+   </section>
    <div class="view-toolbar"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><div class="separator"></div><button id="fullscreen" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button></div>
    <div class="compass" aria-label="North direction"><svg id="compassNeedle" viewBox="0 0 60 60"><path d="M30 9 37 39 30 34 23 39Z" fill="#294c40"/><path d="m30 9 7 30-7-5Z" fill="#8a9b85"/></svg><span>N</span></div>
    <div class="canvas-footer"><div class="navigation-hint"><span>Drag <b>orbit</b></span><i></i><span>Right-drag <b>pan</b></span><i></i><span>Scroll <b>zoom</b></span></div><span class="datum-note">Source-based study · not an as-built survey</span></div>
@@ -88,6 +121,6 @@
   <button id="unitMobileNoticeOkay" class="button primary" autofocus>OK</button>
  </dialog>
  <div id="toast" class="toast" role="status"></div>
- <script src="js/data.js"></script><script src="js/plan-texture.js"></script><script src="js/engine.js"></script><script src="js/frontage.js"></script><script src="js/model.js"></script><script src="js/surroundings-data.js"></script><script src="js/surroundings.js"></script><script src="js/picking.js"></script><script src="js/unit-perspective.js"></script><script src="js/app.js"></script>
+ <script src="js/data.js"></script><script src="js/plan-texture.js"></script><script src="js/engine.js"></script><script src="js/frontage.js"></script><script src="js/model.js"></script><script src="js/surroundings-data.js"></script><script src="js/surroundings.js"></script><script src="js/picking.js"></script><script src="js/unit-perspective.js"></script><script src="js/solar.js"></script><script src="js/sun-mode.js"></script><script src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,25 @@
+PASS Seven blocks, 31 pairs and 62 unique flat stacks
+PASS Every paired wing has explicit opening data
+PASS W1 group counts follow the 4-room / 3-room reference templates
+PASS Block 58C has 38 W1 groups in its complete typical-floor layout
+PASS All listed reference floors are explicit
+PASS No W1 opening faces a common corridor
+PASS No side openings are rendered
+PASS W1 openings retain the source approximate 0.30m parapet
+PASS Opening IDs are unique
+PASS Every opening belongs to a unit in its paired wing
+PASS Normals and tangents are orthonormal and all dimensions positive
+PASS Opening centres lie on the existing regularised shell within 5cm
+PASS All generated geometry values are finite
+PASS Every generated glazing instance is linked to a scheduled opening
+PASS No residential glazing appears on the sky-terrace levels
+PASS Per-block first-residential and roof schedules are respected
+PASS Every directly referenced 58C floor contains 38 W1 openings
+PASS Every directly referenced 58C floor retains 0 standard gable openings
+PASS Inferred repeats are not presented as fully surveyed openings
+PASS Model audit contains 5,050 W1 and 0 standard side openings
+PASS All corridor-facing glazing has been removed
+{
+  "passed": 21,
+  "totalGlazing": 5050
+}

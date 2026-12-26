@@ -70,11 +70,18 @@ window.UPB = window.UPB || {};
  const FS=`#version 300 es
  precision highp float;in vec3 vWorld,vNorm,vCol;in vec2 vUV;flat in vec4 vMeta;in vec4 vShadow;out vec4 outColor;
  uniform sampler2D uShadow,uPlanTex,uLabels;uniform vec3 uEye,uSun;uniform int uMode,uSelected;uniform bool uShadows;uniform float uExposure,uFogOffset;
+ uniform bool uSolar;uniform vec3 uSunColor,uSkyColor,uBackground;uniform float uDirect,uAmbient,uShadowBias,uShadowTexel;
  ${filters}
  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
- float shadow(vec3 n){if(!uShadows)return 1.;vec3 s=vShadow.xyz/vShadow.w*.5+.5;if(any(lessThan(s,vec3(0.)))||any(greaterThan(s,vec3(1.))))return 1.;float sum=0.,bias=max(.00024,.00075*(1.-dot(n,uSun)));for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){float d=texture(uShadow,s.xy+vec2(float(x),float(y))/2048.).r;sum+=(s.z-bias<d)?1.:0.;}return .36+.64*sum/9.;}
+ float shadow(vec3 n){
+  if(!uShadows)return 1.;vec3 s=vShadow.xyz/vShadow.w*.5+.5;
+  if(any(lessThan(s,vec3(0.)))||any(greaterThan(s,vec3(1.))))return 1.;
+  float sum=0.,bias=uSolar?max(uShadowBias*.33,uShadowBias*(1.-max(dot(n,uSun),0.))):max(.00024,.00075*(1.-dot(n,uSun)));
+  for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){float d=texture(uShadow,s.xy+vec2(float(x),float(y))*uShadowTexel).r;sum+=(s.z-bias<d)?1.:0.;}
+  return uSolar?sum/9.:.36+.64*sum/9.;
+ }
  void main(){if(hidden())discard;vec3 c=vCol,n=normalize(vNorm);int material=int(vMeta.x+.5),cat=int(vMeta.y+.5),bl=int(vMeta.z+.5);
- if(material==1){vec2 uv=vUV;float mull=step(.962,fract(uv.x*3.0));float crossbar=step(abs(uv.y-.37),.018);float frame=max(max(step(uv.x,.018),step(.982,uv.x)),max(step(uv.y,.025),step(.975,uv.y)));float lines=max(frame,max(mull,crossbar));c=mix(c*mix(.72,1.18,uv.y),vec3(.55,.56,.52),lines*.8);c+=vec3(.03,.04,.05)*pow(max(0.,dot(reflect(-uSun,n),normalize(uEye-vWorld))),12.);}
+ if(material==1){vec2 uv=vUV;float mull=step(.962,fract(uv.x*3.0));float crossbar=step(abs(uv.y-.37),.018);float frame=max(max(step(uv.x,.018),step(.982,uv.x)),max(step(uv.y,.025),step(.975,uv.y)));float lines=max(frame,max(mull,crossbar));c=mix(c*mix(.72,1.18,uv.y),vec3(.55,.56,.52),lines*.8);c+=vec3(.03,.04,.05)*pow(max(0.,dot(reflect(-uSun,n),normalize(uEye-vWorld))),12.)*(uSolar?uDirect:1.);}
  else if(material==2){float slat=step(.42,fract(vUV.y*8.));float vert=step(.955,fract(vUV.x*4.));c=mix(c*.38,vec3(.65,.65,.59),max(slat,vert));}
  else if(material==3){c*=.94+.09*hash(floor(vWorld.xz*5.));}
  else if(material==4){float grain=hash(floor(vWorld.xz*3.));c*=.89+.18*grain;c+=.015*sin(vWorld.x*.65)*cos(vWorld.z*.72);}
@@ -96,10 +103,20 @@ window.UPB = window.UPB || {};
  if(uMode==2&&cat==14)c=vec3(.39,.57,.42);
  if(uMode==2&&bl>0&&bl<100){c=vec3(.70,.71,.68);if(cat==4)c=vec3(.40,.38,.65);if(cat==5)c=vec3(.84,.52,.27);if(cat==6)c=vec3(.39,.57,.42);if(cat==2)c=vec3(.27,.44,.55);}
  if(uMode==3&&bl>0&&bl<100){float h=clamp(vWorld.y/136.,0.,1.);c=mix(vec3(.64,.72,.56),vec3(.32,.43,.56),h);if(material==1)c*=.69;}
- float sh=shadow(n);float diffuse=max(dot(n,uSun),0.);float sky=.5+.5*n.y;float fill=max(dot(n,normalize(vec3(-.6,.4,.8))),0.);vec3 lit=c*(.42+.25*sky+.48*diffuse*sh+.10*fill);lit*=mix(.89,1.,smoothstep(0.,6.,vWorld.y));
- if(uSelected>0&&bl>0&&bl<100&&bl!=uSelected)lit=mix(lit,vec3(.79,.79,.74),.33);
+ float sh=shadow(n);float diffuse=max(dot(n,uSun),0.);float sky=.5+.5*n.y;float fill=max(dot(n,normalize(vec3(-.6,.4,.8))),0.);
+ vec3 lit;
+ if(uSolar){
+  // Direct sun is extinguished in geometric shadow; diffuse sky still lights
+  // shaded faces. This is a visual clear-sky study, not a heat-gain calculation.
+  vec3 skyLight=uSkyColor*uAmbient*(.68+.32*sky);
+  vec3 beam=uSunColor*uDirect*diffuse*sh;
+  vec3 bounce=vec3(.91,.86,.73)*uAmbient*.075*(1.-sky);
+  lit=c*(skyLight+beam+bounce);
+ }else lit=c*(.42+.25*sky+.48*diffuse*sh+.10*fill);
+ lit*=mix(.89,1.,smoothstep(0.,6.,vWorld.y));
+ if(uSelected>0&&bl>0&&bl<100&&bl!=uSelected)lit=uSolar?lit*.9:mix(lit,vec3(.79,.79,.74),.33);
  if(uSelected==bl&&bl>0)lit=mix(lit,lit*vec3(1.035,1.02,.98),.8);
- float fog=smoothstep(700.+uFogOffset,1500.+uFogOffset,distance(uEye,vWorld));lit=mix(lit,vec3(.91,.91,.87),fog);
+ float fog=smoothstep(700.+uFogOffset,1500.+uFogOffset,distance(uEye,vWorld));lit=mix(lit,uSolar?uBackground:vec3(.91,.91,.87),fog);
  // Material 10 is reserved for conceptual translucent massing. Its opacity is
  // stored in the unused material extra component, leaving all older materials intact.
  float opacity=material==10?clamp(vMeta.w,0.,1.):1.;
@@ -111,6 +128,7 @@ window.UPB = window.UPB || {};
   constructor(canvas,scene){this.canvas=canvas;this.scene=scene;const gl=this.gl=canvas.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});if(!gl)throw Error('This viewer requires WebGL 2. Enable hardware acceleration or use a current browser.');
    this.main=program(gl,VS,FS);this.depth=program(gl,VS,DFS);this.uniforms=new Map();this.meshes=[];this.dpr=Math.min(devicePixelRatio||1,1.5);this.state={clip:180,isolate:0,selected:0,trees:true,amenities:true,roof:true,plan:false,surroundings:false,mode:0,shadows:true,exposure:1.12};this.shadowDirty=true;
    this.fp=null;this.viewTarget=[0,0,0];this.cam={target:[0,35,0],az:2.92,polar:1.02,distance:450,ortho:false};this.eye=[0,0,0];this.vp=M.identity();this.sun=V.norm([-.5,1,-.55]);this.light=M.mul(M.ortho(-245,245,-245,245,1,950),M.lookAt(V.mul(this.sun,430),[0,10,0]));
+   this.studioSun=[...this.sun];this.solarLight=null;this.lightDirty=false;this.shadowSize=2048;this.solarBounds=this.measureSolarBounds(scene);
    this.upload(scene);this.setupTextures();gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);this.resize();
   }
   upload(scene){
@@ -146,7 +164,7 @@ window.UPB = window.UPB || {};
    for(const {block,arr,center} of transparent)uploadStatic(arr,block,{transparent:true,center});
    gl.bindVertexArray(null);
   }
-  setupTextures(){let gl=this.gl;this.depthTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.depthTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,2048,2048,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);for(let p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST);for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);this.shadowFBO=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowFBO);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,this.depthTex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)this.state.shadows=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  setupTextures(){let gl=this.gl;this.depthTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.depthTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,this.shadowSize,this.shadowSize,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);for(let p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST);for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);this.shadowFBO=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowFBO);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,this.depthTex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);this.shadowAvailable=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;if(!this.shadowAvailable)this.state.shadows=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null);
    this.planTex=this.makeTexture();let image=new Image();image.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,this.planTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);this.request()};image.src=window.UPB_PLAN_TEXTURE;
    let lab=document.createElement('canvas');lab.width=lab.height=1024;let ctx=lab.getContext('2d');ctx.fillStyle='#eeeadf';ctx.fillRect(0,0,1024,1024);ctx.fillStyle='#5f594a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='500 64px Arial';for(let i=0;i<64;i++)ctx.fillText(String(i),i%8*128+64,Math.floor(i/8)*128+66);this.labelTex=this.makeTexture();gl.bindTexture(gl.TEXTURE_2D,this.labelTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,lab);
   }
@@ -189,9 +207,74 @@ window.UPB = window.UPB || {};
    }
    this.vp=M.mul(proj,M.lookAt(this.eye,this.viewTarget));return this.vp;
   }
-  render(){this.pending=false;const gl=this.gl,s=this.state;if(!!this.contextLightEnabled!==!!s.surroundings){this.contextLightEnabled=!!s.surroundings;this.light=s.surroundings?M.mul(M.ortho(-520,520,-520,520,1,1900),M.lookAt(V.add(V.mul(this.sun,850),[-40,0,10]),[-40,10,10])):M.mul(M.ortho(-245,245,-245,245,1,950),M.lookAt(V.mul(this.sun,430),[0,10,0]));this.shadowDirty=true;}this.cameraMatrix();if(this.shadowDirty&&s.shadows){gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowFBO);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.3,2.);this.uniformsFor(this.depth,this.light);this.drawMeshes(this.depth);gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);this.shadowDirty=false;}
-   gl.viewport(0,0,this.canvas.width,this.canvas.height);if(this.fp)gl.clearColor(.83,.88,.89,1);else gl.clearColor(.918,.923,.896,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);this.uniformsFor(this.main,this.vp);gl.uniform3fv(this.u(this.main,'uEye'),this.eye);gl.uniform3fv(this.u(this.main,'uSun'),this.sun);gl.uniform1i(this.u(this.main,'uMode'),s.mode);gl.uniform1i(this.u(this.main,'uSelected'),s.selected);gl.uniform1i(this.u(this.main,'uShadows'),s.shadows);gl.uniform1f(this.u(this.main,'uExposure'),s.exposure);gl.uniform1f(this.u(this.main,'uFogOffset'),this.fogOffset);
-   for(let [i,tex,name] of [[0,this.depthTex,'uShadow'],[1,this.planTex,'uPlanTex'],[2,this.labelTex,'uLabels']]){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(this.u(this.main,name),i)}this.drawMeshes(this.main);if(this.onRender)this.onRender();
+  // Solar bounds ignore the oversized display boards and source-plan overlay,
+  // but include all real receivers/casters. The fitted volume is independent of
+  // the camera, so orbiting or entering a unit does not rotate the sunlight.
+  measureSolarBounds(scene){
+   const make=()=>({min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]});
+   const banks=make(),context=make();
+   const put=(b,p)=>{for(let k=0;k<3;k++){b.min[k]=Math.min(b.min[k],p[k]);b.max[k]=Math.max(b.max[k],p[k]);}};
+   for(const arr of Object.values(scene.instances))for(let i=0;i<arr.length;i+=19){
+    const category=Math.round(arr[i+16]),block=Math.round(arr[i+17]);
+    if(category===12||category===0)continue;
+    const b=block>=100?context:banks;
+    const r=[0,1,2].map(k=>(Math.abs(arr[i+3+k])+Math.abs(arr[i+6+k])+Math.abs(arr[i+9+k]))/2);
+    put(b,[0,1,2].map(k=>arr[i+k]-r[k]));put(b,[0,1,2].map(k=>arr[i+k]+r[k]));
+   }
+   for(let i=0;i<scene.static.length;i+=15){
+    if(Math.round(scene.static[i+12])===12)continue;
+    put(scene.static[i+13]>=100?context:banks,scene.static.slice(i,i+3));
+   }
+   const all=make();for(const b of [banks,context])if(b.min.every(Number.isFinite)){put(all,b.min);put(all,b.max);}if(!banks.min.every(Number.isFinite)){banks.min=[-200,-8,-200];banks.max=[200,145,200];}if(!all.min.every(Number.isFinite)){all.min=[...banks.min];all.max=[...banks.max];}
+   return {banks,all};
+  }
+  setSolarLight(light){
+   // Kept outside renderer.state: unit-view state restoration must not revert
+   // a newly selected month/time or silently re-enable an exited sun mode.
+   this.solarLight=light?{...light,direction:[...light.direction]}:null;
+   this.sun=light?V.norm(light.direction):[...this.studioSun];
+   this.lightDirty=true;this.request(true);
+  }
+  updateLight(){
+   const context=!!this.state.surroundings;
+   if(!this.lightDirty&&this.contextLightEnabled===context)return;
+   this.contextLightEnabled=context;this.lightDirty=false;
+   if(this.solarLight){
+    const b=context?this.solarBounds.all:this.solarBounds.banks;
+    const centre=b.min.map((v,i)=>(v+b.max[i])/2),up=Math.abs(this.sun[1])>.98?[0,0,1]:[0,1,0];
+    const view=M.lookAt(V.add(centre,V.mul(this.sun,2000)),centre,up);
+    const points=[];for(const x of [b.min[0],b.max[0]])for(const y of [b.min[1],b.max[1]])for(const z of [b.min[2],b.max[2]])points.push(M.transform(view,[x,y,z]));
+    const min=[0,1,2].map(k=>Math.min(...points.map(p=>p[k]))),max=[0,1,2].map(k=>Math.max(...points.map(p=>p[k])));
+    const near=Math.max(1,-max[2]-30),far=-min[2]+30;
+    this.light=M.mul(M.ortho(min[0]-14,max[0]+14,min[1]-14,max[1]+14,near,far),view);
+    this.solarShadowBias=.17/(far-near);
+    this.solarShadowAudit={near,far,worldTexel:Math.max(max[0]-min[0]+28,max[1]-min[1]+28)/this.shadowSize,bounds:b,sun:[...this.sun]};
+   }else{
+    this.light=context?M.mul(M.ortho(-520,520,-520,520,1,1900),M.lookAt(V.add(V.mul(this.sun,850),[-40,0,10]),[-40,10,10])):M.mul(M.ortho(-245,245,-245,245,1,950),M.lookAt(V.mul(this.sun,430),[0,10,0]));
+   }
+   this.shadowDirty=true;
+  }
+  render(){
+   this.pending=false;const gl=this.gl,s=this.state,solar=this.solarLight;
+   this.updateLight();this.cameraMatrix();
+   const useShadows=this.shadowAvailable&&(solar?solar.direct>.0001:s.shadows);
+   if(this.shadowDirty&&useShadows){
+    gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowFBO);gl.viewport(0,0,this.shadowSize,this.shadowSize);gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.3,2.);this.uniformsFor(this.depth,this.light);this.drawMeshes(this.depth);
+    gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);this.shadowDirty=false;
+   }
+   gl.viewport(0,0,this.canvas.width,this.canvas.height);
+   const bg=solar?solar.background:this.fp?[.83,.88,.89]:[.918,.923,.896];gl.clearColor(...bg,1);
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);this.uniformsFor(this.main,this.vp);
+   gl.uniform3fv(this.u(this.main,'uEye'),this.eye);gl.uniform3fv(this.u(this.main,'uSun'),this.sun);
+   gl.uniform1i(this.u(this.main,'uMode'),s.mode);gl.uniform1i(this.u(this.main,'uSelected'),s.selected);gl.uniform1i(this.u(this.main,'uShadows'),useShadows);
+   gl.uniform1f(this.u(this.main,'uExposure'),s.exposure);gl.uniform1f(this.u(this.main,'uFogOffset'),this.fogOffset);
+   gl.uniform1i(this.u(this.main,'uSolar'),!!solar);
+   gl.uniform3fv(this.u(this.main,'uSunColor'),solar?.sunColor||[1,1,1]);gl.uniform3fv(this.u(this.main,'uSkyColor'),solar?.skyColor||[1,1,1]);gl.uniform3fv(this.u(this.main,'uBackground'),bg);
+   gl.uniform1f(this.u(this.main,'uDirect'),solar?.direct??.48);gl.uniform1f(this.u(this.main,'uAmbient'),solar?.ambient??.42);
+   gl.uniform1f(this.u(this.main,'uShadowBias'),this.solarShadowBias||.0005);gl.uniform1f(this.u(this.main,'uShadowTexel'),1/this.shadowSize);
+   for(const [i,tex,name] of [[0,this.depthTex,'uShadow'],[1,this.planTex,'uPlanTex'],[2,this.labelTex,'uLabels']]){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(this.u(this.main,name),i);}
+   this.drawMeshes(this.main);if(this.onRender)this.onRender();
   }
   request(shadows=false){if(shadows)this.shadowDirty=true;if(!this.pending){this.pending=true;requestAnimationFrame(()=>this.render())}}
   project(p){let v=M.transform(this.vp,p),w=v[3];return {x:(v[0]/w*.5+.5)*this.canvas.clientWidth,y:(-.5*v[1]/w+.5)*this.canvas.clientHeight,z:v[2]/w,visible:w>0&&Math.abs(v[0]/w)<1.1&&Math.abs(v[1]/w)<1.1&&Math.abs(v[2]/w)<1.01}}

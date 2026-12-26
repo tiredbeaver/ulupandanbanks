@@ -1,0 +1,27 @@
+[
+  {
+    "suite": "window-layout",
+    "passed": 21,
+    "log": "sun-regression-test-window-layout.log"
+  },
+  {
+    "suite": "unit-picker",
+    "passed": 10,
+    "log": "sun-regression-test-unit-picker.log"
+  },
+  {
+    "suite": "unit-tooltip",
+    "passed": 22,
+    "log": "sun-regression-test-unit-tooltip.log"
+  },
+  {
+    "suite": "sky-gardens",
+    "passed": 24,
+    "log": "sun-regression-test-sky-gardens.log"
+  },
+  {
+    "suite": "surroundings",
+    "passed": 25,
+    "log": "sun-regression-test-surroundings.log"
+  }
+]
