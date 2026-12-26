@@ -1,0 +1,83 @@
+{
+  "method": "Actual Chromium/WebGL2 via SwiftShader under Xvfb; local package assets; external font requests blocked. Reduced render pixel ratio for testing.",
+  "tests": [
+    {
+      "test": "Viewer starts with the genuine WebGL2 renderer",
+      "pass": true
+    },
+    {
+      "test": "Surrounding projects are still hidden by default",
+      "pass": true
+    },
+    {
+      "test": "Sidebar ordering is unchanged",
+      "pass": true
+    },
+    {
+      "test": "The live drop-off has the reduced dimensions",
+      "pass": true
+    },
+    {
+      "test": "The live approach joins the spine at 90 degrees",
+      "pass": true
+    },
+    {
+      "test": "No old infrastructure labels have reappeared",
+      "pass": true
+    },
+    {
+      "test": "Screen rays reach both new approach and pad",
+      "pass": true
+    },
+    {
+      "test": "The three-development road-link preset still works",
+      "pass": true
+    },
+    {
+      "test": "The full canal and paired paths remain intact",
+      "pass": true
+    },
+    {
+      "test": "Banks unit 315 is still selectable",
+      "pass": true
+    },
+    {
+      "test": "Hover retains unit numbers",
+      "pass": true
+    },
+    {
+      "test": "Clicking the facade enters Unit Perspective Mode",
+      "pass": true
+    },
+    {
+      "test": "The minimisable HUD keeps the camera fixed",
+      "pass": true
+    },
+    {
+      "test": "Return to estate exits perspective mode",
+      "pass": true
+    },
+    {
+      "test": "Reset preserves the initial hidden-context default",
+      "pass": true
+    },
+    {
+      "test": "Green landscaping is retained",
+      "pass": true
+    },
+    {
+      "test": "Olive logo and Lato styling remain",
+      "pass": true
+    },
+    {
+      "test": "No pending WebGL errors",
+      "pass": true
+    },
+    {
+      "test": "No uncaught JavaScript errors or missing local files",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

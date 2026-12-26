@@ -1,0 +1,1537 @@
+[
+  {
+    "path": "README.md",
+    "bytes": 4754,
+    "sha256": "01a6f61a091f843b1e4e52517e38f1ba97f11b145768bde8f8a1e80ca778e465"
+  },
+  {
+    "path": "assets/branding/logo-olive.svg",
+    "bytes": 14187,
+    "sha256": "5d3ae5cf751a22d8bdbae7825b2c95b4f447ba4bd99abcdb1a7f551a112759b5"
+  },
+  {
+    "path": "assets/branding/original-logo.webp",
+    "bytes": 10212,
+    "sha256": "43a69dad4c80c4c286ff73abc5eb7ee4f16afcfd45fa7ae94d311bd1ed2209c5"
+  },
+  {
+    "path": "assets/photos/photo-1.jpg",
+    "bytes": 282251,
+    "sha256": "6f32094dfa7512a250feb8efa77814035703c9db151c2445ecc334b8452a65cc"
+  },
+  {
+    "path": "assets/photos/photo-2.jpg",
+    "bytes": 276497,
+    "sha256": "8fd12048008dc11a58feb90a4a4cb260b8ab2f05d321d631623385aa3defdeda"
+  },
+  {
+    "path": "assets/photos/photo-3.jpg",
+    "bytes": 277669,
+    "sha256": "d9df3af3545e962b4e5c2b45f0f986276c1abdcdcc98f6bfb7ce70e163f2aa41"
+  },
+  {
+    "path": "assets/photos/photo-4.jpg",
+    "bytes": 267156,
+    "sha256": "d8c95c7da977cf554b793ea8dc36e193d5783ee17e8485892157e8609050011b"
+  },
+  {
+    "path": "assets/photos/photo-5.jpg",
+    "bytes": 321508,
+    "sha256": "255e28f2896fc1bcb8b702ec4e067552ca01881c003de3572624c3ea67ac2e04"
+  },
+  {
+    "path": "assets/photos/photo-6.jpg",
+    "bytes": 325379,
+    "sha256": "11080d7d7d5cf0bd014eb4e6ab072f7ddcb1df19e653ed8cd784ce2964be248b"
+  },
+  {
+    "path": "assets/plans/Ulu-Pandan-Banks-source.pdf",
+    "bytes": 1112207,
+    "sha256": "6f2ee128da33b85c0786bfb7d1b358dee20c9b380b6956b2a8595d82537c1a18"
+  },
+  {
+    "path": "assets/plans/Ulu-Pandan-Banks-window-reference.pdf",
+    "bytes": 139483,
+    "sha256": "31e594dd115e55c9f7c7e95180e471d48888442e3e107a8ab78229530f2ea4e9"
+  },
+  {
+    "path": "assets/plans/boundary-route-markup.webp",
+    "bytes": 201556,
+    "sha256": "c050a86d4ee64d42f8f5b3091d7f248e994e55d0e6c63955cb1a939e14bec32f"
+  },
+  {
+    "path": "assets/plans/page-1.jpg",
+    "bytes": 900203,
+    "sha256": "a613fd783ed899e2950b1d3797abf47529a142e555b3df0b233b6fdb1a93c44a"
+  },
+  {
+    "path": "assets/plans/page-2.jpg",
+    "bytes": 412180,
+    "sha256": "73160a9a3bfd13e3999ad57a7bd238d6a81d48e2c322e3be375525ec64e7e26c"
+  },
+  {
+    "path": "assets/plans/page-3.jpg",
+    "bytes": 265926,
+    "sha256": "2ed1b26349b0b11ae4a8285c92ee6f2c5adc6b13a5b9227615c0c1033fb1293e"
+  },
+  {
+    "path": "assets/plans/plan-map.png",
+    "bytes": 2200934,
+    "sha256": "1d23069049d0ee59c357bf521fa3d3f1d5a95a212bda83392aaafc36c8034031"
+  },
+  {
+    "path": "assets/plans/surrounding-projects-massing.pdf",
+    "bytes": 8147325,
+    "sha256": "37edbab5c1e813dd140989c2a6cc2ea246659717eba07b60c739b7795c51f203"
+  },
+  {
+    "path": "assets/plans/surroundings/page-1.jpg",
+    "bytes": 357405,
+    "sha256": "819f85283a335c6cdf6db5250c732fd51e0ab9710345f77f7f24fca682396983"
+  },
+  {
+    "path": "assets/plans/surroundings/page-2.jpg",
+    "bytes": 214059,
+    "sha256": "e4b1def496eba677801ec53a70db664bb8405c8bcbbf4dd01f24fc2dd07228fd"
+  },
+  {
+    "path": "assets/plans/surroundings/page-3.jpg",
+    "bytes": 174250,
+    "sha256": "c7c95e20cc4c652d9759f54bdd98dfbd330a65379df611a4104257ce26fd493c"
+  },
+  {
+    "path": "assets/plans/surroundings/page-4.jpg",
+    "bytes": 387389,
+    "sha256": "96d4702b3f454132c41d19793fea398f1c1bbdf30bd7db644bb67b02d4ba4173"
+  },
+  {
+    "path": "assets/plans/surroundings/page-5.jpg",
+    "bytes": 218575,
+    "sha256": "7b92beeaf455f64933fbbe7cfe4d4b25d463fd813264a6495f29ac38aa7fa07d"
+  },
+  {
+    "path": "assets/plans/window-reference.png",
+    "bytes": 304273,
+    "sha256": "b56ce9ebea05a47646e1e0e3afb933fdc4c9c29d259fb2487cc6f0f5fa377a3f"
+  },
+  {
+    "path": "assets/references/canal-red-blue-markup.webp",
+    "bytes": 75280,
+    "sha256": "25ca5074402a63275bee2560c2573b5cd0851feb21cbe560956e94d92ff72f71"
+  },
+  {
+    "path": "css/style.css",
+    "bytes": 25693,
+    "sha256": "dfb68fd3d8eb896cf8e5aa3f29c468cd185ce2c0d8b75c9b7e250b1a1e9531ae"
+  },
+  {
+    "path": "index.html",
+    "bytes": 17266,
+    "sha256": "ebcf16af59b89a9de922dce49af08bb4e04a3eaefab1d32a6359fa0fe5024bdb"
+  },
+  {
+    "path": "js/app.js",
+    "bytes": 37733,
+    "sha256": "d1005c7cd3554d07bcba7b8aa18fb170bdfd14e361101d4a6cb70d33fd30760c"
+  },
+  {
+    "path": "js/data.js",
+    "bytes": 2167414,
+    "sha256": "59baa74032a18bc4c68decd26b6c1d922ec3730cdbdc228a7851be93a6958f5b"
+  },
+  {
+    "path": "js/engine.js",
+    "bytes": 21610,
+    "sha256": "4c87ccff2f9fdf3d791b4edf92729740d0ce5d87d4f35b6ca220c5a812f6db12"
+  },
+  {
+    "path": "js/frontage.js",
+    "bytes": 26973,
+    "sha256": "990de09b4456fd8e02ce4d36d21625fb8cf35ee97ccf6afc886cecb829821269"
+  },
+  {
+    "path": "js/model.js",
+    "bytes": 31336,
+    "sha256": "7ded0e83ad6eb787fe27b7e6a43fd3fe9e370b36b53001d391985a998704d0f4"
+  },
+  {
+    "path": "js/picking.js",
+    "bytes": 5780,
+    "sha256": "3dcf649e11b66748aa3e43480e00c28a0975d48107f1d15fd97ba073137ec2e2"
+  },
+  {
+    "path": "js/plan-texture.js",
+    "bytes": 2934630,
+    "sha256": "1dd52c92ad2aa0c1ac014bea9a69db9575e21d0f6f6583db6ca7019d9abfdf47"
+  },
+  {
+    "path": "js/surroundings-data.js",
+    "bytes": 145842,
+    "sha256": "6daec732d8603bf06777a6239adbaed3e1185c4c75ed9b846e28c1640678b35c"
+  },
+  {
+    "path": "js/surroundings.js",
+    "bytes": 24353,
+    "sha256": "5f66a38431aa371f498b8fc0a24d0efd8619dd6006e87c064c7a83dfccaa0d98"
+  },
+  {
+    "path": "js/unit-perspective.js",
+    "bytes": 17347,
+    "sha256": "b05d2c842c4020f4b4de3b8c30a98ec4011df2f56aa3dbcafcfc88c824e8f002"
+  },
+  {
+    "path": "preview-plan.png",
+    "bytes": 1394703,
+    "sha256": "fb514a13bb543763a89ea014bbe576927bd2c8615d37cee135e2fa06da94a971"
+  },
+  {
+    "path": "preview.png",
+    "bytes": 1697877,
+    "sha256": "b4235cdd7dbf37f5163b1cb997be3b25a3ec84ac91a97490910ea995c186f40b"
+  },
+  {
+    "path": "source/align-dover-to-plaza.py",
+    "bytes": 4227,
+    "sha256": "5fdf5d87a3856906b100079c1695fd82f44c2393b802e7b3666e461a9061ae23"
+  },
+  {
+    "path": "source/boardwalk-browser-tests.json",
+    "bytes": 220,
+    "sha256": "703946267bf9b0d2fe4680198cf68924aa843ecc06a5054a1ad8487cb0c49e6f"
+  },
+  {
+    "path": "source/boardwalk-runtime-tests.json",
+    "bytes": 825,
+    "sha256": "7837ff4ca88fcedc11fc78596a98aa0ec1566dda1fbfb738def5df7da7562724"
+  },
+  {
+    "path": "source/boardwalk-test-sky-gardens.log",
+    "bytes": 1551,
+    "sha256": "1606ec364b322b4450b9ee2c7dff1764974161ef5226d237780425347c7dbc12"
+  },
+  {
+    "path": "source/boardwalk-test-surroundings.log",
+    "bytes": 1074,
+    "sha256": "023ed9489d18a19bc8a652ff4c0c5ff9d904d3601b58da3a52940f68c5ec5562"
+  },
+  {
+    "path": "source/boardwalk-test-unit-picker.log",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/boardwalk-test-unit-tooltip.log",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/boardwalk-test-window-layout.log",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/boundary-original-paths.json",
+    "bytes": 5693,
+    "sha256": "ee17a85fa9d99881e0d311b494f1f200bfd5506217587bd2346b71e29e5e7dce"
+  },
+  {
+    "path": "source/boundary-package-check.json",
+    "bytes": 131,
+    "sha256": "02bd468956f5a4bef0fc4b11e005042d025ba2cba8547d0a538b8e570eccd611"
+  },
+  {
+    "path": "source/boundary-preservation.log",
+    "bytes": 730,
+    "sha256": "0a1f784c328a7728a1c6fa90664bee8e2f284e5e50fc11a96521820e64711de4"
+  },
+  {
+    "path": "source/boundary-qa-summary.json",
+    "bytes": 533,
+    "sha256": "b0553385f1d055ae1e498ae908de74c5366faf353c6520c30431c1419fe764b6"
+  },
+  {
+    "path": "source/boundary-regressions.json",
+    "bytes": 647,
+    "sha256": "93f80665b8bfb1fbdedade5d717fb91433614e3514ecf9739b1bd38cf5701d8c"
+  },
+  {
+    "path": "source/boundary-route-browser-tests.json",
+    "bytes": 2384,
+    "sha256": "55b0452ad5d1df9431f0bdcb89072a89d481d6d5e67f9580bd232f1ef725655e"
+  },
+  {
+    "path": "source/boundary-route-geometry-tests.json",
+    "bytes": 3225,
+    "sha256": "1a181ce66a73d7765b22c58eb4f831509fbeacf170919f7a697cbd73e0c6ea98"
+  },
+  {
+    "path": "source/boundary-route-preservation.json",
+    "bytes": 1528,
+    "sha256": "bfc8b998e8ddd3780fc3355a2b3e33f3acd82d49ab69e7407bf11e70d8c5ce42"
+  },
+  {
+    "path": "source/boundary-routes-data.json",
+    "bytes": 1511811,
+    "sha256": "eeefff42a4bba0f6380d9b58ee3eb697d1966ae51b61b298f72c914cb691fdcb"
+  },
+  {
+    "path": "source/boundary-screenshots/boundary-overview.png",
+    "bytes": 925348,
+    "sha256": "03fa54ff3ed9bf9a1d0e303985e9cd2699dcf48c2afc9ec8a1fb8501b3456fc1"
+  },
+  {
+    "path": "source/boundary-screenshots/boundary-plan.png",
+    "bytes": 833783,
+    "sha256": "f14f5af0541fbd0b741e5a50d86c594e11710f841ec3da5f0c9dac3e32e0f148"
+  },
+  {
+    "path": "source/boundary-test-sky-gardens.log",
+    "bytes": 1551,
+    "sha256": "1606ec364b322b4450b9ee2c7dff1764974161ef5226d237780425347c7dbc12"
+  },
+  {
+    "path": "source/boundary-test-surroundings.log",
+    "bytes": 1341,
+    "sha256": "f7a86976b350d55d467e20382796e97d47a7d43c089e60e4b32d1d6ec13db955"
+  },
+  {
+    "path": "source/boundary-test-unit-picker.log",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/boundary-test-unit-tooltip.log",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/boundary-test-window-layout.log",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/build-boardwalk-ground.py",
+    "bytes": 3362,
+    "sha256": "b35145dfa7803818d6cb1b01915db6f6e008d471e4af0d293efc7a87a6ceac26"
+  },
+  {
+    "path": "source/build-boundary-routes.py",
+    "bytes": 17832,
+    "sha256": "121dc09cd601a0a99a63183780f064c4d7a658804354cb78b4102f5a70a22547"
+  },
+  {
+    "path": "source/build-canal-network.py",
+    "bytes": 9242,
+    "sha256": "734a613a8ef96ce0f82416eeaf0fb4ba32e028fbc8b90921c811fd4fef8392ce"
+  },
+  {
+    "path": "source/build-grass-trim.py",
+    "bytes": 5562,
+    "sha256": "6f1fc26dbcd363e737f94a0ae37d90b3f04bfde103be4b697c61180128e71a9c"
+  },
+  {
+    "path": "source/build-road-spine.py",
+    "bytes": 4949,
+    "sha256": "28736c230d82626d9f270740f5e9c6ecbc86853c55338aef3e2c00fc9100b65d"
+  },
+  {
+    "path": "source/build-sky-garden.py",
+    "bytes": 10152,
+    "sha256": "35234db4bc8b8e2fb3ce42ed8d39f0dbc92f40bcee5e8bd5f6390acb210e6f33"
+  },
+  {
+    "path": "source/canal-browser-tests.json",
+    "bytes": 1593,
+    "sha256": "be868c8ee1e292692b25b633df705f5ac375dfe9d1769c3737a2369f2a1477b5"
+  },
+  {
+    "path": "source/canal-geometry-tests.json",
+    "bytes": 2262,
+    "sha256": "6bdf2902630411ab7152397e4fca2633cb15644dd0d8ba82b9210de02b6974a7"
+  },
+  {
+    "path": "source/canal-geometry.log",
+    "bytes": 1106,
+    "sha256": "1fcf6eb91dbc1c2d313aa96af65d210e4fc7d3ac4d4575d853fba23391878af3"
+  },
+  {
+    "path": "source/canal-network.json",
+    "bytes": 273481,
+    "sha256": "a9c58eb07f357bd495753d61a3d7e41a4193ea62a8b43612ee18421137faaddf"
+  },
+  {
+    "path": "source/canal-preservation-tests.json",
+    "bytes": 1800,
+    "sha256": "cefd2d4870dd04e1a01a12f092af07e58fe6bc0672c2f3c7b3ab2871618e49ec"
+  },
+  {
+    "path": "source/canal-qa-summary.json",
+    "bytes": 879,
+    "sha256": "40d1c89f49e4e941bb740aad9a27ee376a1f73542169b7a497e4c02383f83bca"
+  },
+  {
+    "path": "source/canal-registration.json",
+    "bytes": 3173,
+    "sha256": "eb98106540ffaa6469fc7babcd4c4bef34670be020fc3412750df474ba20150f"
+  },
+  {
+    "path": "source/canal-regression-test-sky-gardens.log",
+    "bytes": 1551,
+    "sha256": "1606ec364b322b4450b9ee2c7dff1764974161ef5226d237780425347c7dbc12"
+  },
+  {
+    "path": "source/canal-regression-test-surroundings.log",
+    "bytes": 1341,
+    "sha256": "f7a86976b350d55d467e20382796e97d47a7d43c089e60e4b32d1d6ec13db955"
+  },
+  {
+    "path": "source/canal-regression-test-unit-picker.log",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/canal-regression-test-unit-tooltip.log",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/canal-regression-test-window-layout.log",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/canal-screenshots/west-canal-viewer.png",
+    "bytes": 65846,
+    "sha256": "87aa75782e55a7d7eda653ef9f62ec1881074623073e0e20cf15b27147a6dc8a"
+  },
+  {
+    "path": "source/canal30-browser-tests.json",
+    "bytes": 2624,
+    "sha256": "4213ca44e0e9b56b9b76870136034ebe04f92dfe2477bf2cb3991b622cffd2c1"
+  },
+  {
+    "path": "source/canal30-browser.log",
+    "bytes": 1320,
+    "sha256": "f71bd166ef33849e512c4ebe2986fe60fec7e079cc230efa4959275945f85999"
+  },
+  {
+    "path": "source/canal30-geometry-tests.json",
+    "bytes": 3118,
+    "sha256": "d05246ecca87665004311f0d39bf4d7380c95d163e2bc836c3a74d4294381a20"
+  },
+  {
+    "path": "source/canal30-geometry.log",
+    "bytes": 2088,
+    "sha256": "65d6a48fea957ee9b88f24c9ae55fb411c32a5d038cc06679c559708f14645ea"
+  },
+  {
+    "path": "source/canal30-input.json",
+    "bytes": 1648064,
+    "sha256": "4682319f24f8c530bc841d2ff986ea3d5f91fb181d36f6561d3d1139756941df"
+  },
+  {
+    "path": "source/canal30-preservation-tests.json",
+    "bytes": 2474,
+    "sha256": "3bc5b663a58c1f78e9d86b5bf1c4cc11de2e78388e63494681ee6dce384431a3"
+  },
+  {
+    "path": "source/canal30-preservation.log",
+    "bytes": 1389,
+    "sha256": "e4edf5cfdad49a5be6691fec333709cfc4d5f8e7257c105bd681ba90e0d01960"
+  },
+  {
+    "path": "source/canal30-qa-summary.json",
+    "bytes": 787,
+    "sha256": "d28456448798372cdb6fa3783ffe686c9dd2a6ab21a92c99492130dc863cd871"
+  },
+  {
+    "path": "source/canal30-regression-test-sky-gardens.log",
+    "bytes": 1551,
+    "sha256": "1606ec364b322b4450b9ee2c7dff1764974161ef5226d237780425347c7dbc12"
+  },
+  {
+    "path": "source/canal30-regression-test-surroundings.log",
+    "bytes": 1341,
+    "sha256": "f7a86976b350d55d467e20382796e97d47a7d43c089e60e4b32d1d6ec13db955"
+  },
+  {
+    "path": "source/canal30-regression-test-unit-picker.log",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/canal30-regression-test-unit-tooltip.log",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/canal30-regression-test-window-layout.log",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/canal30-screenshots/bridge-initial.png",
+    "bytes": 614103,
+    "sha256": "0976f87210eb00b5f1433683810d47a258826721eb9ef6adb75e8b30a485ee63"
+  },
+  {
+    "path": "source/canal30-screenshots/canal30-export.png",
+    "bytes": 143986,
+    "sha256": "d17f95b650ae5ae935dc76c0a31303324b0c85a6aff33ddf619efbea20474df0"
+  },
+  {
+    "path": "source/canal30-screenshots/canal30-plan.png",
+    "bytes": 712933,
+    "sha256": "22d5bbe6e83c780da050c27bfd861c745a4aad505637357f1fe0abcc7ed9f928"
+  },
+  {
+    "path": "source/canal30-screenshots/overview-initial.png",
+    "bytes": 930628,
+    "sha256": "cbd20b9e88589cedcf5aeaf99745d9f163292ff00d6f9589a0fa6b4183409973"
+  },
+  {
+    "path": "source/canal30-screenshots/west-initial.png",
+    "bytes": 1203932,
+    "sha256": "0d306c42dc800e136d9ecb779b3bcc1cec84bbc75645238a97f6984b5627baa1"
+  },
+  {
+    "path": "source/canal30-syntax-tests.json",
+    "bytes": 669,
+    "sha256": "46a90a4202ced4a67cb8e9e28c0239c8ed7c08e259c9e0771101f7f6671b5d1d"
+  },
+  {
+    "path": "source/context-geometry-audit.json",
+    "bytes": 120319,
+    "sha256": "2d0be7ab6bc2872f7c2ddd7da740acc8c7991785eb484fa743a4213b4ba864c7"
+  },
+  {
+    "path": "source/dover-alignment-browser-tests.json",
+    "bytes": 2335,
+    "sha256": "39c6d2496ddce123ad977c58ed81072a596bbda418726d224a2469c26525d7cc"
+  },
+  {
+    "path": "source/dover-alignment-browser.log",
+    "bytes": 1142,
+    "sha256": "dad3558f906344b9c872537ad6551f93bbf44ac74c93ea62c6fabebe43acb397"
+  },
+  {
+    "path": "source/dover-alignment-geometry-tests.json",
+    "bytes": 5431,
+    "sha256": "55ca89aa206f710be97abf4b3b0b963ee884fa9ad057719fc57147933fc7e3bd"
+  },
+  {
+    "path": "source/dover-alignment-geometry.log",
+    "bytes": 1688,
+    "sha256": "a170eae799eaec6999fde2cc408b9ec1c6d84293da9616b2159253f02ca7773a"
+  },
+  {
+    "path": "source/dover-alignment-manifest.json",
+    "bytes": 28550,
+    "sha256": "4236400a1b2ef45b8f7df6706709dd7af4f4614d0e0d98382fe203ed87d266f2"
+  },
+  {
+    "path": "source/dover-alignment-qa-summary.json",
+    "bytes": 261,
+    "sha256": "9bb8163c6c4d6213d971c990feb8a7680405a302dc55da395a534c472db7c0dd"
+  },
+  {
+    "path": "source/dover-alignment-screenshots/dover-plaza-alignment.png",
+    "bytes": 1160897,
+    "sha256": "c7162a3e87446552b02ce2239506b7482b1cdcb2683ad0a592004004ade70296"
+  },
+  {
+    "path": "source/dover-alignment-screenshots/dover-plaza-plan.png",
+    "bytes": 1014364,
+    "sha256": "8d69b154c270ad6d012ec9aca52d0bba11046d3c210edbe0ee55fe12bfb6779c"
+  },
+  {
+    "path": "source/dover-regression-boundary-routes.log",
+    "bytes": 1754,
+    "sha256": "e725eab2f9728b5221e7537fbac0ec91eef684026725dd56981fe47e65c33ede"
+  },
+  {
+    "path": "source/dover-regression-test-sky-gardens.log",
+    "bytes": 1551,
+    "sha256": "1606ec364b322b4450b9ee2c7dff1764974161ef5226d237780425347c7dbc12"
+  },
+  {
+    "path": "source/dover-regression-test-surroundings.log",
+    "bytes": 1341,
+    "sha256": "f7a86976b350d55d467e20382796e97d47a7d43c089e60e4b32d1d6ec13db955"
+  },
+  {
+    "path": "source/dover-regression-test-unit-picker.log",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/dover-regression-test-unit-tooltip.log",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/dover-regression-test-window-layout.log",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/dropoff57-browser-tests.json",
+    "bytes": 1935,
+    "sha256": "6cf0922a0a6b39e2f4d3714ecb0fc1edc3cc6ef829761f2a755ee3aac86206b5"
+  },
+  {
+    "path": "source/dropoff57-browser.log",
+    "bytes": 914,
+    "sha256": "fba1ba495acb6c89e32852df7e96eaeacb0ed47a19e4a61cff16ac07a57e7f77"
+  },
+  {
+    "path": "source/dropoff57-geometry-tests.json",
+    "bytes": 2068,
+    "sha256": "4b367dface771bca049ec9f744a05ae4132ce7828782b4e005d5697b4a2deefb"
+  },
+  {
+    "path": "source/dropoff57-layout.json",
+    "bytes": 1290,
+    "sha256": "7de6529f845e26fb3904cf38c456d1bccd1cd6d26a755f5ea08562a37f5bcab6"
+  },
+  {
+    "path": "source/dropoff57-qa-summary.json",
+    "bytes": 932,
+    "sha256": "77a67ea0d1c9307275affca7125a9d946e4d6cdea194c36ce159c1ca24b1c007"
+  },
+  {
+    "path": "source/dropoff57-regression-test-sky-gardens.log",
+    "bytes": 1551,
+    "sha256": "1606ec364b322b4450b9ee2c7dff1764974161ef5226d237780425347c7dbc12"
+  },
+  {
+    "path": "source/dropoff57-regression-test-surroundings.log",
+    "bytes": 1341,
+    "sha256": "f7a86976b350d55d467e20382796e97d47a7d43c089e60e4b32d1d6ec13db955"
+  },
+  {
+    "path": "source/dropoff57-regression-test-unit-picker.log",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/dropoff57-regression-test-unit-tooltip.log",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/dropoff57-regression-test-window-layout.log",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/dropoff57-runtime-tests.json",
+    "bytes": 7231,
+    "sha256": "d637a94280bd43942b6be9911deaf244980ea75273be7f60b9b46b17896643a7"
+  },
+  {
+    "path": "source/dropoff57-runtime.log",
+    "bytes": 2035,
+    "sha256": "76bf1e09c5e0ba056a34f130f197f920febcc1d067cbefb1f42dc8d4e4ad9f8d"
+  },
+  {
+    "path": "source/dropoff57-screenshots/dropoff57-overview.png",
+    "bytes": 1697877,
+    "sha256": "b4235cdd7dbf37f5163b1cb997be3b25a3ec84ac91a97490910ea995c186f40b"
+  },
+  {
+    "path": "source/dropoff57-screenshots/dropoff57-plan.png",
+    "bytes": 1394703,
+    "sha256": "fb514a13bb543763a89ea014bbe576927bd2c8615d37cee135e2fa06da94a971"
+  },
+  {
+    "path": "source/dropoff57-world.json",
+    "bytes": 7294,
+    "sha256": "216158faa17591d527f6a22f07c441335455deadb5b5b349e282bb4be82aa3d7"
+  },
+  {
+    "path": "source/footprint-tracing-check.png",
+    "bytes": 2207240,
+    "sha256": "e5ad4ecda743e76ae39de0a1ec9621c72fafa736f5e9ce9f9027cf500dd4a5bf"
+  },
+  {
+    "path": "source/frontage-data.json",
+    "bytes": 1514262,
+    "sha256": "17c6d6a1634eab73d606f080fc76a884df3f5d8fbe6f38bdc361e09be054cef1"
+  },
+  {
+    "path": "source/geometry-preservation-check.json",
+    "bytes": 614,
+    "sha256": "06518795b7a68facfe62b5e58e152b8c279a9eef18ae77273127b6151add123f"
+  },
+  {
+    "path": "source/glades-tracing-check.png",
+    "bytes": 1905473,
+    "sha256": "9916395bffa58c9a2bd043ed553764a4aab1fe74bc342fe301cdf0b969d3317b"
+  },
+  {
+    "path": "source/grass-trim-5m.json",
+    "bytes": 80582,
+    "sha256": "9cc614cdcfd912c6e9eb36f64e46ee8645ab820c8d1b08e892d5ae95dc651afb"
+  },
+  {
+    "path": "source/grass-trim-browser-tests.json",
+    "bytes": 1572,
+    "sha256": "a89f9ef212985728e577fd9ddeb5ce951e91ea28d3c3936ff545c9f0a0540bfd"
+  },
+  {
+    "path": "source/grass-trim-browser-tests.log",
+    "bytes": 745,
+    "sha256": "f3a3a955a4da4667c219ee49f3cfda90fae413e7080f9f4d10f49cd813457e71"
+  },
+  {
+    "path": "source/grass-trim-build.log",
+    "bytes": 572,
+    "sha256": "a5ea4293965517d76db173652501f46613597d4f3d36450f24fd09c139d656f8"
+  },
+  {
+    "path": "source/grass-trim-geometry-tests.json",
+    "bytes": 2228,
+    "sha256": "8ef5cca8560ac897262be2db75b42a1ffc185a75edbd5e449bc7e4d5dfd25c4d"
+  },
+  {
+    "path": "source/grass-trim-geometry-tests.log",
+    "bytes": 1057,
+    "sha256": "d18de0ac9fef697520f2ef98493ea8ae4ce4b11801c541fce1117979e5223ff2"
+  },
+  {
+    "path": "source/grass-trim-input.json",
+    "bytes": 21706,
+    "sha256": "58302c7a19acf9bf63b8b659459fcaf59c69c7cbc2eb4135b376a2dd9db6884c"
+  },
+  {
+    "path": "source/grass-trim-qa-summary.json",
+    "bytes": 471,
+    "sha256": "cbe68eabc7612c6c09dcfa935dde84800685601932855f9bc5b40de682438a71"
+  },
+  {
+    "path": "source/grass-trim-regression-test-sky-gardens.log",
+    "bytes": 1551,
+    "sha256": "1606ec364b322b4450b9ee2c7dff1764974161ef5226d237780425347c7dbc12"
+  },
+  {
+    "path": "source/grass-trim-regression-test-surroundings.log",
+    "bytes": 1341,
+    "sha256": "f7a86976b350d55d467e20382796e97d47a7d43c089e60e4b32d1d6ec13db955"
+  },
+  {
+    "path": "source/grass-trim-regression-test-unit-picker.log",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/grass-trim-regression-test-unit-tooltip.log",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/grass-trim-regression-test-window-layout.log",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/grass-trim-runtime-tests.json",
+    "bytes": 3096,
+    "sha256": "444ebea03cdd4560d77b4bf413f893b7b009080e8e16ee6ffa2956ee43137098"
+  },
+  {
+    "path": "source/grass-trim-runtime-tests.log",
+    "bytes": 1354,
+    "sha256": "4cf0620d29a1a365c5ef67a74ae992ece8a91b46831ffceff142403d4e2fc9e3"
+  },
+  {
+    "path": "source/grass-trim-screenshots/grass-trim-overview.png",
+    "bytes": 1176613,
+    "sha256": "a3032f6a34de70a181b99fb827617b3a274786e55bae67975d7b051c35a6635d"
+  },
+  {
+    "path": "source/grass-trim-screenshots/grass-trim-park.png",
+    "bytes": 1276710,
+    "sha256": "325f97c6108a566cf0589f211f1964a600f7f111f0bd411d47f6f5c0a869db83"
+  },
+  {
+    "path": "source/green-buffer-browser-tests.json",
+    "bytes": 2305,
+    "sha256": "da2c72b3bd1fff17fde98aa7af9a7a952c284c62a4883bb53af2b0c743b67903"
+  },
+  {
+    "path": "source/green-buffer-browser.log",
+    "bytes": 1062,
+    "sha256": "2325494ac32099abe61f72320b605c3184431e7c565ce12c462ec8c2dce88f53"
+  },
+  {
+    "path": "source/green-buffer-connectivity.log",
+    "bytes": 609,
+    "sha256": "1d910ba33bd698c8b46cd6c3589cd99221b3c7f3dffd3b8b2832f991b5210ab6"
+  },
+  {
+    "path": "source/green-buffer-geometry-tests.json",
+    "bytes": 6413,
+    "sha256": "d9a821c204933e2ea72d51d1bde5b4683790eb79ce1586e6fe6c9925eaf93cc1"
+  },
+  {
+    "path": "source/green-buffer-manifest.json",
+    "bytes": 21086,
+    "sha256": "73ec4dc6ca76fad2d36167c1d5622156c237d6bd0b672a2d1b3ac253ad3f1c87"
+  },
+  {
+    "path": "source/green-buffer-preservation.json",
+    "bytes": 1268,
+    "sha256": "956feb70a5603f59682b9796458601cb1a154141862777ca53981681a2c5cec0"
+  },
+  {
+    "path": "source/green-buffer-qa-summary.json",
+    "bytes": 873,
+    "sha256": "f95bfc11170858674dfd719a10c154c7971c20c3cf8592f42325822e06215711"
+  },
+  {
+    "path": "source/green-buffer-test-green-buffer.log",
+    "bytes": 2095,
+    "sha256": "8c80298073dcb1548c5221d9df14e10bbdc09b4224fc66cd5f1e29c5a853845e"
+  },
+  {
+    "path": "source/green-buffer-test-sky-gardens.log",
+    "bytes": 1551,
+    "sha256": "1606ec364b322b4450b9ee2c7dff1764974161ef5226d237780425347c7dbc12"
+  },
+  {
+    "path": "source/green-buffer-test-surroundings.log",
+    "bytes": 1341,
+    "sha256": "f7a86976b350d55d467e20382796e97d47a7d43c089e60e4b32d1d6ec13db955"
+  },
+  {
+    "path": "source/green-buffer-test-unit-picker.log",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/green-buffer-test-unit-tooltip.log",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/green-buffer-test-window-layout.log",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/green-ground-finish.json",
+    "bytes": 55891,
+    "sha256": "39ed8d1bbd19f3fc70a307b6e936e7149b17633645693ccaac0d6a398c3c97dd"
+  },
+  {
+    "path": "source/green-spine-browser-tests.json",
+    "bytes": 2434,
+    "sha256": "fbd495869982db5198c7bcbdff6f7d532d784a3095e4dc8d14f58d5d697f82ff"
+  },
+  {
+    "path": "source/green-spine-browser.log",
+    "bytes": 1557,
+    "sha256": "5911d3e545c4f78dec8b3629b813c2f138c7f4d7c3ac19fd7648535cb55250ad"
+  },
+  {
+    "path": "source/green-spine-geometry-tests.json",
+    "bytes": 2285,
+    "sha256": "2a853946e51affe96b7927521b04733db9e2aa324b20efef3959aef94e4d4cd0"
+  },
+  {
+    "path": "source/green-spine-geometry.log",
+    "bytes": 1252,
+    "sha256": "d419f1dcee986b9887cb68d9488a18865f1d1543acf3e0ecf6ebe40bc8fdb5b4"
+  },
+  {
+    "path": "source/green-spine-qa-summary.json",
+    "bytes": 1024,
+    "sha256": "bf3ca8bc78325f200a070e260f26bc76d5c8bbea38aced16beb7bb17ec85163e"
+  },
+  {
+    "path": "source/green-spine-runtime-tests.json",
+    "bytes": 1827,
+    "sha256": "16b509ed29a82120469bfe9b598de4f161ddeeb0570980ca3795c9f7380a0de8"
+  },
+  {
+    "path": "source/green-spine-runtime.log",
+    "bytes": 989,
+    "sha256": "030f88bbf3253f7eb998052f7b2937e7f1a4fb604b90bd05d30fd54b9886b302"
+  },
+  {
+    "path": "source/green-spine-screenshots/road-spine-detail.png",
+    "bytes": 1761683,
+    "sha256": "a3c1a71694acb25c03a2b5999fded07d46d9017467c016710a480caa61466b87"
+  },
+  {
+    "path": "source/green-spine-screenshots/road-spine-plan.png",
+    "bytes": 1480452,
+    "sha256": "c608074c3d3b325510efe391dae44743f89816258d8eada23ec6a82ac745451b"
+  },
+  {
+    "path": "source/green-spine-screenshots/three-projects-green.png",
+    "bytes": 851485,
+    "sha256": "9131df339256875fe53c5bb9294b864b7d3434bfd58d687e777638a732df173b"
+  },
+  {
+    "path": "source/green-spine-test-sky-gardens.log",
+    "bytes": 1551,
+    "sha256": "1606ec364b322b4450b9ee2c7dff1764974161ef5226d237780425347c7dbc12"
+  },
+  {
+    "path": "source/green-spine-test-surroundings.log",
+    "bytes": 1341,
+    "sha256": "f7a86976b350d55d467e20382796e97d47a7d43c089e60e4b32d1d6ec13db955"
+  },
+  {
+    "path": "source/green-spine-test-unit-picker.log",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/green-spine-test-unit-tooltip.log",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/green-spine-test-window-layout.log",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/history/README-before-green-buffer.md",
+    "bytes": 5506,
+    "sha256": "43992a2bdd019f70adb9a953335ac5a011c02c6c1ad14b8c1fac71235b362b3d"
+  },
+  {
+    "path": "source/history/README-streamlined-HUD.md",
+    "bytes": 30556,
+    "sha256": "5c0f12a2612cab95a3ccfe5754d32e7630163dedb95a5eac5abf6b240592db33"
+  },
+  {
+    "path": "source/history/README-surroundings.md",
+    "bytes": 7933,
+    "sha256": "cac942418bc563368ac16c4b37972ece3033f59fb58d5149bd19b509607f4750"
+  },
+  {
+    "path": "source/history/build-boardwalk-ground.py",
+    "bytes": 3331,
+    "sha256": "39df05940b3097142f5820ce19548f390e2639d9a6b0a61762b4ee7bcdb0efc2"
+  },
+  {
+    "path": "source/history/pre-57c-dropoff/README.md",
+    "bytes": 5198,
+    "sha256": "67c28e5e2933da0977bf741ac090fdf6ee434fe241780612c96325a102197c67"
+  },
+  {
+    "path": "source/history/pre-57c-dropoff/preview-neighbourhood.png",
+    "bytes": 851485,
+    "sha256": "9131df339256875fe53c5bb9294b864b7d3434bfd58d687e777638a732df173b"
+  },
+  {
+    "path": "source/history/pre-57c-dropoff/preview-plan.png",
+    "bytes": 1480452,
+    "sha256": "c608074c3d3b325510efe391dae44743f89816258d8eada23ec6a82ac745451b"
+  },
+  {
+    "path": "source/history/pre-57c-dropoff/preview.png",
+    "bytes": 1761683,
+    "sha256": "a3c1a71694acb25c03a2b5999fded07d46d9017467c016710a480caa61466b87"
+  },
+  {
+    "path": "source/history/pre-boundary-routes/preview-banks-only.png",
+    "bytes": 921967,
+    "sha256": "33ceec9b5dd80ecfa209504da6c3604971b25470270442fe252ea040f9269342"
+  },
+  {
+    "path": "source/history/pre-boundary-routes/preview-buffer-plan.png",
+    "bytes": 1187918,
+    "sha256": "e4487f44c337d33bb0f56e47b21d69ae235d4ea8088c76c1374f9b9ac5f9763f"
+  },
+  {
+    "path": "source/history/pre-boundary-routes/preview.png",
+    "bytes": 767545,
+    "sha256": "a4470c8d03c8a94f57f4b3a86fb23ffcc8df3f15cdfa41c8f19498fd4d84cce3"
+  },
+  {
+    "path": "source/history/pre-canal-realignment/README-previous.md",
+    "bytes": 6869,
+    "sha256": "cd3ac803fe2c6ce6776e7cc27a1385c3dd3ba7e4c7397c9c20fa903d3a62da15"
+  },
+  {
+    "path": "source/history/pre-canal-realignment/preview-plan.png",
+    "bytes": 1014364,
+    "sha256": "8d69b154c270ad6d012ec9aca52d0bba11046d3c210edbe0ee55fe12bfb6779c"
+  },
+  {
+    "path": "source/history/pre-canal-realignment/preview.png",
+    "bytes": 1160897,
+    "sha256": "c7162a3e87446552b02ce2239506b7482b1cdcb2683ad0a592004004ade70296"
+  },
+  {
+    "path": "source/history/pre-canal30/README.md",
+    "bytes": 5508,
+    "sha256": "0ab16146c9a0afe9cdb4a93806d9bd637faa3dd827a2448c522131ad2051e009"
+  },
+  {
+    "path": "source/history/pre-canal30/preview.png",
+    "bytes": 209265,
+    "sha256": "87f1cc9986db2b021d531aae13df683b5a98227baa39dd51a6956b0e48be13e5"
+  },
+  {
+    "path": "source/history/pre-dover-alignment/README.md",
+    "bytes": 7099,
+    "sha256": "832312cdf2971c4ee2d2c39dbc35afbe34b3b456da3df853d5b5abffa95f3d77"
+  },
+  {
+    "path": "source/history/pre-dover-alignment/preview-boundary-plan.png",
+    "bytes": 833783,
+    "sha256": "f14f5af0541fbd0b741e5a50d86c594e11710f841ec3da5f0c9dac3e32e0f148"
+  },
+  {
+    "path": "source/history/pre-dover-alignment/preview.png",
+    "bytes": 925348,
+    "sha256": "03fa54ff3ed9bf9a1d0e303985e9cd2699dcf48c2afc9ec8a1fb8501b3456fc1"
+  },
+  {
+    "path": "source/history/pre-grass-trim/README.md",
+    "bytes": 7476,
+    "sha256": "5b7b0567f6a082da71f08ba08cb4537e8757a9cb78943af71d27e0a57f9081a8"
+  },
+  {
+    "path": "source/history/pre-grass-trim/preview-bridge-crossings.png",
+    "bytes": 527963,
+    "sha256": "3a96bc10095fd7a057897e53cfe7c6eee33f1123d4904cde1cd5cc431f121ba5"
+  },
+  {
+    "path": "source/history/pre-grass-trim/preview-plan.png",
+    "bytes": 601955,
+    "sha256": "0aed76c8c872d8eb155ca0d51af30d03e846d27c489ba22d578eb53bf1639098"
+  },
+  {
+    "path": "source/history/pre-grass-trim/preview-west-bank.png",
+    "bytes": 1116952,
+    "sha256": "655d755d758c0d64f00f62f58bbcffdc40e28a393148f91a65842b1fee1361a5"
+  },
+  {
+    "path": "source/history/pre-grass-trim/preview.png",
+    "bytes": 848565,
+    "sha256": "7b60da33036fb111e9935e32c0657006d250fbb0b07e9474f5c07a4bfe648496"
+  },
+  {
+    "path": "source/history/pre-green-road-spine/README.md",
+    "bytes": 5644,
+    "sha256": "ce5b2c79e44dc27eea26c89f7bc54a863ff3b888ab266c648214a82d4e400ab4"
+  },
+  {
+    "path": "source/history/pre-green-road-spine/boardwalk-ground.json",
+    "bytes": 55946,
+    "sha256": "6f1d7960e0428d26de52321a3860256e0de787ea30589ee89166298e05ead61b"
+  },
+  {
+    "path": "source/history/pre-green-road-spine/preview-retained-park.png",
+    "bytes": 1276710,
+    "sha256": "325f97c6108a566cf0589f211f1964a600f7f111f0bd411d47f6f5c0a869db83"
+  },
+  {
+    "path": "source/history/pre-green-road-spine/preview.png",
+    "bytes": 1176613,
+    "sha256": "a3032f6a34de70a181b99fb827617b3a274786e55bae67975d7b051c35a6635d"
+  },
+  {
+    "path": "source/history/previews-before-green-buffer/preview-57A-57D.png",
+    "bytes": 1305631,
+    "sha256": "93a5ecf1b14b2a9cc3db42fa7f0bc10cbea9d1c75cc5ca779fa29740856bb445"
+  },
+  {
+    "path": "source/history/previews-before-green-buffer/preview-banks-only.png",
+    "bytes": 827296,
+    "sha256": "0e289a9a09013acd3a60531cf6815f2a672f5f2834f5f7cdee648f31d61c7bc1"
+  },
+  {
+    "path": "source/history/previews-before-green-buffer/preview-connected-gardens.png",
+    "bytes": 975937,
+    "sha256": "d10a83e87d53df80d589c545c9b35d8b5b09361dec2e2105afd9ff13d5d2f8ad"
+  },
+  {
+    "path": "source/history/previews-before-green-buffer/preview.png",
+    "bytes": 1018025,
+    "sha256": "4c01a51f104f234dc1269de468a6e13924271c3afcdaf3ba24ab9250837bab7f"
+  },
+  {
+    "path": "source/history/sky-garden-first-browser-attempt.json",
+    "bytes": 1277,
+    "sha256": "1e3287f7a721e47ff618f33f9f999dbfbae892c9ab4bea20d52e661176803893"
+  },
+  {
+    "path": "source/hud-mobile-lato-regression.json",
+    "bytes": 3191,
+    "sha256": "6ba73986d4a122bf70213d5bcfda8c271896e3996a9554dc735f1b254d0f8f73"
+  },
+  {
+    "path": "source/hud-picker-regression.txt",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/hud-preservation-check.json",
+    "bytes": 3717,
+    "sha256": "c64e89ac341464bccb858aa86e064c4861d797705b931af08f6e92ac4438e1fe"
+  },
+  {
+    "path": "source/hud-tooltip-regression.txt",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/hud-window-regression.txt",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/mobile-lato-picker-regression.json",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/mobile-lato-qa.json",
+    "bytes": 4438,
+    "sha256": "e01bad62c4a7220bd5caca674f48755a6fc4ec8b1ec2305bc9166cf5c8dbf6b3"
+  },
+  {
+    "path": "source/mobile-lato-tooltip-regression.txt",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/mobile-lato-ui-tests.json",
+    "bytes": 3191,
+    "sha256": "6ba73986d4a122bf70213d5bcfda8c271896e3996a9554dc735f1b254d0f8f73"
+  },
+  {
+    "path": "source/mobile-lato-window-regression.txt",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/model-data.json",
+    "bytes": 7824976,
+    "sha256": "7a1f69aa38f9974677ada8bdd02a300179682dac6e27c50f83e2c545b2313e11"
+  },
+  {
+    "path": "source/qa-results.json",
+    "bytes": 1872,
+    "sha256": "dd9afae2271f1a0730a8b2ddbcef2f18d9b3fdc1750746d3f243c290510e32f4"
+  },
+  {
+    "path": "source/road-spine-data.json",
+    "bytes": 41848,
+    "sha256": "a3630f3d67ccf003921be79ccb693fa520692b5f4f214260ec19b1b04fab49af"
+  },
+  {
+    "path": "source/sky-garden-browser-test-log.txt",
+    "bytes": 2658,
+    "sha256": "7e859931c5c83d0918570b92638a8c6defe7f8912fb78b40314b087ad4e247ce"
+  },
+  {
+    "path": "source/sky-garden-browser-tests.json",
+    "bytes": 6332,
+    "sha256": "40d5c80da863f6af5c0de28f46e98437da0b6f2a270483dd1ef9b04f327dcd21"
+  },
+  {
+    "path": "source/sky-garden-connectivity-tests.json",
+    "bytes": 1139,
+    "sha256": "e0903308217d8894a07640e56db8e98a4ae32c78ea6986d142f1014292f7b6e7"
+  },
+  {
+    "path": "source/sky-garden-context-regression.txt",
+    "bytes": 1341,
+    "sha256": "f7a86976b350d55d467e20382796e97d47a7d43c089e60e4b32d1d6ec13db955"
+  },
+  {
+    "path": "source/sky-garden-geometry-test-log.txt",
+    "bytes": 1551,
+    "sha256": "1606ec364b322b4450b9ee2c7dff1764974161ef5226d237780425347c7dbc12"
+  },
+  {
+    "path": "source/sky-garden-geometry-tests.json",
+    "bytes": 4259,
+    "sha256": "7589c4ac0853688ea0cc171c797e177d1386c57150d6499be90d60ed80058747"
+  },
+  {
+    "path": "source/sky-garden-layout.json",
+    "bytes": 469418,
+    "sha256": "927851bde0899b994dbd88a0a066d25f0888f4e3bd8fe8724da38ecd82c20897"
+  },
+  {
+    "path": "source/sky-garden-picker-regression.json",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/sky-garden-preservation-tests.json",
+    "bytes": 604,
+    "sha256": "29ebde52ea44219e847dc9e57ddc8166aebe0289fb44df2171b708231f8045d1"
+  },
+  {
+    "path": "source/sky-garden-qa-summary.json",
+    "bytes": 1057,
+    "sha256": "fc5e36cc36e1adb0e0e68c538877b3aaf6b7e89278be6d22e57e7998ae19d162"
+  },
+  {
+    "path": "source/sky-garden-routing-check.png",
+    "bytes": 2192039,
+    "sha256": "1796c8b325b22f903b6f87f334cfe2e37ff384d158611d28828933cee342223e"
+  },
+  {
+    "path": "source/sky-garden-tooltip-regression.txt",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/sky-garden-window-regression.txt",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/station-alignment.json",
+    "bytes": 2865,
+    "sha256": "1dc80540991e34e928ad47a164dae6d8fcbff80fe9a7537462b7ac6f78ffc15b"
+  },
+  {
+    "path": "source/streamlined-hud-picker-regression.txt",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/streamlined-hud-qa.json",
+    "bytes": 4607,
+    "sha256": "929e6814d082369dae119678aec98090c5acbdc287cdf148034d1dac44705b1c"
+  },
+  {
+    "path": "source/streamlined-hud-tooltip-regression.txt",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/streamlined-hud-ui-tests.json",
+    "bytes": 5204,
+    "sha256": "23951047e1a125c3adec37fa7eaf7b1290a4fa1b49ad31a623946dfe5e55fbcf"
+  },
+  {
+    "path": "source/streamlined-hud-window-regression.txt",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/surroundings-browser-test-log.txt",
+    "bytes": 2309,
+    "sha256": "8987104be5fbdfb2a7b8630b2664df95f74e47b40adbae037f88b31f8e8ae8ff"
+  },
+  {
+    "path": "source/surroundings-browser-tests.json",
+    "bytes": 301,
+    "sha256": "eb23d35169e9664cb1068b65d3a596ce7fe40bcdf66507565cfe344fdf51d7a8"
+  },
+  {
+    "path": "source/surroundings-data.json",
+    "bytes": 145817,
+    "sha256": "e848c41046b309dd152feac223eaab1757d0b678cff37d9a97d612503d981694"
+  },
+  {
+    "path": "source/surroundings-geometry-test-log.txt",
+    "bytes": 1341,
+    "sha256": "f7a86976b350d55d467e20382796e97d47a7d43c089e60e4b32d1d6ec13db955"
+  },
+  {
+    "path": "source/surroundings-geometry-tests.json",
+    "bytes": 3082,
+    "sha256": "f1afa99a2563023fe77cddf3266e2e42c2c965d19a542536759cfcf4f98235c0"
+  },
+  {
+    "path": "source/surroundings-package-check.json",
+    "bytes": 280,
+    "sha256": "799f6509a0e26ab017f5550350eb0583670d42377ab9ed257f579365e85cff5d"
+  },
+  {
+    "path": "source/surroundings-picker-regression.txt",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/surroundings-preservation-check.json",
+    "bytes": 1662,
+    "sha256": "b41bf6ae823b78ab8322eb81a36958c454cd630801c04c399241c1d3779013ba"
+  },
+  {
+    "path": "source/surroundings-qa.json",
+    "bytes": 1384,
+    "sha256": "a898b1fedfee96337f47153c7be649fe7f74944e0ee5f1fe1cb4bc1bceda1b28"
+  },
+  {
+    "path": "source/surroundings-registration-check.json",
+    "bytes": 203,
+    "sha256": "b202d54a25c9d05f70234ebd84f03408af9aeb7341c459adfe97ebd2437536e1"
+  },
+  {
+    "path": "source/surroundings-tooltip-regression.txt",
+    "bytes": 1628,
+    "sha256": "3e147c5143949bb7d458213671bdd4ce082003166fa54bbc04b6062fd69290f0"
+  },
+  {
+    "path": "source/surroundings-window-regression.txt",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/sync-model-data.py",
+    "bytes": 3113,
+    "sha256": "2a66468863ff6be62268597cc8ac627fa837ff0bc1188848cf9339a7c8a68022"
+  },
+  {
+    "path": "source/sync-surroundings-data.py",
+    "bytes": 1045,
+    "sha256": "5663d1ef987695b493c2a94b6c99bac3932c65ddf4e6d3c10d4b61ec9faf2829"
+  },
+  {
+    "path": "source/test-boardwalk-browser.py",
+    "bytes": 2783,
+    "sha256": "5284b66ff5216ade2531d844ae8a71a8f75fcfca0cf69ead294a15b17d8e9db2"
+  },
+  {
+    "path": "source/test-boardwalk.cjs",
+    "bytes": 3280,
+    "sha256": "22921eb0471ba1f44f27711b056b6dba5f99362ae443b2355b3143beca80980e"
+  },
+  {
+    "path": "source/test-boundary-browser.py",
+    "bytes": 7201,
+    "sha256": "3ac83acef1ea520b6045a6f8a973863404c21df14a4280415b5d1014db2dc4fb"
+  },
+  {
+    "path": "source/test-boundary-preservation.cjs",
+    "bytes": 3376,
+    "sha256": "108b76a1807c869714b4758c651da355a733e9b7562b1a8b325581e4aae4b654"
+  },
+  {
+    "path": "source/test-boundary-routes.py",
+    "bytes": 6072,
+    "sha256": "584647978035c738cafb52420c4e50e85fff10775f0e932c37260a64fc34b5db"
+  },
+  {
+    "path": "source/test-canal-browser.py",
+    "bytes": 4834,
+    "sha256": "1b6b0eebefc5d2973629bc6f580b29c2b5d3f33f9d39e01c0a899a38d791ad51"
+  },
+  {
+    "path": "source/test-canal-geometry.py",
+    "bytes": 4710,
+    "sha256": "845fc7f6264ede52a385c6589e7e091f1114ae3f8da6ae1d79d54150be30059c"
+  },
+  {
+    "path": "source/test-canal-preservation.cjs",
+    "bytes": 3441,
+    "sha256": "f9a59c255a76b26c94453550f7c84800972a2ea95525b9f7b1d79748bb7a7a60"
+  },
+  {
+    "path": "source/test-canal30-browser.py",
+    "bytes": 8026,
+    "sha256": "9c84c2d84babac20f3b18bf7577d6648b3b8906541054b5c0c381fca69e2db8b"
+  },
+  {
+    "path": "source/test-canal30-geometry.py",
+    "bytes": 5704,
+    "sha256": "ba091fc6542f1c6ea269930dadf859850a0b8e102f031020fb57ad33076302f8"
+  },
+  {
+    "path": "source/test-canal30-preservation.cjs",
+    "bytes": 4558,
+    "sha256": "f28c8c8b118adc9d6800521132b9182c8027698a5cfe5858f51947442cec370f"
+  },
+  {
+    "path": "source/test-dover-alignment-browser.py",
+    "bytes": 7688,
+    "sha256": "bb1f86caa064d3ea312dc2eff8845cb81e2b66440627f0539cf13fc031639c56"
+  },
+  {
+    "path": "source/test-dover-alignment.cjs",
+    "bytes": 6700,
+    "sha256": "7e590dd45fb7c4d24ae3e71140f9bacc068a6247fba14b422689e36c632b2f0a"
+  },
+  {
+    "path": "source/test-dropoff57-browser.py",
+    "bytes": 7266,
+    "sha256": "d6423f106d1227a6bc4f1a2dc54bfff9bbe8ca9d96ed956fb787f4015598d784"
+  },
+  {
+    "path": "source/test-dropoff57-geometry.py",
+    "bytes": 2756,
+    "sha256": "7d97e86a4a97bf1b888bec4ad24264614907c08d28a2954e1a35ddde664abad6"
+  },
+  {
+    "path": "source/test-dropoff57.cjs",
+    "bytes": 7806,
+    "sha256": "20f4ae22892b7bc107ee5acbe90cf5f4a72ae23b4408488c114214986050ca95"
+  },
+  {
+    "path": "source/test-grass-trim-5m.cjs",
+    "bytes": 5531,
+    "sha256": "a0efb4f53011d9975bbd0bb29f148816902715ca8b4d0e6e176e2ab960fa90b0"
+  },
+  {
+    "path": "source/test-grass-trim-browser.py",
+    "bytes": 5387,
+    "sha256": "b5b7637768fee22a071dbe39f93d54e17ebfc6607c93c1c2020cc0ef1da2c7b6"
+  },
+  {
+    "path": "source/test-grass-trim-geometry.py",
+    "bytes": 3564,
+    "sha256": "7473277237786595481ee8557155b04ea1f2ee72cbdf9ebe8552c1c7b4676090"
+  },
+  {
+    "path": "source/test-green-buffer-browser.py",
+    "bytes": 7361,
+    "sha256": "5f912e8dd352544e13d72f26413dcc78acec3bd90dccdd9dbbda577afd22e118"
+  },
+  {
+    "path": "source/test-green-buffer.cjs",
+    "bytes": 5312,
+    "sha256": "96d5a309ed515db3a833c82b12eedf0f011fa08a5365657702b17a3959f22bdd"
+  },
+  {
+    "path": "source/test-green-spine-browser.py",
+    "bytes": 7612,
+    "sha256": "ea4a746c3b801bbcbfc8cf610ab93701523203dbe77997a7431ba00d608ce3e3"
+  },
+  {
+    "path": "source/test-green-spine-geometry.py",
+    "bytes": 4782,
+    "sha256": "2ccb4cbc2d1b8b80baf22b189ee4013ed953c2aa11c3876dfec3d0ff919c0e22"
+  },
+  {
+    "path": "source/test-green-spine-runtime.cjs",
+    "bytes": 5405,
+    "sha256": "6f2a4ae909d02c0b82251d79bcaa6cda4b648dc8af9cea6e45d064b834cda17a"
+  },
+  {
+    "path": "source/test-mobile-lato.py",
+    "bytes": 10611,
+    "sha256": "5bf93ffd93da5f39ddbc8a58ed568f3e26f178c11b1d8e34f3e9bcd70ed2155e"
+  },
+  {
+    "path": "source/test-sky-garden-connectivity.py",
+    "bytes": 3225,
+    "sha256": "4fefa2a69c3752ca3a1f28d4528c0396078cb19056312635aaee89114f53fbde"
+  },
+  {
+    "path": "source/test-sky-gardens-browser.py",
+    "bytes": 16524,
+    "sha256": "7c388c80e4f8b6e9c20a668e9d62d667f28912467dcba7234307ed291605dadd"
+  },
+  {
+    "path": "source/test-sky-gardens.cjs",
+    "bytes": 4437,
+    "sha256": "0784902b4a6c83049723b5a80013e24ff352f13163f5ff419e1f3092d186078d"
+  },
+  {
+    "path": "source/test-surroundings-browser.py",
+    "bytes": 13998,
+    "sha256": "241af9264bd609d7ee6bab52e5df004502f955e60c4c63487c45cd3c77b69098"
+  },
+  {
+    "path": "source/test-surroundings.cjs",
+    "bytes": 6310,
+    "sha256": "5edc8f7cb9dffa2c43533ec41df77146e234dcfad1eaf1713d00bfe19d453108"
+  },
+  {
+    "path": "source/test-unit-hud.py",
+    "bytes": 15975,
+    "sha256": "69ab164cdec28f34d86eaacff1c24a2603c2ec6b67bdabb47de838969d2f3b98"
+  },
+  {
+    "path": "source/test-unit-picker.cjs",
+    "bytes": 2711,
+    "sha256": "96e331664e92f2c5b5b01251b1a0df04dc762c6c46c006bbc08c5002a49fa02a"
+  },
+  {
+    "path": "source/test-unit-tooltip.cjs",
+    "bytes": 9522,
+    "sha256": "2b8bbc64c36815cc7ec1958cf14444e6030b96195386fb7cf7c042d0df38a0b2"
+  },
+  {
+    "path": "source/test-window-layout.cjs",
+    "bytes": 4938,
+    "sha256": "585ea81260b6845e831e6723364c1800e73834ac469fe65a4e4c8561943da12c"
+  },
+  {
+    "path": "source/tooltip-picker-regression.json",
+    "bytes": 918,
+    "sha256": "0c80cd65c557b1cd20002c152bbbb88b2477726ef074ce9a71290ef8510ae88f"
+  },
+  {
+    "path": "source/tooltip-window-regression.txt",
+    "bytes": 1258,
+    "sha256": "da4a39ab40705cc4a1eb5d3c19fa7627b867078f60c67d05ee5e2d4927346fd3"
+  },
+  {
+    "path": "source/unit-hud-qa.json",
+    "bytes": 1730,
+    "sha256": "7713a16101888cc5c472ecc0d2eaa468f2c559c5be1e6f52b31385ea6ac0840b"
+  },
+  {
+    "path": "source/unit-hud-ui-tests.json",
+    "bytes": 4243,
+    "sha256": "96fa134fb4a547c42105827b4c151b97dac50c62d7904ec09a6663ef8c68b2a2"
+  },
+  {
+    "path": "source/unit-perspective-qa.json",
+    "bytes": 6357,
+    "sha256": "ac634507ecedeec7b6d4c3c97aa6d881d68ab7394567833dce642dc142119afc"
+  },
+  {
+    "path": "source/unit-tooltip-geometry-tests.json",
+    "bytes": 2662,
+    "sha256": "8408bb104b8871330e1402385976ac3db3ae1134aefb71fb32b57b765a0c67de"
+  },
+  {
+    "path": "source/unit-tooltip-qa.json",
+    "bytes": 1858,
+    "sha256": "84045355f3cecf951bfe4e87fd733e5ee338ea60ef880414cb14c837a42ecc79"
+  },
+  {
+    "path": "source/vista-tracing-check.png",
+    "bytes": 834783,
+    "sha256": "80933a169dda5db33d1990b715eb937ca91ed23bcf1d4017bdf7fa2ea9e44e16"
+  },
+  {
+    "path": "source/west-canal-data.json",
+    "bytes": 120573,
+    "sha256": "0ee71d8d8224d409440668f43f6b14c6e13bac6a9bca24c36bbede7439b18565"
+  },
+  {
+    "path": "source/window-correction-qa.json",
+    "bytes": 6844,
+    "sha256": "22b2df0fa6dd3d46c41b96948b4b263cd12ed17c221b8ff54ac9ebe147266ed6"
+  },
+  {
+    "path": "source/window-geometry-tests.json",
+    "bytes": 2658,
+    "sha256": "4634b3583d3f312e1ee5caf9ad5ed70f920856fc3bc521df7b0ca29f37f00763"
+  },
+  {
+    "path": "source/window-layout-summary.json",
+    "bytes": 5776,
+    "sha256": "a48989d43c4f30105be15f7c3ae50efa213f9001d791757359fac5cd71ddd139"
+  },
+  {
+    "path": "source/window-reference-trace.json",
+    "bytes": 19615,
+    "sha256": "be1a06dfd3d686769de82ecd373fa6fdbaf16e84dc122f246dd561d24df2cd39"
+  },
+  {
+    "path": "start-local-server.py",
+    "bytes": 971,
+    "sha256": "ae68135532cc60f802ffa61eaa770fa872d74fa8979af78cb1ec6ede0990b863"
+  }
+]

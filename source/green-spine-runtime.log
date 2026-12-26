@@ -1,0 +1,19 @@
+PASS Residential, sky-garden, carpark, station and train instances unchanged
+PASS Protected static geometry unchanged
+PASS Every ground vertex, normal and UV is unchanged
+PASS All water vertices and materials unchanged
+PASS All opening audit entries unchanged
+PASS All selectable building bounds unchanged
+PASS Scene labels unchanged, including earlier removals
+PASS Active Banks upper surface uses grass instead of timber
+PASS No active timber material remains on the Banks ground
+PASS Both road sections rendered on the intended layers
+PASS Actual down-rays hit the road throughout its length
+PASS New road surfaces cannot be selected as flats
+PASS Vista tie-in hides with surroundings
+PASS Banks continuation remains visible by default
+PASS Only planting in the link clearance corridor is removed
+PASS Existing trees elsewhere are not resampled
+PASS No remaining tree trunks grow on the road
+PASS All rendered coordinates and metadata are finite
+COMPLETE 18 runtime/preservation checks

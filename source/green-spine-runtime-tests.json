@@ -1,0 +1,79 @@
+{
+  "passed": 18,
+  "tests": [
+    {
+      "test": "Residential, sky-garden, carpark, station and train instances unchanged",
+      "pass": true
+    },
+    {
+      "test": "Protected static geometry unchanged",
+      "pass": true
+    },
+    {
+      "test": "Every ground vertex, normal and UV is unchanged",
+      "pass": true
+    },
+    {
+      "test": "All water vertices and materials unchanged",
+      "pass": true
+    },
+    {
+      "test": "All opening audit entries unchanged",
+      "pass": true
+    },
+    {
+      "test": "All selectable building bounds unchanged",
+      "pass": true
+    },
+    {
+      "test": "Scene labels unchanged, including earlier removals",
+      "pass": true
+    },
+    {
+      "test": "Active Banks upper surface uses grass instead of timber",
+      "pass": true
+    },
+    {
+      "test": "No active timber material remains on the Banks ground",
+      "pass": true
+    },
+    {
+      "test": "Both road sections rendered on the intended layers",
+      "pass": true
+    },
+    {
+      "test": "Actual down-rays hit the road throughout its length",
+      "pass": true,
+      "sampleCount": 31
+    },
+    {
+      "test": "New road surfaces cannot be selected as flats",
+      "pass": true
+    },
+    {
+      "test": "Vista tie-in hides with surroundings",
+      "pass": true
+    },
+    {
+      "test": "Banks continuation remains visible by default",
+      "pass": true
+    },
+    {
+      "test": "Only planting in the link clearance corridor is removed",
+      "pass": true,
+      "treesRemoved": 34
+    },
+    {
+      "test": "Existing trees elsewhere are not resampled",
+      "pass": true
+    },
+    {
+      "test": "No remaining tree trunks grow on the road",
+      "pass": true
+    },
+    {
+      "test": "All rendered coordinates and metadata are finite",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "method": "Actual Chromium/WebGL2 using SwiftShader under Xvfb; reduced test pixel density; external fonts blocked. No renderer stub.",
+  "tests": [
+    {
+      "test": "Viewer starts with a genuine WebGL2 context",
+      "pass": true
+    },
+    {
+      "test": "Surroundings remain hidden by default",
+      "pass": true
+    },
+    {
+      "test": "Banks renders with the same green/grass material as its neighbours",
+      "pass": true
+    },
+    {
+      "test": "Neighbouring projects remains above Viewpoints",
+      "pass": true
+    },
+    {
+      "test": "Banks portion of the road exists on the always-visible layer",
+      "pass": true
+    },
+    {
+      "test": "New road-link viewpoint enables surroundings",
+      "pass": true
+    },
+    {
+      "test": "Vista portion is rendered as non-interactive context",
+      "pass": true
+    },
+    {
+      "test": "Pavement is one lane each way",
+      "pass": true
+    },
+    {
+      "test": "Context can still be hidden",
+      "pass": true
+    },
+    {
+      "test": "The live model includes the five-metre trim",
+      "pass": true
+    },
+    {
+      "test": "Full-canal preset still enables surroundings",
+      "pass": true
+    },
+    {
+      "test": "Retained-park trim uses its existing optional layer",
+      "pass": true
+    },
+    {
+      "test": "The 30-metre width and both-bank paths are retained",
+      "pass": true
+    },
+    {
+      "test": "Removed infrastructure labels remain absent",
+      "pass": true
+    },
+    {
+      "test": "Dover retains plaza midpoint alignment",
+      "pass": true
+    },
+    {
+      "test": "Banks #315 remains pickable in the rendered scene",
+      "pass": true
+    },
+    {
+      "test": "Hover still displays the unit number",
+      "pass": true
+    },
+    {
+      "test": "Fa\u00e7ade selection enters Unit Perspective Mode",
+      "pass": true
+    },
+    {
+      "test": "Minimising the HUD preserves the viewpoint",
+      "pass": true
+    },
+    {
+      "test": "Return to estate exits unit mode",
+      "pass": true
+    },
+    {
+      "test": "No pending WebGL errors",
+      "pass": true
+    },
+    {
+      "test": "No uncaught JavaScript errors or missing resources",
+      "pass": true
+    },
+    {
+      "test": "Reset returns to the original hidden-context default",
+      "pass": true
+    },
+    {
+      "test": "Olive logo and Lato styling retained",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

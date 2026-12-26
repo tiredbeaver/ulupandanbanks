@@ -1,0 +1,36 @@
+PASS The drop-off centre has not moved
+PASS Both radii are scaled to 80% of their previous values
+PASS New pad dimensions are 31.68 m by 23.68 m
+PASS 20% smaller linear dimensions produce 64% of previous pad area
+PASS The approach has exactly two points and is straight
+PASS The approach is exactly perpendicular to the rendered spine segment
+PASS The junction starts on the unmodified rendered spine
+PASS The approach retains a 7.0 m two-way pavement width
+PASS The road end overlaps the reduced pad rather than stopping short
+PASS The perimeter stripe has an open entrance mouth
+PASS All buildings, facades, sky bridges, carparks and MRT instances are unchanged
+PASS All protected static building and infrastructure geometry is unchanged
+PASS All accepted ground-plate meshes and materials are unchanged
+PASS The 30 m waterbody is unchanged
+PASS Every Vista, Glades and retained-park instance is unchanged
+PASS Every optional-context triangle is unchanged
+PASS The continuous three-development road link data is unchanged
+PASS Every window and unit assignment is unchanged
+PASS Selectable building bounds and labels are unchanged
+PASS All other amenities, including the Vista and 58 drop-offs, are unchanged
+PASS The named drop-off canopy is 20% smaller horizontally with unchanged roof height
+PASS No trees elsewhere in the model have been resampled
+PASS Any removed trees were within the new approach clearance
+PASS No tree trunks occupy the new approach
+PASS Down-rays hit continuous new pavement across both lanes
+PASS The spur cannot be selected as a flat
+PASS All generated geometry is finite
+PASS index.html remains byte-for-byte unchanged
+PASS css/style.css remains byte-for-byte unchanged
+PASS js/engine.js remains byte-for-byte unchanged
+PASS js/frontage.js remains byte-for-byte unchanged
+PASS js/surroundings.js remains byte-for-byte unchanged
+PASS js/unit-perspective.js remains byte-for-byte unchanged
+PASS js/picking.js remains byte-for-byte unchanged
+PASS js/app.js remains byte-for-byte unchanged
+COMPLETE 35 checks

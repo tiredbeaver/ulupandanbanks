@@ -1,0 +1,17 @@
+{
+  "method": "Actual model generation in Node with previous geometry hashes and rendered top triangle area; authoring-time polygon checks separate.",
+  "tests": [
+    "All instance buffers are unchanged",
+    "Non-ground static triangles are unchanged",
+    "Source canal, frontage, sky garden and five-metre trim are unchanged",
+    "Unit assignments, window schedules, selectable bounds and labels unchanged",
+    "Deleted canal and MSCP labels stay absent",
+    "All generated geometry is finite",
+    "Reconstructed Banks top covers full safe polygon",
+    "Timber material appears on the Banks ground",
+    "Retained park still uses green grass material",
+    "Five-metre trim preserved and water width is 30 metres"
+  ],
+  "oldRenderedBanksTopArea": 15631.429367002866,
+  "newRenderedBanksTopArea": 46901.01540176892
+}

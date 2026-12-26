@@ -1,0 +1,92 @@
+{
+  "tests": [
+    {
+      "test": "Banks matches Vista/Glades grass colour and material",
+      "pass": true
+    },
+    {
+      "test": "Accepted boolean-clipped ground meshes are exactly unchanged",
+      "pass": true
+    },
+    {
+      "test": "All five-metre setback data and removed areas are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Entire 30m canal and both-bank paths unchanged",
+      "pass": true
+    },
+    {
+      "test": "Existing building and unit metadata unchanged",
+      "pass": true
+    },
+    {
+      "test": "Neighbouring buildings, station, routes and landscaping data unchanged",
+      "pass": true
+    },
+    {
+      "test": "Frontage roads, MRT and Ghim Moh Link data unchanged",
+      "pass": true
+    },
+    {
+      "test": "New road has a valid non-self-intersecting surface",
+      "pass": true
+    },
+    {
+      "test": "Two total traffic lanes at 3.6m each",
+      "pass": true
+    },
+    {
+      "test": "Road avoids Vista carpark and keeps more than 3m clearance",
+      "pass": true,
+      "clearanceMetres": 3.2986554894832287
+    },
+    {
+      "test": "Road does not touch residential footprints",
+      "pass": true
+    },
+    {
+      "test": "Road never enters the canal or its paths",
+      "pass": true
+    },
+    {
+      "test": "Vista anchor lies exactly on its existing road centreline",
+      "pass": true
+    },
+    {
+      "test": "Banks anchor equals the first point of the existing 58C main road",
+      "pass": true
+    },
+    {
+      "test": "Asphalt ends match existing road heights",
+      "pass": true
+    },
+    {
+      "test": "Visibility sections share exactly one seam",
+      "pass": true
+    },
+    {
+      "test": "Banks continuation is permanent and Vista tie-in is optional",
+      "pass": true
+    },
+    {
+      "test": "Vista, new link, Banks and Glades form ONE connected drivable spine",
+      "pass": true,
+      "components": 1
+    },
+    {
+      "test": "Covered-walkway 2 and its supports end outside the road",
+      "pass": true
+    },
+    {
+      "test": "No change to original ground-walk alignments",
+      "pass": true
+    },
+    {
+      "test": "Sidebar keeps Neighbouring projects before Viewpoints",
+      "pass": true
+    }
+  ],
+  "passed": 21,
+  "lengthMetres": 135.85674227865704
+}

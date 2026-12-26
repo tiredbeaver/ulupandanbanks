@@ -17,7 +17,7 @@
   function dist(p,a,b){let x=b[0]-a[0],z=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*z)/(x*x+z*z||1)));return Math.hypot(p[0]-a[0]-t*x,p[1]-a[1]-t*z);}
   const edgeDistance=(p,poly)=>Math.min(...poly.map((a,i)=>dist(p,a,poly[(i+1)%poly.length])));
   function tree(x,z,y,h,id,forest=false){
-   const marks=Object.fromEntries(Object.entries(sc.instances).map(([k,a])=>[k,a.length]));const trimmed=id===data.park.id&&y<.2&&U.GrassTrim.removed([x,z],'retainedPark'),blocked=y<.2&&(U.Canal.plantExcluded([x,z],h*.46)||trimmed);if(trimmed)U.GrassTrim.recordTree(sc,[x,z],h,id,'retainedPark');
+   const marks=Object.fromEntries(Object.entries(sc.instances).map(([k,a])=>[k,a.length]));const trimmed=id===data.park.id&&y<.2&&U.GrassTrim.removed([x,z],'retainedPark'),blocked=y<.2&&(U.Canal.plantExcluded([x,z],h*.46)||U.RoadSpine.plantExcluded([x,z],h*.46)||trimmed);if(trimmed)U.GrassTrim.recordTree(sc,[x,z],h,id,'retainedPark');
    const colors=forest?['#526940','#60774b','#6b8051','#557045']:['#6c7c43','#7f8a48','#839552'];let col=colors[Math.floor(rand()*colors.length)];
    sc.cylinder([x,y+h*.29,z],h*.025,h*.58,'#70624b',8,id);
    for(let k=0;k<3;k++){let a=k*2.094+rand(),d=k?h*.17:0;sc.sphere([x+Math.cos(a)*d,y+h*(.70+rand()*.08),z+Math.sin(a)*d],[h*.64,h*.55,h*.64],col,8,id);}if(blocked){for(const [k,n] of Object.entries(marks))sc.instances[k].length=n;}else treeCount++;
@@ -113,6 +113,7 @@
    const frontSegment=U.Frontage.config.segments.find(s=>s.key===project.key);
    const mainRoad=[U.Frontage.point(frontSegment.s0,U.Frontage.config.medianOffset),U.Frontage.point(frontSegment.s1,U.Frontage.config.medianOffset)];
    U.Frontage.add(sc,project.key);
+   if(project.key==='vista')U.RoadSpine.add(sc,'vista');
    if(project.key==='glades')U.BoundaryRoutes.add(sc,id);
    if(project.eastRoad&&project.key!=='glades'){const er=P(project,project.eastRoad);road(er,13.4,id,-.05,'#bcc0bb','#a9ada7');extraRoads.push(er);}
    for(const block of project.blocks){
@@ -237,6 +238,7 @@
   model.scene.labels.push(...sc.labels);model.scene.stats.contextBlocks=audit.blocks.length;model.scene.stats.contextTrees=treeCount;model.scene.stats.contextInstances=audit.instanceCount;
   audit.grassTrim=sc.grassTrimAudit;
   audit.frontage=sc.frontageAudit;
+  audit.roadSpine=sc.roadSpineAudit;
   audit.stations=sc.stationAudit||[];
   audit.boundaryRoutes=sc.boundaryRouteAudit;
   model.context={data,audit,projects,extent,T,ids:audit.blocks.map(b=>b.id)};return model.context;

@@ -1,0 +1,91 @@
+{
+  "tests": [
+    {
+      "test": "Reduced pad and approach are valid plan polygons",
+      "pass_": true
+    },
+    {
+      "test": "Two-way approach connects physically to the main spine",
+      "pass_": true
+    },
+    {
+      "test": "Two-way approach connects physically to the roundabout",
+      "pass_": true
+    },
+    {
+      "test": "Roundabout and approach form one connected pavement shape",
+      "pass_": true
+    },
+    {
+      "test": "The new approach does not intersect any residential footprint",
+      "pass_": true
+    },
+    {
+      "test": "The approach has at least 2.0 m clearance to the nearest wing",
+      "pass_": true,
+      "closest": [
+        {
+          "block": "57D",
+          "units": [
+            257,
+            259
+          ],
+          "distance": 2.013975349452264,
+          "overlap": 0.0
+        },
+        {
+          "block": "57A",
+          "units": [
+            213,
+            215
+          ],
+          "distance": 2.069675962511055,
+          "overlap": 0.0
+        },
+        {
+          "block": "57D",
+          "units": [
+            253,
+            255
+          ],
+          "distance": 4.56200164681317,
+          "overlap": 0.0
+        },
+        {
+          "block": "57A",
+          "units": [
+            217,
+            219
+          ],
+          "distance": 6.567756072032094,
+          "overlap": 0.0
+        }
+      ]
+    },
+    {
+      "test": "The smaller roundabout does not intersect any residential footprint",
+      "pass_": true
+    },
+    {
+      "test": "The scaled porch footprint fits wholly inside the reduced pad",
+      "pass_": true
+    },
+    {
+      "test": "The approach ends before the central drop-off porch",
+      "pass_": true
+    },
+    {
+      "test": "No canal water or paired-bank path polygon is touched",
+      "pass_": true
+    },
+    {
+      "test": "Edited geometry stays inside the Banks site parcel",
+      "pass_": true
+    },
+    {
+      "test": "The existing road spine is continuous through the junction",
+      "pass_": true
+    }
+  ],
+  "passed": 12
+}

@@ -1,0 +1,38 @@
+{
+  "release": "green-road-spine-1.0",
+  "checks": {
+    "geometry": {
+      "passed": 21,
+      "total": 21
+    },
+    "runtime": {
+      "passed": 18,
+      "total": 18
+    },
+    "browser": {
+      "passed": 24,
+      "total": 24
+    }
+  },
+  "regressions": {
+    "test-window-layout": 21,
+    "test-unit-picker": 10,
+    "test-unit-tooltip": 22,
+    "test-sky-gardens": 24,
+    "test-surroundings": 25
+  },
+  "regressionTotal": 102,
+  "groundMeshesPreserved": true,
+  "canalMeshesPreserved": true,
+  "banksGroundColor": "#8c9761",
+  "banksMaterial": 4,
+  "roadLinkLengthMetres": 135.85674227865704,
+  "roadWidthMetres": 7.2,
+  "lanesEachWay": 1,
+  "localReferencesValid": true,
+  "browserMethod": "Actual Chromium WebGL2 / SwiftShader under Xvfb; reduced screenshot pixel ratio, shadows off, external fonts blocked.",
+  "limitations": [
+    "Connection is model-relative, not surveyed or engineered.",
+    "Physical mobile devices, other browser engines and online font loading were not verified in this release."
+  ]
+}

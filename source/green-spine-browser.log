@@ -1,0 +1,27 @@
+/mnt/data/Ulu_Pandan_Banks_Green_Road_Spine/source/test-green-spine-browser.py:45: SyntaxWarning: invalid escape sequence '\/'
+  check('Removed infrastructure labels remain absent',p.locator('.model-label').evaluate_all('(es)=>es.every(e=>!/VIADUCT|COMMONWEALTH AVENUE WEST|GHIM MOH|ULU PANDAN CANAL|Roof garden \/ MSCP/i.test(e.textContent))'))
+PASS Viewer starts with a genuine WebGL2 context
+PASS Surroundings remain hidden by default
+PASS Banks renders with the same green/grass material as its neighbours
+PASS Neighbouring projects remains above Viewpoints
+PASS Banks portion of the road exists on the always-visible layer
+PASS New road-link viewpoint enables surroundings
+PASS Vista portion is rendered as non-interactive context
+PASS Pavement is one lane each way
+PASS Context can still be hidden
+PASS The live model includes the five-metre trim
+PASS Full-canal preset still enables surroundings
+PASS Retained-park trim uses its existing optional layer
+PASS The 30-metre width and both-bank paths are retained
+PASS Removed infrastructure labels remain absent
+PASS Dover retains plaza midpoint alignment
+PASS Banks #315 remains pickable in the rendered scene
+PASS Hover still displays the unit number
+PASS Façade selection enters Unit Perspective Mode
+PASS Minimising the HUD preserves the viewpoint
+PASS Return to estate exits unit mode
+PASS No pending WebGL errors
+PASS No uncaught JavaScript errors or missing resources
+PASS Reset returns to the original hidden-context default
+PASS Olive logo and Lato styling retained
+COMPLETE 24 browser checks

@@ -1,0 +1,25 @@
+PASS Sky garden is at level 34, not 35 or the tower roof
+PASS The two bridges form 58C–57A–57D in that order
+PASS All three blocks have explicit level-34 circulation
+PASS All 15 high-rise wings have clear-path planting data
+PASS Bridge endpoints fall inside their named garden wings
+PASS All new bridge dimensions are finite and positive
+PASS Bridge decks include real top / bottom / edge geometry
+PASS Rendered geometry has no nonfinite values
+PASS Counts / openings remain unchanged
+PASS No extra selectable building labels were added
+PASS Bridges have shared-space metadata, not residential ownership
+PASS L34-58C-57A: downward ray reaches the level-34 deck
+PASS L34-58C-57A: bridge is not a residential viewpoint target
+PASS L34-58C-57A: no invisible bridge remains in single-block isolation
+PASS L34-58C-57A: cut below level 34 hides the entire inter-block span
+PASS L34-58C-57A: centreline and landings are not blocked by old railings / planters
+PASS L34-58C-57A: underside is real geometry, not just a painted path
+PASS L34-57A-57D: downward ray reaches the level-34 deck
+PASS L34-57A-57D: bridge is not a residential viewpoint target
+PASS L34-57A-57D: no invisible bridge remains in single-block isolation
+PASS L34-57A-57D: cut below level 34 hides the entire inter-block span
+PASS L34-57A-57D: centreline and landings are not blocked by old railings / planters
+PASS L34-57A-57D: underside is real geometry, not just a painted path
+PASS No shared bridge geometry extends as invented columns to the ground
+COMPLETE 24 geometry / ray checks

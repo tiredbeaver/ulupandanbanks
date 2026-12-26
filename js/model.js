@@ -54,11 +54,57 @@
    }
   }
  }
+ // Targeted 57C-facing drop-off. The accepted spine is sampled exactly as
+ // before; only this spur, ellipse and named porch receive a plan adjustment.
+ function makeDropoff57(){
+  const c=D.dropoff57;if(!c)throw Error('Missing dropoff57 configuration');
+  const spine=smoothPath(c.spineControlMap.map(W),c.spineSamplesPerSpan),center=W(c.centerMap),radii=c.originalRadiiMetres.map(r=>r*c.planScale);
+  const i=c.junction.segmentIndex,A=spine[i],B=spine[i+1],length=Math.hypot(B[0]-A[0],B[1]-A[1]);
+  if(!A||!B||length<1e-6)throw Error('Invalid drop-off junction spine segment');
+  const tangent=[(B[0]-A[0])/length,(B[1]-A[1])/length],junction=mix(A,B,c.junction.fraction);
+  let direction=[tangent[1],-tangent[0]];
+  if(dot([center[0]-junction[0],center[1]-junction[1]],direction)<0)direction=direction.map(x=>-x);
+  const delta=[junction[0]-center[0],junction[1]-center[1]],aa=direction.reduce((sum,v,k)=>sum+(v/radii[k])**2,0),
+        bb=2*direction.reduce((sum,v,k)=>sum+delta[k]*v/radii[k]**2,0),cc=delta.reduce((sum,v,k)=>sum+(v/radii[k])**2,0)-1,disc=bb*bb-4*aa*cc;
+  if(!(disc>0))throw Error('The perpendicular approach must intersect the reduced pad');
+  const entryDistance=(-bb-Math.sqrt(disc))/(2*aa),approachLength=entryDistance+c.padOverlapMetres;
+  if(entryDistance<=0)throw Error('The drop-off junction must be outside the pad');
+  const end=[junction[0]+direction[0]*approachLength,junction[1]+direction[1]*approachLength],
+        polygon=Array.from({length:c.rimSegments},(_,i)=>{const a=i/c.rimSegments*Math.PI*2;return [center[0]+Math.cos(a)*radii[0],center[1]+Math.sin(a)*radii[1]];});
+  const lateral=[-direction[1],direction[0]],toLocal=p=>{const v=[p[0]-junction[0],p[1]-junction[1]];return [dot(v,direction),dot(v,lateral)];};
+  function plantExcluded(p,clearance=0){
+   const v=toLocal(p);return v[0]>=-clearance&&v[0]<=approachLength+clearance&&Math.abs(v[1])<=c.approachWidth/2+clearance;
+  }
+  // Cut the ellipse's paint line at the actual entrance instead of painting a
+  // closed kerb across the approach. This affects no pavement outside the pad.
+  function rimRuns(a,b){
+   const p=toLocal(a),q=toLocal(b),min=[0,-c.approachWidth/2-.10],max=[approachLength+2,c.approachWidth/2+.10];let lo=0,hi=1;
+   for(let k=0;k<2;k++){
+    const dv=q[k]-p[k];if(Math.abs(dv)<1e-10){if(p[k]<min[k]||p[k]>max[k])return [[a,b]];continue;}
+    let t0=(min[k]-p[k])/dv,t1=(max[k]-p[k])/dv;if(t0>t1)[t0,t1]=[t1,t0];lo=Math.max(lo,t0);hi=Math.min(hi,t1);if(lo>hi)return [[a,b]];
+   }
+   const runs=[];if(lo>1e-8)runs.push([a,mix(a,b,lo)]);if(hi<1-1e-8)runs.push([mix(a,b,hi),b]);return runs;
+  }
+  return {config:c,spine,center,radii,junction,tangent,direction,end,entryDistance,approachLength,approach:[junction,end],polygon,plantExcluded,rimRuns};
+ }
+ const dropoff57=makeDropoff57();U.Dropoff57=dropoff57;
+ function drawDropoff57(){
+  const d=dropoff57,c=d.config;
+  scene.strip(d.approach,c.approachWidth,.035,.10,C.road,9,0,6);
+  dashedPath(d.approach,.16,.12,.018,'#eae7d8',5.0,2.0,9);
+  scene.polygon(d.polygon,.035,.135,C.road,9,0,6);
+  for(let i=0;i<d.polygon.length;i++)for(const run of d.rimRuns(d.polygon[i],d.polygon[(i+1)%d.polygon.length]))scene.strip(run,.20,.15,.02,'#e9e7d6',9);
+  scene.dropoff57Audit={version:c.version,center:[...d.center],radii:[...d.radii],planScale:c.planScale,
+   junction:[...d.junction],spineTangent:[...d.tangent],approachDirection:[...d.direction],approach:d.approach.map(p=>[...p]),
+   approachWidth:c.approachWidth,approachLength:d.approachLength,entryDistance:d.entryDistance,
+   junctionAngleDegrees:Math.acos(Math.max(-1,Math.min(1,dot(d.tangent,d.direction))))*180/Math.PI,
+   polygon:d.polygon.map(p=>[...p]),canopyScale:c.planScale,scope:c.basis};
+ }
  let seed=63445;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
  function inside(p,poly){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>p[1])!==(b[1]>p[1]))&&(p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]))yes=!yes}return yes}
  function distanceSegment(p,a,b){let x=b[0]-a[0],z=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*z)/(x*x+z*z||1)));return Math.hypot(p[0]-a[0]-t*x,p[1]-a[1]-t*z)}
  function edgeDistance(p,poly){return Math.min(...poly.map((a,i)=>distanceSegment(p,a,poly[(i+1)%poly.length])))}
- function tree(x,z,y=0,size=7,block=0){const marks=Object.fromEntries(Object.entries(scene.instances).map(([k,a])=>[k,a.length]));const trimmed=block===0&&y<.2&&U.GrassTrim.removed([x,z],'banks'),blocked=y<.2&&(U.Canal.plantExcluded([x,z],size*.46)||trimmed);if(trimmed)U.GrassTrim.recordTree(scene,[x,z],size,block,'banks');let r=size*(.28+random()*.10);scene.cylinder([x,y+size*.28,z],.14+size*.018,size*.55,'#70624b',8,block);let col=C.tree[Math.floor(random()*C.tree.length)];for(let i=0;i<5;i++){let t=i*2.4+random(),rad=i?size*.18:0;scene.sphere([x+Math.cos(t)*rad,y+size*(.65+random()*.12),z+Math.sin(t)*rad],[r*2.1,r*(1.55+random()*.3),r*2.05],col,8,block)}if(blocked){for(const [k,n] of Object.entries(marks))scene.instances[k].length=n;}else scene.stats.trees++;}
+ function tree(x,z,y=0,size=7,block=0){const marks=Object.fromEntries(Object.entries(scene.instances).map(([k,a])=>[k,a.length]));const trimmed=block===0&&y<.2&&U.GrassTrim.removed([x,z],'banks'),blocked=y<.2&&(U.Canal.plantExcluded([x,z],size*.46)||U.RoadSpine.plantExcluded([x,z],size*.46)||dropoff57.plantExcluded([x,z],size*.46)||trimmed);if(trimmed)U.GrassTrim.recordTree(scene,[x,z],size,block,'banks');let r=size*(.28+random()*.10);scene.cylinder([x,y+size*.28,z],.14+size*.018,size*.55,'#70624b',8,block);let col=C.tree[Math.floor(random()*C.tree.length)];for(let i=0;i<5;i++){let t=i*2.4+random(),rad=i?size*.18:0;scene.sphere([x+Math.cos(t)*rad,y+size*(.65+random()*.12),z+Math.sin(t)*rad],[r*2.1,r*(1.55+random()*.3),r*2.05],col,8,block)}if(blocked){for(const [k,n] of Object.entries(marks))scene.instances[k].length=n;}else scene.stats.trees++;}
  function rail(a,b,y,block=0,cat=6,color=C.trim){let dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(len<.3)return;let u=[dx/len,dz/len],v=[-u[1],u[0]],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];scene.orientedBox([m[0],y+1.06,m[1]],len,.07,.07,u,v,color,cat,block);scene.orientedBox([m[0],y+.22,m[1]],len,.055,.055,u,v,color,cat,block);for(let j=0;j<=Math.ceil(len/1.5);j++){let t=j/Math.ceil(len/1.5);scene.box([a[0]+dx*t,y+.62,a[1]+dz*t],[.055,.9,.055],color,cat,block)}}
  function outlineRail(poly,y,b,cat=6){for(let i=0;i<poly.length;i++)rail(poly[i],poly[(i+1)%poly.length],y,b,cat)}
  // Level-34 circulation is generated as one joined perimeter so landing railings
@@ -202,31 +248,28 @@
   scene.labels.push({kind:'block',text:name,position:[c[0],H+6.8,c[1]],block:id});
  }
  function site(){
-  let boundary=D.boundary.map(W);U.GrassTrim.render(scene,'banksSlab',-3.0,-.08,'#9b9980',0);U.GrassTrim.render(scene,'banksSlab',-.08,0,C.grass,0,4);
+  let boundary=D.boundary.map(W);U.GrassTrim.render(scene,'banksSlab',-3.0,-.08,'#9b9980',0);U.GrassTrim.render(scene,'banksSlab',-.08,0,D.groundFinish.banksColor,0,D.groundFinish.banksMaterial);
   // Pale context board and canal, with pedestrian / cycle ribbons following the drawing.
   // Keep the district plinth fully below the canal water and paths.
   scene.box([0,-4.3,4],[400,.8,350],'#d9d8ca',0,0);
   // Screenshot-driven green infill belongs beneath the rebuilt canal bank.
-  U.GrassTrim.render(scene,'banksInfill',.024,.024,C.grass,0,4);
+  U.GrassTrim.render(scene,'banksInfill',.024,.024,D.groundFinish.banksColor,0,D.groundFinish.banksMaterial);
   U.Canal.add(scene,'banks');
 
   // The former spur from Commonwealth Avenue West to Block 57A is simplified
   // into a pedestrian connection; the carriageway now begins deeper within the site.
   const internalApproach=smoothPath([[61,363],[47,405],[188,522],[345,600]].map(W),16);
-  const internalMain=smoothPath([[345,600],[435,659],[641,764],[891,910],[944,934]].map(W),18);
-  const roundaboutCenter=W([788,608]),roundaboutRx=19.8,roundaboutRz=14.8,roundabout=[];
-  const roundaboutLink=smoothPath([[435,659],[560,725],[692,673],[734,650],[788,608]].map(W),16);
-  for(let i=0;i<36;i++){let a=i/36*Math.PI*2;roundabout.push([roundaboutCenter[0]+Math.cos(a)*roundaboutRx,roundaboutCenter[1]+Math.sin(a)*roundaboutRz]);}
+  const internalMain=dropoff57.spine;
   scene.strip(internalApproach,2.65,.05,.08,C.path,9);
   scene.strip(internalMain,7.2,.035,.10,C.road,9,0,6);dashedPath(internalMain,.16,.12,.018,'#eae7d8',5.0,2.0,9);
-  scene.strip(roundaboutLink,7.0,.035,.10,C.road,9,0,6);dashedPath(roundaboutLink,.16,.12,.018,'#eae7d8',5.0,2.0,9);
-  scene.polygon(roundabout,.035,.10,C.road,9,0,6);scene.strip(roundabout.concat([roundabout[0]]),.20,.15,.02,'#e9e7d6',9);
+  drawDropoff57();
   // Shared highway, median viaduct and green buffer. Neighbouring sections
   // are generated on the same alignment by the optional context layer.
   U.Frontage.add(scene,'banks');
+  U.RoadSpine.add(scene,'banks');
   for(let [idx,path] of D.paths.entries()){
    let pts=path.map(W);scene.strip(pts,2.5,.05,.08,C.path,9);
-   if(idx%3!==0){scene.strip(pts,2.3,3.1,.20,'#c4ba9f',9);for(let j=1;j<pts.length;j++){let a=pts[j-1],b=pts[j],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let k=0;k<=Math.ceil(l/7);k++){let t=k/Math.ceil(l/7);let p=mix(a,b,t);scene.box([p[0],1.58,p[1]],[.20,3.16,.20],C.white,9)}}}
+   if(idx%3!==0)for(const run of U.RoadSpine.canopyRuns(idx,pts)){scene.strip(run,2.3,3.1,.20,'#c4ba9f',9);for(let j=1;j<run.length;j++){let a=run[j-1],b=run[j],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let k=0;k<=Math.ceil(l/7);k++){let t=k/Math.ceil(l/7);let p=mix(a,b,t);scene.box([p[0],1.58,p[1]],[.20,3.16,.20],C.white,9)}}}
   }
   // Source plan appears only on request. It occupies the same calibrated x/z coordinate system.
   const mapPoly=[[0,0],[1280,0],[1280,1176],[0,1176]],vv=mapPoly.map(p=>P(p,.23));scene.triangle(vv[0],vv[1],vv[2],[0,1,0],'#ffffff',12,0,7,[[0,1],[1,1],[1,0]]);scene.triangle(vv[0],vv[2],vv[3],[0,1,0],'#ffffff',12,0,7,[[0,1],[1,0],[0,0]]);
@@ -237,12 +280,11 @@
   for(let i=0;i<16;i++){let t=(i+.5)/16,a=mix(cp[0],cp[1],t),b=mix(cp[3],cp[2],t),point=mix(a,b,.26+(i%2)*.48);tree(point[0],point[1],ch+.3,3.2+random()*1.3)}
   let airwell=[[465,793],[761,947]].map(W);scene.strip(airwell,2.9,ch+.33,.09,'#5f6e5a',13);scene.strip(airwell,2.45,ch+.44,.04,'#454d45',13);
   for(let [pos,dim,label] of [[[333,673],[19,4.1,12],'59 · Bin centre'],[[310,733],[21,4.2,7],'60 · Substation']]){let q=P(pos,dim[1]/2);scene.box(q,dim,'#bab9a7',10,0,0,.54);scene.box([q[0],dim[1]+.12,q[2]],[dim[0]+.4,.25,dim[2]+.4],C.white,10,0,0,.54)}
-  scene.labels.push({kind:'place',text:'56 · Roof garden / MSCP',position:P([647,910],20),block:0});
-  scene.labels.push({kind:'place',text:'ULU PANDAN CANAL',position:P([660,198],0),block:0});
  }
  function amenities(){for(let amenity of D.amenities){let p=W(amenity.pos),x=p[0],z=p[1];
   if(amenity.kind==='pavilion'||amenity.kind==='dropoff'){
-   let r=amenity.kind==='dropoff'?6.4:7.0,shape=[];for(let i=0;i<7;i++){let a=i*Math.PI*2/7;shape.push([x+Math.cos(a)*r,z+Math.sin(a)*r*.75])}scene.polygon(shape,.02,.16,'#bcbaa5',10);for(let i=0;i<7;i++){let a=i*Math.PI*2/7;scene.box([x+Math.cos(a)*r*.82,1.8,z+Math.sin(a)*r*.6],[.25,3.6,.25],C.white,10)}scene.polygon(shape,3.7,3.95,'#a68e68',10);scene.box([x,.45,z],[3,.8,1],C.trim,10);
+   const planScale=amenity.name===dropoff57.config.canopyName?dropoff57.config.planScale:1;
+   let r=(amenity.kind==='dropoff'?6.4:7.0)*planScale,shape=[];for(let i=0;i<7;i++){let a=i*Math.PI*2/7;shape.push([x+Math.cos(a)*r,z+Math.sin(a)*r*.75])}scene.polygon(shape,.02,.16,'#bcbaa5',10);for(let i=0;i<7;i++){let a=i*Math.PI*2/7;scene.box([x+Math.cos(a)*r*.82,1.8,z+Math.sin(a)*r*.6],[.25*planScale,3.6,.25*planScale],C.white,10)}scene.polygon(shape,3.7,3.95,'#a68e68',10);scene.box([x,.45,z],[3*planScale,.8,planScale],C.trim,10);
   }else if(amenity.kind==='court'){
    scene.box([x,.13,z],[10,.16,15],'#babca6',10);for(let s of [-1,1]){scene.box([x+s*4.55,.23,z],[.09,.025,14.1],'#e9e6d6',10);scene.box([x,.23,z+s*7.05],[9.1,.025,.09],'#e9e6d6',10)}let ring=[];for(let i=0;i<=30;i++)ring.push([x+Math.cos(i/30*Math.PI*2)*1.8,z+Math.sin(i/30*Math.PI*2)*1.8]);scene.strip(ring,.08,.23,.02,'#e9e6d6',10);
   }else if(amenity.kind==='play'){
@@ -250,6 +292,9 @@
   }else{
    scene.cylinder([x,.11,z],5.6,.14,'#c3c0aa',10);for(let k=0;k<5;k++){let a=k*1.2,px=x+Math.cos(a)*3,pz=z+Math.sin(a)*3;scene.box([px,1.1,pz],[.09,2.2,.09],'#697368',10);scene.box([px+.65,2.1,pz],[1.4,.09,.09],'#697368',10);scene.box([px+1.3,1.1,pz],[.09,2.2,.09],'#697368',10);}}
  }}
+ // Retain the earlier planting sampling mask below to avoid resampling trees
+ // throughout Banks. The additional live spur-clearance test is in tree();
+ // the previous approach listed here is NOT rendered.
  function landscaping(){let boundary=D.boundary.map(W),polys=D.pairs.map(p=>p._world.poly),paths=D.paths.map(p=>p.map(W)),cp=D.carpark.map(W),placements=[];
   const internalApproach=smoothPath([[61,363],[47,405],[188,522],[345,600]].map(W),16),internalMain=smoothPath([[345,600],[435,659],[641,764],[891,910],[944,934]].map(W),18),roundaboutLink=smoothPath([[435,659],[560,725],[692,673],[734,650],[788,608]].map(W),16),road=[internalMain,roundaboutLink],auxPaths=[internalApproach];
   const roundaboutCenter=W([788,608]),roundaboutRx=19.8,roundaboutRz=14.8;
@@ -264,7 +309,7 @@
    for(let k=0;k<steps;k++){
     let t=(k+.5)/steps,q=mix(a,b,t),z=q[1]+1.2+random()*4.4;
     const radius=2.3+random()*2.1,p=[q[0],z],water=D.canal.map(W),pcn=D.parkConnector.map(W);
-    if(!U.GrassTrim.removed(p,'banks')&&!U.Canal.plantExcluded(p,radius*.65)&&!polys.some(poly=>inside(p,poly))&&!inside(p,water)&&!pcn.slice(1).some((b,j)=>distanceSegment(p,pcn[j],b)<4.6))scene.sphere([q[0],.85,z],[radius,1.8,2.6],C.tree[(i+k)%5]);
+    if(!U.GrassTrim.removed(p,'banks')&&!U.RoadSpine.plantExcluded(p,radius*.65)&&!U.Canal.plantExcluded(p,radius*.65)&&!polys.some(poly=>inside(p,poly))&&!inside(p,water)&&!pcn.slice(1).some((b,j)=>distanceSegment(p,pcn[j],b)<4.6))scene.sphere([q[0],.85,z],[radius,1.8,2.6],C.tree[(i+k)%5]);
    }
   }
  }

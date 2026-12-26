@@ -6130,18 +6130,21 @@
     "treeCount": 130,
     "sourceNote": "Park extent follows the site plan; tree locations and the natural-stream alignment are illustrative."
   },
-  "treeCount": 670,
-  "instanceCount": 61170,
-  "triangleCount": 45262,
+  "treeCount": 649,
+  "instanceCount": 61086,
+  "triangleCount": 45684,
   "grassTrim": {
     "setbackMetres": 5,
     "surfaces": [
       {
         "key": "retainedPark",
-        "area": 11932.35590206,
+        "area": 11922.504203740598,
         "bottom": -2.99,
         "top": 0.04,
-        "layerId": 300
+        "layerId": 300,
+        "canalClipped": true,
+        "material": 4,
+        "color": "#7d8e5d"
       }
     ],
     "removedTrees": [
@@ -6301,6 +6304,29 @@
       "grassColor": "#8a9c64"
     },
     "medianOffset": 123.2873840564417
+  },
+  "roadSpine": {
+    "version": "1.0-vista-banks-internal-link",
+    "lanesEachWay": 1,
+    "sections": [
+      {
+        "key": "vista",
+        "layerId": 110,
+        "start": [
+          -203.76217631,
+          -47.00563421
+        ],
+        "end": [
+          -165.45617973,
+          -46.09438849
+        ],
+        "startHeight": 0.22,
+        "endHeight": 0.20303796,
+        "length": 38.96058391,
+        "width": 7.2,
+        "triangles": 398
+      }
+    ]
   },
   "stations": [
     {

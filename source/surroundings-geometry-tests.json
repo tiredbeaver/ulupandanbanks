@@ -105,9 +105,9 @@
     }
   ],
   "stats": {
-    "contextInstances": 61170,
-    "contextTriangles": 45262,
-    "contextTrees": 670
+    "contextInstances": 61086,
+    "contextTriangles": 45684,
+    "contextTrees": 649
   },
   "limitations": [
     "Non-interactive contextual massing. Footprints and storey distributions are source-derived. Horizontal registration between independently drawn brochures is approximate, not surveyed. Red/green core accents follow the user brief. Typical storeys use the existing Banks 3.0m assumption.",

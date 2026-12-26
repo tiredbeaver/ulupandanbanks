@@ -1,0 +1,41 @@
+{
+  "release": "57C drop-off revision",
+  "runtimeChecks": 35,
+  "planGeometryChecks": 12,
+  "browserChecks": 19,
+  "regressionSuites": [
+    {
+      "suite": "test-window-layout",
+      "passed": 21
+    },
+    {
+      "suite": "test-unit-picker",
+      "passed": 10
+    },
+    {
+      "suite": "test-unit-tooltip",
+      "passed": 22
+    },
+    {
+      "suite": "test-sky-gardens",
+      "passed": 24
+    },
+    {
+      "suite": "test-surroundings",
+      "passed": 25
+    }
+  ],
+  "totalRegressionChecks": 102,
+  "htmlLocalReferencesChecked": 16,
+  "sourceEdition": "Ulu_Pandan_Banks_Green_Road_Spine",
+  "planScale": 0.8,
+  "padDimensionsMetres": [
+    31.68,
+    23.68
+  ],
+  "junctionAngleDegrees": 90,
+  "approachWidthMetres": 7,
+  "treesRemoved": 3,
+  "defaultVisibilityUnchanged": true,
+  "limitations": "Schematic dimensions; not an engineered swept-path design. Physical devices and other browser engines not retested."
+}

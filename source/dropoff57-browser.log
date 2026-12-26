@@ -1,0 +1,20 @@
+PASS Viewer starts with the genuine WebGL2 renderer
+PASS Surrounding projects are still hidden by default
+PASS Sidebar ordering is unchanged
+PASS The live drop-off has the reduced dimensions
+PASS The live approach joins the spine at 90 degrees
+PASS No old infrastructure labels have reappeared
+PASS Screen rays reach both new approach and pad
+PASS The three-development road-link preset still works
+PASS The full canal and paired paths remain intact
+PASS Banks unit 315 is still selectable
+PASS Hover retains unit numbers
+PASS Clicking the facade enters Unit Perspective Mode
+PASS The minimisable HUD keeps the camera fixed
+PASS Return to estate exits perspective mode
+PASS Reset preserves the initial hidden-context default
+PASS Green landscaping is retained
+PASS Olive logo and Lato styling remain
+PASS No pending WebGL errors
+PASS No uncaught JavaScript errors or missing local files
+COMPLETE 19 browser checks

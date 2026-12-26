@@ -1,0 +1,70 @@
+{
+  "version": "1.0-banks57c-dropoff",
+  "scope": "Drop-off porch 57 / roundabout fronting Banks 57C only. Twenty percent smaller in both horizontal dimensions; original centre and canopy heights retained.",
+  "centerMap": [
+    788,
+    608
+  ],
+  "originalRadiiMetres": [
+    19.8,
+    14.8
+  ],
+  "planScale": 0.8,
+  "rimSegments": 36,
+  "approachWidth": 7.0,
+  "spineControlMap": [
+    [
+      345,
+      600
+    ],
+    [
+      435,
+      659
+    ],
+    [
+      641,
+      764
+    ],
+    [
+      891,
+      910
+    ],
+    [
+      944,
+      934
+    ]
+  ],
+  "spineSamplesPerSpan": 18,
+  "junction": {
+    "segmentIndex": 37,
+    "fraction": 0.79
+  },
+  "padOverlapMetres": 1.25,
+  "canopyName": "Drop-off porch 57",
+  "basis": "Straight approach is normal to the actual rendered spine segment. The off-centre mouth avoids neighbouring wings without translating buildings or the drop-off centre. Dimensions and placement remain schematic, not an engineered vehicle-swept-path design.",
+  "reference": {
+    "previousApproachMap": [
+      [
+        435,
+        659
+      ],
+      [
+        560,
+        725
+      ],
+      [
+        692,
+        673
+      ],
+      [
+        734,
+        650
+      ],
+      [
+        788,
+        608
+      ]
+    ],
+    "previousSamplesPerSpan": 16
+  }
+}

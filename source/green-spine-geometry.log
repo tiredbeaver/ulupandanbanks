@@ -1,0 +1,22 @@
+PASS Banks matches Vista/Glades grass colour and material
+PASS Accepted boolean-clipped ground meshes are exactly unchanged
+PASS All five-metre setback data and removed areas are unchanged
+PASS Entire 30m canal and both-bank paths unchanged
+PASS Existing building and unit metadata unchanged
+PASS Neighbouring buildings, station, routes and landscaping data unchanged
+PASS Frontage roads, MRT and Ghim Moh Link data unchanged
+PASS New road has a valid non-self-intersecting surface
+PASS Two total traffic lanes at 3.6m each
+PASS Road avoids Vista carpark and keeps more than 3m clearance
+PASS Road does not touch residential footprints
+PASS Road never enters the canal or its paths
+PASS Vista anchor lies exactly on its existing road centreline
+PASS Banks anchor equals the first point of the existing 58C main road
+PASS Asphalt ends match existing road heights
+PASS Visibility sections share exactly one seam
+PASS Banks continuation is permanent and Vista tie-in is optional
+PASS Vista, new link, Banks and Glades form ONE connected drivable spine
+PASS Covered-walkway 2 and its supports end outside the road
+PASS No change to original ground-walk alignments
+PASS Sidebar keeps Neighbouring projects before Viewpoints
+COMPLETE 21 geometry/data checks

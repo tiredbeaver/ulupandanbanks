@@ -1,0 +1,333 @@
+{
+  "tests": [
+    {
+      "test": "The drop-off centre has not moved",
+      "pass": true
+    },
+    {
+      "test": "Both radii are scaled to 80% of their previous values",
+      "pass": true
+    },
+    {
+      "test": "New pad dimensions are 31.68 m by 23.68 m",
+      "pass": true
+    },
+    {
+      "test": "20% smaller linear dimensions produce 64% of previous pad area",
+      "pass": true
+    },
+    {
+      "test": "The approach has exactly two points and is straight",
+      "pass": true
+    },
+    {
+      "test": "The approach is exactly perpendicular to the rendered spine segment",
+      "pass": true
+    },
+    {
+      "test": "The junction starts on the unmodified rendered spine",
+      "pass": true
+    },
+    {
+      "test": "The approach retains a 7.0 m two-way pavement width",
+      "pass": true
+    },
+    {
+      "test": "The road end overlaps the reduced pad rather than stopping short",
+      "pass": true
+    },
+    {
+      "test": "The perimeter stripe has an open entrance mouth",
+      "pass": true
+    },
+    {
+      "test": "All buildings, facades, sky bridges, carparks and MRT instances are unchanged",
+      "pass": true
+    },
+    {
+      "test": "All protected static building and infrastructure geometry is unchanged",
+      "pass": true
+    },
+    {
+      "test": "All accepted ground-plate meshes and materials are unchanged",
+      "pass": true
+    },
+    {
+      "test": "The 30 m waterbody is unchanged",
+      "pass": true
+    },
+    {
+      "test": "Every Vista, Glades and retained-park instance is unchanged",
+      "pass": true
+    },
+    {
+      "test": "Every optional-context triangle is unchanged",
+      "pass": true
+    },
+    {
+      "test": "The continuous three-development road link data is unchanged",
+      "pass": true
+    },
+    {
+      "test": "Every window and unit assignment is unchanged",
+      "pass": true
+    },
+    {
+      "test": "Selectable building bounds and labels are unchanged",
+      "pass": true
+    },
+    {
+      "test": "All other amenities, including the Vista and 58 drop-offs, are unchanged",
+      "pass": true
+    },
+    {
+      "test": "The named drop-off canopy is 20% smaller horizontally with unchanged roof height",
+      "pass": true
+    },
+    {
+      "test": "No trees elsewhere in the model have been resampled",
+      "pass": true
+    },
+    {
+      "test": "Any removed trees were within the new approach clearance",
+      "pass": true,
+      "removedTreeCount": 3
+    },
+    {
+      "test": "No tree trunks occupy the new approach",
+      "pass": true
+    },
+    {
+      "test": "Down-rays hit continuous new pavement across both lanes",
+      "pass": true,
+      "sampleCount": 84
+    },
+    {
+      "test": "The spur cannot be selected as a flat",
+      "pass": true
+    },
+    {
+      "test": "All generated geometry is finite",
+      "pass": true
+    },
+    {
+      "test": "index.html remains byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "css/style.css remains byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/engine.js remains byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/frontage.js remains byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/surroundings.js remains byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/unit-perspective.js remains byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/picking.js remains byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/app.js remains byte-for-byte unchanged",
+      "pass": true
+    }
+  ],
+  "passed": 35,
+  "audit": {
+    "version": "1.0-banks57c-dropoff",
+    "center": [
+      41.04807528,
+      4.99233348
+    ],
+    "radii": [
+      15.840000000000002,
+      11.840000000000002
+    ],
+    "planScale": 0.8,
+    "junction": [
+      6.939506419593776,
+      51.98959212771353
+    ],
+    "spineTangent": [
+      0.8706867578241644,
+      0.491837950700884
+    ],
+    "approachDirection": [
+      0.491837950700884,
+      -0.8706867578241644
+    ],
+    "approach": [
+      [
+        6.939506419593776,
+        51.98959212771353
+      ],
+      [
+        29.71244717885947,
+        11.675301765306216
+      ]
+    ],
+    "approachWidth": 7,
+    "approachLength": 46.30171528409624,
+    "entryDistance": 45.05171528409624,
+    "junctionAngleDegrees": 90,
+    "polygon": [
+      [
+        56.88807528,
+        4.99233348
+      ],
+      [
+        56.647430087713374,
+        7.048327903576455
+      ],
+      [
+        55.93280639324879,
+        9.041851976975918
+      ],
+      [
+        54.76591767594551,
+        10.912333480000001
+      ],
+      [
+        53.18221925900461,
+        12.602938778688625
+      ],
+      [
+        51.22983101743478,
+        14.0622996865287
+      ],
+      [
+        48.96807528,
+        15.246074260807756
+      ],
+      [
+        46.46567435027859,
+        16.118294110105158
+      ],
+      [
+        43.79866241424418,
+        16.652457275664545
+      ],
+      [
+        41.04807528,
+        16.832333480000003
+      ],
+      [
+        38.29748814575582,
+        16.652457275664545
+      ],
+      [
+        35.63047620972141,
+        16.118294110105158
+      ],
+      [
+        33.128075280000004,
+        15.246074260807756
+      ],
+      [
+        30.866319542565215,
+        14.0622996865287
+      ],
+      [
+        28.913931300995387,
+        12.602938778688628
+      ],
+      [
+        27.33023288405449,
+        10.912333480000001
+      ],
+      [
+        26.16334416675121,
+        9.04185197697592
+      ],
+      [
+        25.448720472286624,
+        7.04832790357646
+      ],
+      [
+        25.208075279999996,
+        4.992333480000002
+      ],
+      [
+        25.448720472286624,
+        2.936339056423543
+      ],
+      [
+        26.16334416675121,
+        0.9428149830240828
+      ],
+      [
+        27.33023288405449,
+        -0.9276665200000016
+      ],
+      [
+        28.913931300995387,
+        -2.6182718186886254
+      ],
+      [
+        30.866319542565215,
+        -4.077632726528699
+      ],
+      [
+        33.12807527999999,
+        -5.261407300807753
+      ],
+      [
+        35.630476209721394,
+        -6.133627150105155
+      ],
+      [
+        38.29748814575582,
+        -6.667790315664544
+      ],
+      [
+        41.04807528,
+        -6.8476665200000015
+      ],
+      [
+        43.79866241424417,
+        -6.667790315664546
+      ],
+      [
+        46.4656743502786,
+        -6.1336271501051565
+      ],
+      [
+        48.96807528,
+        -5.261407300807755
+      ],
+      [
+        51.22983101743478,
+        -4.0776327265287025
+      ],
+      [
+        53.18221925900461,
+        -2.61827181868863
+      ],
+      [
+        54.7659176759455,
+        -0.927666520000006
+      ],
+      [
+        55.93280639324878,
+        0.9428149830240731
+      ],
+      [
+        56.647430087713374,
+        2.936339056423544
+      ]
+    ],
+    "canopyScale": 0.8,
+    "scope": "Straight approach is normal to the actual rendered spine segment. The off-centre mouth avoids neighbouring wings without translating buildings or the drop-off centre. Dimensions and placement remain schematic, not an engineered vehicle-swept-path design."
+  }
+}

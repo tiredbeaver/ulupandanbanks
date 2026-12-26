@@ -1,0 +1,5 @@
+{
+  "method": "Chromium WebGL2 smoke-test attempt under Xvfb",
+  "status": "not completed",
+  "reason": "Browser run timed out before producing a report or screenshot. No visual or shader runtime verification claimed."
+}

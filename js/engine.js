@@ -82,6 +82,16 @@ window.UPB = window.UPB || {};
  else if(material==6){c*=.94+.1*hash(floor(vWorld.xz*9.));}
  else if(material==7){c=texture(uPlanTex,vUV).rgb;outColor=vec4(c,1.);return;}
  else if(material==8){float ix=mod(vMeta.w,8.),iy=floor(vMeta.w/8.);vec2 uv=(vec2(ix,7.-iy)+vUV)/8.;c=texture(uLabels,uv).rgb;}
+ // World-space timber planks; soft derivative-filtered joints fade at estate scale.
+ else if(material==9&&n.y>.8){
+  vec2 timber=vec2(dot(vWorld.xz,vec2(.845847,.533426)),dot(vWorld.xz,vec2(-.533426,.845847)));
+  vec2 coord=vec2(timber.x/2.4,timber.y/.32);float row=floor(coord.y);coord.x+=mod(row,2.)*.5;
+  vec2 fw=max(fwidth(coord),vec2(.0001)),edge=min(fract(coord),1.-fract(coord));
+  float fine=1.-smoothstep(.18,.85,max(fw.x,fw.y));
+  float seam=max(1.-smoothstep(.014,.014+fw.y,edge.y),1.-smoothstep(.004,.004+fw.x,edge.x));
+  float variation=hash(floor(coord))-.5;float grain=sin(timber.y*83.+sin(timber.x*1.8)*1.5)*.012;
+  c*=1.+fine*(variation*.18+grain-seam*.27);
+ }
  if(uMode==1&&cat!=11&&cat!=12){c=cat==8?vec3(.66,.68,.61):vec3(.79,.78,.72);if(material==1||material==2)c*=.67;}
  if(uMode==2&&cat==14)c=vec3(.39,.57,.42);
  if(uMode==2&&bl>0&&bl<100){c=vec3(.70,.71,.68);if(cat==4)c=vec3(.40,.38,.65);if(cat==5)c=vec3(.84,.52,.27);if(cat==6)c=vec3(.39,.57,.42);if(cat==2)c=vec3(.27,.44,.55);}

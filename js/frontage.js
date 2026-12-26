@@ -318,7 +318,10 @@
   return (masks[key]||[]).some(m=>p[0]>=m.bounds[0]&&p[1]>=m.bounds[1]&&p[0]<=m.bounds[2]&&p[1]<=m.bounds[3]&&inRing(p,m.outer)&&!m.holes.some(h=>inRing(p,h)));
  }
  function render(sc,key,y0,y1,color,block=0,material=0){
-  const mesh=g.surfaces[key];if(!mesh)throw Error('Missing trimmed grass surface: '+key);
+  // Use actual boolean-cut geometry. Sample-based whole-triangle rejection
+  // created huge white holes in the prior release even far away from the canal.
+  const mesh=D.groundFinish?.surfaces[key]||g.surfaces[key];
+  if(!mesh)throw Error('Missing trimmed ground surface: '+key);
   for(const t of mesh.triangles)sc.triangle(...t.map(p=>[p[0],y1,p[1]]),[0,1,0],color,0,block,material);
   if(Math.abs(y1-y0)>.0001)for(const part of mesh.parts)for(const ring of [part.outer,...part.holes]){
    for(let i=0;i<ring.length;i++){
@@ -328,11 +331,59 @@
    }
   }
   sc.grassTrimAudit=sc.grassTrimAudit||{setbackMetres:g.setbackMetres,surfaces:[],removedTrees:[]};
-  sc.grassTrimAudit.surfaces.push({key,area:mesh.area,bottom:y0,top:y1,layerId:block});
+  sc.grassTrimAudit.surfaces.push({key,area:mesh.area,bottom:y0,top:y1,layerId:block,canalClipped:!!D.groundFinish,material,color});
  }
  function recordTree(sc,p,height,layerId,region){
   sc.grassTrimAudit=sc.grassTrimAudit||{setbackMetres:g.setbackMetres,surfaces:[],removedTrees:[]};
   sc.grassTrimAudit.removedTrees.push({position:[...p],height,layerId,region});
  }
  U.GrassTrim={data:g,removed,render,recordTree};
+})(window.UPB,window.UPB_DATA);
+
+/* The missing internal road between Vista 64A and Banks 58C. Positions are
+ * derived from the accepted model, not a new site registration. The road has
+ * one lane in each direction; its Banks section remains visible without context.
+ * All ground, canal and building meshes are left intact.
+ */
+(function(U,D){
+ 'use strict';
+ const r=D.roadSpine;if(!r)return;
+ const P=r.centerline,N=r.normals,S=r.stations,H=r.topHeights;
+ function distance(p,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz,t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/(l||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz);}
+ const bounds=[Math.min(...P.map(p=>p[0])),Math.min(...P.map(p=>p[1])),Math.max(...P.map(p=>p[0])),Math.max(...P.map(p=>p[1]))];
+ function plantExcluded(p,clearance=0){const width=r.edgeWidth/2+clearance;
+  if(p[0]<bounds[0]-width||p[0]>bounds[2]+width||p[1]<bounds[1]-width||p[1]>bounds[3]+width)return false;
+  return P.slice(1).some((q,i)=>distance(p,P[i],q)<width);
+ }
+ const point=(i,d)=>[P[i][0]+N[i][0]*d,P[i][1]+N[i][1]*d];
+ function add(sc,key){const part=r.sections.find(p=>p.key===key);if(!part)return;
+  sc.roadSpineAudit=sc.roadSpineAudit||{version:r.version,lanesEachWay:r.lanesEachWay,sections:[]};
+  if(sc.roadSpineAudit.sections.some(s=>s.key===key))return;
+  const id=part.layerId,a=part.startIndex,b=part.endIndex;
+  function tri(A,B,C,col,mat=0){let n=U.V.norm(U.V.cross(U.V.sub(B,A),U.V.sub(C,A)));if(n[1]<0)n=U.V.mul(n,-1);sc.triangle(A,B,C,n,col,9,id,mat);}
+  function quad(A,B,C,E,col,mat=0){tri(A,B,C,col,mat);tri(A,C,E,col,mat);}
+  function band(i,lo,hi,offset,col,mat=0){const A=point(i,lo),B=point(i+1,lo),C=point(i+1,hi),E=point(i,hi);
+   quad([A[0],H[i]+offset,A[1]],[B[0],H[i+1]+offset,B[1]],[C[0],H[i+1]+offset,C[1]],[E[0],H[i]+offset,E[1]],col,mat);
+  }
+  const startTriangles=sc.static.length/45;
+  for(let i=a;i<b;i++){
+   band(i,-r.edgeWidth/2,r.edgeWidth/2,-.012,r.edgeColor);
+   band(i,-r.width/2,r.width/2,0,r.surfaceColor,r.surfaceMaterial);
+   // Thin side faces tie the road edge into the existing ground, not a floating ribbon.
+   for(const side of [-1,1]){const A=point(i,side*r.edgeWidth/2),B=point(i+1,side*r.edgeWidth/2);
+    quad([A[0],-.04,A[1]],[B[0],-.04,B[1]],[B[0],H[i+1]-.012,B[1]],[A[0],H[i]-.012,A[1]],r.edgeColor);
+   }
+  }
+  function at(s,d){let i=a;while(i<b-1&&S[i+1]<s)i++;
+   const t=Math.max(0,Math.min(1,(s-S[i])/(S[i+1]-S[i]))),A=point(i,d),B=point(i+1,d);
+   return [A[0]+(B[0]-A[0])*t,H[i]+(H[i+1]-H[i])*t+.008,A[1]+(B[1]-A[1])*t];
+  }
+  // A single station phase avoids an extra stripe at the optional-context seam.
+  for(let s=Math.floor(S[a]/5.8)*5.8;s<S[b];s+=5.8){const from=Math.max(s+.6,S[a]),to=Math.min(s+3.2,S[b]);if(to<=from)continue;
+   quad(at(from,-.065),at(to,-.065),at(to,.065),at(from,.065),'#eae7d8');
+  }
+  sc.roadSpineAudit.sections.push({key,layerId:id,start:[...P[a]],end:[...P[b]],startHeight:H[a],endHeight:H[b],length:S[b]-S[a],width:r.width,triangles:sc.static.length/45-startTriangles});
+ }
+ function canopyRuns(index,points){return r.canopyAdjustments?.[String(index)]||[points];}
+ U.RoadSpine={data:r,add,plantExcluded,canopyRuns};
 })(window.UPB,window.UPB_DATA);
