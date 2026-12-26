@@ -1,0 +1,33 @@
+PASS All previous box instances are byte-for-byte unchanged
+PASS All previous cylinder instances are byte-for-byte unchanged
+PASS All previous sphere instances are byte-for-byte unchanged
+PASS All previous static triangles are byte-for-byte unchanged
+PASS Model data including canal, roads and drop-off are unchanged
+PASS Existing context data is unchanged
+PASS Original labels are unchanged
+PASS Only the requested H&MC label was added
+PASS Residential selection bounds are unchanged
+PASS All window schedules remain identical
+PASS All per-instance unit assignments remain identical
+PASS Cuboid has five storeys and follows the existing 16.2m height convention
+PASS Height is above the unchanged block datum
+PASS Footprint has four right-angle corners
+PASS Twelve cuboid triangles have actual opacity metadata
+PASS All mass faces use white material
+PASS Landscaping matches Glades grass material
+PASS New grass does not overlap either canal path
+PASS New grass does not overlap the existing road footprint
+PASS New grass does not overlap the existing Glades ground plate
+PASS Cuboid is inset within the landscaped parcel
+PASS All new trees were generated
+PASS H&MC is marked noninteractive
+PASS Context remains hidden by default
+PASS All generated values are finite
+PASS index.html is unchanged
+PASS css/style.css is unchanged
+PASS js/model.js is unchanged
+PASS js/frontage.js is unchanged
+PASS js/picking.js is unchanged
+PASS js/unit-perspective.js is unchanged
+PASS The four-preset sidebar is preserved
+COMPLETE 32 geometry/preservation checks

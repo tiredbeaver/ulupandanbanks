@@ -99,9 +99,13 @@ window.UPB = window.UPB || {};
  float sh=shadow(n);float diffuse=max(dot(n,uSun),0.);float sky=.5+.5*n.y;float fill=max(dot(n,normalize(vec3(-.6,.4,.8))),0.);vec3 lit=c*(.42+.25*sky+.48*diffuse*sh+.10*fill);lit*=mix(.89,1.,smoothstep(0.,6.,vWorld.y));
  if(uSelected>0&&bl>0&&bl<100&&bl!=uSelected)lit=mix(lit,vec3(.79,.79,.74),.33);
  if(uSelected==bl&&bl>0)lit=mix(lit,lit*vec3(1.035,1.02,.98),.8);
- float fog=smoothstep(700.+uFogOffset,1500.+uFogOffset,distance(uEye,vWorld));lit=mix(lit,vec3(.91,.91,.87),fog);outColor=vec4(clamp(lit*uExposure,0.,1.),1.);}`;
+ float fog=smoothstep(700.+uFogOffset,1500.+uFogOffset,distance(uEye,vWorld));lit=mix(lit,vec3(.91,.91,.87),fog);
+ // Material 10 is reserved for conceptual translucent massing. Its opacity is
+ // stored in the unused material extra component, leaving all older materials intact.
+ float opacity=material==10?clamp(vMeta.w,0.,1.):1.;
+ outColor=vec4(clamp(lit*uExposure,0.,1.),opacity);}`;
  const DFS=`#version 300 es
- precision highp float;in vec3 vWorld;flat in vec4 vMeta;${filters}void main(){if(hidden()||int(vMeta.y+.5)==12)discard;}`;
+ precision highp float;in vec3 vWorld;flat in vec4 vMeta;${filters}void main(){if(hidden()||int(vMeta.y+.5)==12||int(vMeta.x+.5)==10)discard;}`;
  function program(gl,vs,fs){let p=gl.createProgram();for(let [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p}
  class Renderer{
   constructor(canvas,scene){this.canvas=canvas;this.scene=scene;const gl=this.gl=canvas.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});if(!gl)throw Error('This viewer requires WebGL 2. Enable hardware acceleration or use a current browser.');
@@ -109,11 +113,38 @@ window.UPB = window.UPB || {};
    this.fp=null;this.viewTarget=[0,0,0];this.cam={target:[0,35,0],az:2.92,polar:1.02,distance:450,ortho:false};this.eye=[0,0,0];this.vp=M.identity();this.sun=V.norm([-.5,1,-.55]);this.light=M.mul(M.ortho(-245,245,-245,245,1,950),M.lookAt(V.mul(this.sun,430),[0,10,0]));
    this.upload(scene);this.setupTextures();gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);this.resize();
   }
-  upload(scene){const gl=this.gl;for(let [name,all] of Object.entries(scene.instances)){if(!all.length)continue;let groups=new Map();for(let i=0;i<all.length;i+=19){let key=all[i+17];if(!groups.has(key))groups.set(key,[]);groups.get(key).push(...all.slice(i,i+19));}for(let [block,arr] of groups){let vao=gl.createVertexArray();gl.bindVertexArray(vao);let verts=primitive(name),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);for(let [i,n,off] of [[0,3,0],[1,3,3],[2,2,6]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,32,off*4)}let inst=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,inst);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);for(let [i,n,off] of [[3,3,0],[4,3,3],[5,3,6],[6,3,9],[7,3,12],[8,4,15]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,76,off*4);gl.vertexAttribDivisor(i,1)}this.meshes.push({vao,vertices:verts.length/8,count:arr.length/19,instanced:true,block});}}
-   // Group static triangles by project/block as well: hidden context is not drawn,
-   // so the default Banks-only view does not pay the neighbourhood vertex cost.
-   const groups=new Map();for(let i=0;i<scene.static.length;i+=45){let block=scene.static[i+13];if(!groups.has(block))groups.set(block,[]);groups.get(block).push(...scene.static.slice(i,i+45));}
-   for(const [block,arr] of groups){let vao=gl.createVertexArray();gl.bindVertexArray(vao);let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);for(let [i,n,off] of [[0,3,0],[1,3,3],[2,2,6],[9,3,8],[10,4,11]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,60,off*4)}this.meshes.push({vao,vertices:arr.length/15,instanced:false,block});}gl.bindVertexArray(null);
+  upload(scene){
+   const gl=this.gl;
+   for(const [name,all] of Object.entries(scene.instances)){
+    if(!all.length)continue;const groups=new Map();
+    for(let i=0;i<all.length;i+=19){const key=all[i+17];if(!groups.has(key))groups.set(key,[]);groups.get(key).push(...all.slice(i,i+19));}
+    for(const [block,arr] of groups){
+     const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+     const verts=primitive(name),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
+     for(const [i,n,off] of [[0,3,0],[1,3,3],[2,2,6]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,32,off*4);}
+     const inst=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,inst);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
+     for(const [i,n,off] of [[3,3,0],[4,3,3],[5,3,6],[6,3,9],[7,3,12],[8,4,15]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,76,off*4);gl.vertexAttribDivisor(i,1);}
+     this.meshes.push({vao,vertices:verts.length/8,count:arr.length/19,instanced:true,block});
+    }
+   }
+   const groups=new Map(),transparent=[];
+   for(let i=0;i<scene.static.length;i+=45){
+    const block=scene.static[i+13],arr=scene.static.slice(i,i+45);
+    if(Math.round(arr[11])===10){
+     // Individual transparent triangles are sorted after opaque geometry every
+     // frame. Depth testing remains on, but they never overwrite the depth buffer.
+     const center=[0,1,2].map(k=>(arr[k]+arr[15+k]+arr[30+k])/3);
+     transparent.push({block,arr,center});
+    }else{if(!groups.has(block))groups.set(block,[]);groups.get(block).push(...arr);}
+   }
+   const uploadStatic=(arr,block,extra={})=>{
+    const vao=gl.createVertexArray();gl.bindVertexArray(vao);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
+    for(const [i,n,off] of [[0,3,0],[1,3,3],[2,2,6],[9,3,8],[10,4,11]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,60,off*4);}
+    this.meshes.push({vao,vertices:arr.length/15,instanced:false,block,...extra});
+   };
+   for(const [block,arr] of groups)uploadStatic(arr,block);
+   for(const {block,arr,center} of transparent)uploadStatic(arr,block,{transparent:true,center});
+   gl.bindVertexArray(null);
   }
   setupTextures(){let gl=this.gl;this.depthTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.depthTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,2048,2048,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);for(let p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST);for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);this.shadowFBO=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowFBO);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,this.depthTex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)this.state.shadows=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null);
    this.planTex=this.makeTexture();let image=new Image();image.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,this.planTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);this.request()};image.src=window.UPB_PLAN_TEXTURE;
@@ -122,7 +153,23 @@ window.UPB = window.UPB || {};
   makeTexture(){let gl=this.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([240,238,224,255]));for(let p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR);for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);return t}
   u(p,name){let key=(p===this.main?'m':'d')+name;if(!this.uniforms.has(key))this.uniforms.set(key,this.gl.getUniformLocation(p,name));return this.uniforms.get(key)}
   uniformsFor(p,vp){let gl=this.gl,s=this.state;gl.useProgram(p);gl.uniformMatrix4fv(this.u(p,'uVP'),false,vp);gl.uniformMatrix4fv(this.u(p,'uLight'),false,this.light);gl.uniform1f(this.u(p,'uClip'),s.clip);gl.uniform1i(this.u(p,'uIsolate'),s.isolate);for(let [name,key] of [['uTrees','trees'],['uAmenities','amenities'],['uRoof','roof'],['uPlan','plan'],['uSurroundings','surroundings']])gl.uniform1i(this.u(p,name),s[key]);}
-  drawMeshes(p){let gl=this.gl;for(let m of this.meshes){if(m.block>=100&&!this.state.surroundings)continue;if(this.state.isolate&&m.block>0&&m.block<100&&m.block!==this.state.isolate)continue;gl.bindVertexArray(m.vao);gl.uniform1i(this.u(p,'uInstanced'),m.instanced);if(m.instanced)gl.drawArraysInstanced(gl.TRIANGLES,0,m.vertices,m.count);else gl.drawArrays(gl.TRIANGLES,0,m.vertices)}gl.bindVertexArray(null)}
+  drawMeshes(p){
+   const gl=this.gl,visible=m=>!(m.block>=100&&!this.state.surroundings)&&!(this.state.isolate&&m.block>0&&m.block<100&&m.block!==this.state.isolate);
+   const draw=m=>{gl.bindVertexArray(m.vao);gl.uniform1i(this.u(p,'uInstanced'),m.instanced);if(m.instanced)gl.drawArraysInstanced(gl.TRIANGLES,0,m.vertices,m.count);else gl.drawArrays(gl.TRIANGLES,0,m.vertices);};
+   for(const m of this.meshes)if(!m.transparent&&visible(m))draw(m);
+   if(p===this.main){
+    const forward=V.norm(V.sub(this.viewTarget,this.eye));
+    const translucent=this.meshes.filter(m=>m.transparent&&visible(m));
+    // Back-to-front view-depth sorting is also correct for orthographic views.
+    translucent.sort((a,b)=>V.dot(V.sub(b.center,this.eye),forward)-V.dot(V.sub(a.center,this.eye),forward));
+    if(translucent.length){
+     gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+     for(const m of translucent)draw(m);
+     gl.depthMask(true);gl.disable(gl.BLEND);
+    }
+   }
+   gl.bindVertexArray(null);
+  }
   resize(){const r=this.canvas.getBoundingClientRect(),w=Math.max(1,Math.round(r.width*this.dpr)),h=Math.max(1,Math.round(r.height*this.dpr));if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}this.request()}
   cameraMatrix(){
    const c=this.cam,aspect=this.canvas.width/this.canvas.height;let proj;

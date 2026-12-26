@@ -1,0 +1,134 @@
+{
+  "tests": [
+    {
+      "test": "All previous box instances are byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "All previous cylinder instances are byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "All previous sphere instances are byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "All previous static triangles are byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "test": "Model data including canal, roads and drop-off are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Existing context data is unchanged",
+      "pass": true
+    },
+    {
+      "test": "Original labels are unchanged",
+      "pass": true
+    },
+    {
+      "test": "Only the requested H&MC label was added",
+      "pass": true
+    },
+    {
+      "test": "Residential selection bounds are unchanged",
+      "pass": true
+    },
+    {
+      "test": "All window schedules remain identical",
+      "pass": true
+    },
+    {
+      "test": "All per-instance unit assignments remain identical",
+      "pass": true
+    },
+    {
+      "test": "Cuboid has five storeys and follows the existing 16.2m height convention",
+      "pass": true
+    },
+    {
+      "test": "Height is above the unchanged block datum",
+      "pass": true
+    },
+    {
+      "test": "Footprint has four right-angle corners",
+      "pass": true
+    },
+    {
+      "test": "Twelve cuboid triangles have actual opacity metadata",
+      "pass": true
+    },
+    {
+      "test": "All mass faces use white material",
+      "pass": true
+    },
+    {
+      "test": "Landscaping matches Glades grass material",
+      "pass": true
+    },
+    {
+      "test": "New grass does not overlap either canal path",
+      "pass": true
+    },
+    {
+      "test": "New grass does not overlap the existing road footprint",
+      "pass": true
+    },
+    {
+      "test": "New grass does not overlap the existing Glades ground plate",
+      "pass": true
+    },
+    {
+      "test": "Cuboid is inset within the landscaped parcel",
+      "pass": true
+    },
+    {
+      "test": "All new trees were generated",
+      "pass": true
+    },
+    {
+      "test": "H&MC is marked noninteractive",
+      "pass": true
+    },
+    {
+      "test": "Context remains hidden by default",
+      "pass": true
+    },
+    {
+      "test": "All generated values are finite",
+      "pass": true
+    },
+    {
+      "test": "index.html is unchanged",
+      "pass": true
+    },
+    {
+      "test": "css/style.css is unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/model.js is unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/frontage.js is unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/picking.js is unchanged",
+      "pass": true
+    },
+    {
+      "test": "js/unit-perspective.js is unchanged",
+      "pass": true
+    },
+    {
+      "test": "The four-preset sidebar is preserved",
+      "pass": true
+    }
+  ],
+  "passed": 32,
+  "total": 32
+}

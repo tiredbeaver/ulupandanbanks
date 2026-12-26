@@ -6130,9 +6130,9 @@
     "treeCount": 130,
     "sourceNote": "Park extent follows the site plan; tree locations and the natural-stream alignment are illustrative."
   },
-  "treeCount": 649,
-  "instanceCount": 61086,
-  "triangleCount": 45684,
+  "treeCount": 677,
+  "instanceCount": 61226,
+  "triangleCount": 46065,
   "grassTrim": {
     "setbackMetres": 5,
     "surfaces": [
@@ -6439,6 +6439,43 @@
       }
     }
   ],
+  "hmc": {
+    "version": "1.0-conceptual-hmc",
+    "layerId": 410,
+    "label": "H&MC",
+    "storeys": 5,
+    "height": 16.2,
+    "footprint": [
+      [
+        245.94145655246484,
+        16.006132840289034
+      ],
+      [
+        303.4268555356057,
+        39.231741632075575
+      ],
+      [
+        297.05854344753516,
+        54.993867159710966
+      ],
+      [
+        239.57314446439432,
+        31.768258367924425
+      ]
+    ],
+    "groundArea": 4282.375719379475,
+    "opacity": 0.28,
+    "material": 10,
+    "treeCount": 28,
+    "interactive": false,
+    "parcelArea": 4282.375719379475,
+    "footprintArea": 1054.000000000001,
+    "minimumBlockToParcelEdge": 6.039499702371132,
+    "canalWaterClearance": 20.039499702592487,
+    "pavedCanalOverlapArea": 0,
+    "roadOverlapArea": 0,
+    "existingGladesOverlapArea": 0
+  },
   "boundaryRoutes": {
     "northboundLanes": 2,
     "southboundLanes": 2,

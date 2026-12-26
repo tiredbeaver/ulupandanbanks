@@ -1,0 +1,116 @@
+{
+  "method": "Actual Chromium WebGL2 through SwiftShader/Xvfb; external fonts blocked; reduced pixel density .85 during tests.",
+  "tests": [
+    {
+      "test": "Genuine WebGL2 renderer starts",
+      "pass": true
+    },
+    {
+      "test": "Context including H&MC starts hidden",
+      "pass": true
+    },
+    {
+      "test": "Exactly four Viewpoint presets are retained",
+      "pass": true
+    },
+    {
+      "test": "Neighbouring projects remains above Viewpoints",
+      "pass": true
+    },
+    {
+      "test": "H&MC has twelve genuinely translucent triangles",
+      "pass": true
+    },
+    {
+      "test": "Model height follows five storeys",
+      "pass": true
+    },
+    {
+      "test": "Landscaping uses the same grass as Glades",
+      "pass": true
+    },
+    {
+      "test": "Context toggle enables the new parcel",
+      "pass": true
+    },
+    {
+      "test": "H&MC label is visible and noninteractive",
+      "pass": true
+    },
+    {
+      "test": "White mass is alpha-blended over visible underlying geometry",
+      "pass": true,
+      "pixels": {
+        "behind": [
+          145,
+          156,
+          101,
+          255
+        ],
+        "blended": [
+          176,
+          184,
+          144,
+          255
+        ],
+        "depthWrite": true,
+        "blendEnabled": false,
+        "error": 0
+      }
+    },
+    {
+      "test": "Transparent pass restores depth writes and blending state",
+      "pass": true
+    },
+    {
+      "test": "No removed infrastructure labels reappear",
+      "pass": true
+    },
+    {
+      "test": "H&MC remains non-residential for picking",
+      "pass": true
+    },
+    {
+      "test": "PNG export works with the translucent mass",
+      "pass": true
+    },
+    {
+      "test": "Existing Banks facade picking is unaffected",
+      "pass": true
+    },
+    {
+      "test": "Hover retains unit number 315",
+      "pass": true
+    },
+    {
+      "test": "Unit Perspective still opens",
+      "pass": true
+    },
+    {
+      "test": "HUD minimises without moving the camera",
+      "pass": true
+    },
+    {
+      "test": "Reset hides all context including H&MC",
+      "pass": true
+    },
+    {
+      "test": "All original window fixes are retained",
+      "pass": true
+    },
+    {
+      "test": "Olive logo and Lato remain",
+      "pass": true
+    },
+    {
+      "test": "No pending WebGL errors",
+      "pass": true
+    },
+    {
+      "test": "No uncaught JavaScript errors or missing files",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

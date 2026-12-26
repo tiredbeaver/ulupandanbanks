@@ -92,6 +92,37 @@
    sc.stationAudit=sc.stationAudit||[];
    sc.stationAudit.push({name:st.name,layerId:id,range:[...st.range],midpoint:lbl,plazaMidpoint:bridgeEnd,midpointStation:mid,plazaStation:Fg.st(bridgeEnd)[0],bridgeStart,bridgeEnd,bridgeDeckTop,plazaDeckTop,stationLength:len,platformConfiguration:'side platforms',alignment:st.alignment});
   }
+  function addHmc(){
+   const h=data.hmc;if(!h)return;
+   const id=h.layerId,b=h.block,y0=b.baseY,y1=y0+b.height,u=b.axis,v=b.normal,poly=b.footprint;
+   // The parcel is already clipped outside the accepted canal/slope/road meshes.
+   for(const t of h.ground.triangles)sc.triangle(...t.map(p=>[p[0],h.groundY,p[1]]),[0,1,0],h.groundColor,0,id,h.groundMaterial);
+   for(const part of h.ground.parts)for(const ring of [part.outer,...part.holes])for(let i=0;i<ring.length;i++){
+    const a=ring[i],q=ring[(i+1)%ring.length],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);if(len<1e-6)continue;
+    const n=[dz/len,0,-dx/len],A=[a[0],-3.7,a[1]],B=[q[0],-3.7,q[1]],Q=[q[0],h.groundY,q[1]],R=[a[0],h.groundY,a[1]];
+    sc.triangle(A,B,Q,n,'#9b9980',0,id);sc.triangle(A,Q,R,n,'#9b9980',0,id);
+   }
+   for(const t of h.walk.triangles)sc.triangle(...t.map(p=>[p[0],h.walkY,p[1]]),[0,1,0],h.walkColor,9,id,3);
+   const treesBefore=treeCount;
+   for(const p of h.plants)tree(p.position[0],p.position[1],h.groundY,p.height,id);
+   // Six translucent faces: no apartment layout, openings or residential picking bounds.
+   const bottom=poly.map(p=>[p[0],y0,p[1]]),topFace=poly.map(p=>[p[0],y1,p[1]]);
+   const face=(a,b,c,d,n)=>{
+    sc.triangle(a,b,c,n,h.block.color,h.category,id,h.block.material,undefined,h.block.opacity);
+    sc.triangle(a,c,d,n,h.block.color,h.category,id,h.block.material,undefined,h.block.opacity);
+   };
+   face(...topFace,[0,1,0]);face(bottom[3],bottom[2],bottom[1],bottom[0],[0,-1,0]);
+   for(let i=0;i<4;i++){
+    const j=(i+1)%4,a=poly[i],q=poly[j],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz),t=[dx/len,dz/len],n=[dz/len,-dx/len];
+    face(bottom[i],bottom[j],topFace[j],topFace[i],[n[0],0,n[1]]);
+    // Light outlines communicate the cuboid and five storeys without adding windows.
+    for(const yy of [y0,y1])sc.orientedBox([(a[0]+q[0])/2,yy,(a[1]+q[1])/2],len,.10,.10,t,n,'#f7f7ef',h.category,id);
+    for(const yy of b.floorHeights.slice(0,-1))sc.orientedBox([(a[0]+q[0])/2,y0+yy,(a[1]+q[1])/2],len,.045,.045,t,n,'#eeeee7',h.category,id);
+    sc.box([a[0],(y0+y1)/2,a[1]],[.10,b.height,.10],'#f7f7ef',h.category,id);
+   }
+   sc.labels.push({kind:'context',text:h.label,position:[b.center[0],y1+4.5,b.center[1]],block:id});
+   sc.hmcAudit={version:h.version,layerId:id,label:h.label,storeys:b.storeys,height:b.height,footprint:poly,groundArea:h.ground.area,opacity:b.opacity,material:b.material,treeCount:treeCount-treesBefore,interactive:false,...h.audit};
+  }
   const audit={blocks:[],wings:[],carparks:[],trees:[],projectTransforms:data.projects.map(p=>({name:p.name,...p.transform})),note:data.note};
   const projects=[];
   for(const project of data.projects){
@@ -226,6 +257,7 @@
   audit.westCanal={version:west.version,nearBank:west.nearBank,waterArea:west.water.area,landArea:west.land.area,treeCount:west.plants.filter(p=>!U.Canal.plantExcluded(p.position,p.height*.46)).length,layerId:west.layerId,oldWaterRemoved:true,bankSeam:west.bankSeam,source:west.reference.file};
   audit.canalTransitions='One 30-metre normal-offset water ribbon; identical shared banks and paired paths through west, Banks and east sections.';
   audit.canal=sc.canalAudit;
+  addHmc();
   // Broad context plinth is below the pre-existing Banks base; it vanishes with the layer.
   const roadExtent=U.Frontage.config.segments.flatMap(s=>[s.s0,s.s1].flatMap(x=>[U.Frontage.green[0],U.Frontage.config.medianOffset+U.Frontage.config.centralReserveWidth/2+U.Frontage.config.carriagewayWidth].map(t=>U.Frontage.point(x,t))));
   const all=projects.flatMap(p=>p.boundary).concat(park,roadExtent,U.BoundaryRoutes.data?.extentPoints||[],data.westCanal.extentPoints,U.Canal.data.extentPoints),extent={minX:Math.min(...all.map(p=>p[0]),-200),maxX:Math.max(...all.map(p=>p[0]),200),minZ:Math.min(...all.map(p=>p[1]),-170),maxZ:Math.max(...all.map(p=>p[1]),190)};
@@ -240,6 +272,7 @@
   audit.frontage=sc.frontageAudit;
   audit.roadSpine=sc.roadSpineAudit;
   audit.stations=sc.stationAudit||[];
+  audit.hmc=sc.hmcAudit||null;
   audit.boundaryRoutes=sc.boundaryRouteAudit;
   model.context={data,audit,projects,extent,T,ids:audit.blocks.map(b=>b.id)};return model.context;
  };

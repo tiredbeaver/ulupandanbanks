@@ -1,84 +1,43 @@
-# Ulu Pandan Banks — smaller 57C drop-off and perpendicular approach
+# Ulu Pandan Banks — H&MC landscaped parcel
 
-Complete HTML/CSS/JavaScript website based on the accepted Green Road Spine edition.
-Extract the complete ZIP and open `Ulu_Pandan_Banks_57C_Dropoff/index.html` in a
-WebGL 2 browser. The included `python start-local-server.py` launcher is available
-for browsers that restrict local files. No build step or external JavaScript
-library is needed. Lato is requested online; offline, installed Lato or a system
-sans-serif is used. No font files are bundled.
+Complete HTML/CSS/JavaScript viewer based on the accepted **Viewpoints Simplified** edition. Extract the whole ZIP and open `Ulu_Pandan_Banks_HMC/index.html` in a desktop browser with WebGL 2 enabled. No build step or external JavaScript dependency is required. The included local-server option is:
 
-## This edition
+```sh
+python start-local-server.py
+```
 
-Only the roundabout/drop-off fronting Banks 57C (the object named “Drop-off porch
-57” in the model data) and its approach are revised.
+Lato is requested from Google Fonts when online. Offline the viewer uses an installed Lato or a system sans-serif fallback. No font files are bundled.
 
-The roundabout is scaled to **80% of its original width and depth**, about its
-unchanged centre. Its dimensions change from **39.60 × 29.60 m** to
-**31.68 × 23.68 m**. This interprets “20% smaller” as a linear plan reduction;
-the area becomes 64% of its previous area. The central drop-off porch, including
-its platform, canopy and horizontal column spacing, receives the same horizontal
-scale. Its height is unchanged. The Vista drop-off and Banks porch 58 are unchanged.
+## Added in this edition
 
-The former curved/diagonal approach is no longer drawn. A straight **7.0 m wide**,
-one-lane-each-way approach joins the actual rendered spine segment at **90 degrees**.
-It meets the reduced pad off-centre, so it passes between the neighbouring wings
-without changing any buildings or moving the roundabout. The pavement overlaps
-at both ends; the rim stripe is opened at the entrance. Independent footprint
-checks find just over **2.0 m** between the approach edge and the nearest
-residential wing. This is a model-space clearance, not a certified vehicle
-swept-path, emergency-access or road-engineering assessment.
+The formerly empty parcel **between Glades Block 53A and the canal** now has a green landscaped ground surface, perimeter planting and a small footpath around a **translucent white five-storey cuboid**, labelled **H&MC**.
 
-Three ground trees whose crowns would intrude into the new approach corridor are
-omitted. Existing planting elsewhere is not resampled. The former approach
-footprint reveals the already accepted green ground surface below it; no new
-terrain plate is overlaid.
+The ground uses the same `#8c9761` colour and grass material as Vista and Glades. Its footprint is clipped against the existing Glades boundary, retained-park edge, accepted canal embankment boundary and Ghim Moh Link road corridor. Neither canal-bank path is covered or moved. Twenty-eight new trees are confined to the new parcel; all earlier planting is unchanged.
+
+The mass is an **illustrative placeholder, not an approved building design**. The model footprint is 62 × 17 metres and its height is 16.2 metres, using the existing 4.2-metre first storey and 3.0-metre subsequent storeys. Its ground level matches the residential datum. Fine white outlines indicate the cuboid edges and five-storey division, without adding windows, apartment units or internal layouts.
+
+White faces use actual alpha blending at 28% opacity per face. Both near and far faces are drawn back-to-front, with depth testing enabled and depth writes disabled for the translucent pass. Opaque model elements retain their original rendering. The conceptual volume does not cast an opaque building shadow.
+
+## Show the addition
+
+Enable **Neighbouring projects → Show surrounding projects**, then orbit towards Glades 53A at the eastern end. **Fit all projects** is still available. The new parcel and H&MC are hidden initially with the other contextual projects; they are not independently selectable residential units. The H&MC label participates in the normal label switch and PNG export.
+
+The sidebar still contains exactly **four** Viewpoint presets: Canal frontage, Aerial oblique, Street / rear and Plan · north up. No extra preset was reintroduced. Neighbouring projects remains above Viewpoints.
 
 ## Preserved
 
-The accepted ground meshes, green finish, five-metre setbacks, canal-path
-clearances, 30 m waterbody, both-bank paths, residential buildings and facades,
-carparks, roof gardens, sky bridges, continuous Vista–Banks–Glades road spine,
-Dover station, train and all other contextual geometry are retained. The HTML,
-CSS, renderer, picking, Unit Perspective, surrounding-project and application
-scripts are byte-for-byte unchanged. The sidebar order and hidden-by-default
-surroundings setting are retained. All prior removed labels stay absent.
+All existing instance records and static geometry, after excluding the newly added layer 410, are byte-for-byte unchanged from the supplied edition. This includes residential blocks, facade/window schedules, all three carparks, corrected canal water/paths, ground clearances, accepted five-metre setbacks, the continuous road spine, reduced 57C drop-off, sky bridges, Dover station/connector, viaduct, tracks, train and previous landscaping.
 
-## Editing
+The HTML, CSS, Banks-model generator, frontage/roads generator, picker and Unit Perspective scripts are unchanged. Unit-number tooltips, mobile advisory, minimisable HUD, the four presets, olive logo and default-hidden context remain intact. The renderer now has a separate translucent-face pass; source-panel notes describe the new placeholder.
 
-`source/model-data.json`, under `dropoff57`, is the canonical configuration.
-`source/dropoff57-layout.json` is a snapshot for inspection. `js/model.js` derives
-the junction from the existing spine sample segment, constructs its exact normal,
-intersects the reduced ellipse and opens the perimeter stripe. It does not
-re-route the main spine or change building footprints.
+## Editable files
 
-After editing canonical data, run `python source/sync-model-data.py` to regenerate
-`js/data.js`. The earlier planting sampling mask in `landscaping()` deliberately
-retains the old approach coordinates solely to preserve the existing random
-planting sequence. Those old coordinates are **not rendered as road geometry**;
-`dropoff57.plantExcluded` applies the new road clearance.
+`source/hmc-layout.json` records the parcel, cuboid, paths and trees. The same data is stored under `hmc` in `source/surroundings-data.json` and its offline browser copy `js/surroundings-data.js`. `source/build-hmc.py` regenerates those shapes using the accepted existing boundaries; its authoring dependencies are numpy and shapely, neither of which is needed by the website. The H&MC renderer is the `addHmc()` function in `js/surroundings.js`. Material 10 in `js/engine.js` is reserved for its translucent faces.
 
 ## Validation
 
-Current-release reports use the prefix `source/dropoff57-`:
+**32 runtime/geometry-preservation checks**, **23 actual Chromium/WebGL browser checks**, and **102 existing core regression checks** passed. Checks include unchanged original geometry, canal/road clearance, five-storey height, real framebuffer alpha blending, non-interactivity, context visibility, label/export behaviour, unit 315 picking and HUD controls.
 
-- 35 runtime/preservation checks passed, including exact 0.8 scale, right-angle
-  junction, connected pavement ray intersections, unchanged protected geometry,
-  unchanged controls, and targeted tree removal.
-- 12 independent plan-geometry checks passed, including valid polygons, connected
-  pavement, residential-footprint clearances and untouched canal routes.
-- 19 actual Chromium/WebGL 2 browser checks passed, including rendered views,
-  screen-ray hits, unit 315 selection, hover labels, HUD minimise/restore and reset.
-- 102 existing window, ray-picker, unit-tooltip, sky-garden and surroundings
-  regression checks passed. All website JavaScript passed syntax checks.
+Current reports use the `source/hmc-*` prefix. Screenshots in `source/hmc-screenshots/` are actual renders, not image-generated approximations. `preview.png` shows the addition obliquely; `preview-plan.png` shows its relationship to 53A, the canal and Ghim Moh Link.
 
-Browser checks used Chromium with SwiftShader under Xvfb and reduced test pixel
-density. External font requests were blocked for deterministic testing. Physical
-mobile devices, other browser engines and live font loading were not retested.
-Older reports are historical, not evidence of fresh reruns.
-
-## Rendered previews
-
-`preview.png` shows the reduced drop-off and straight approach. `preview-plan.png`
-shows their plan relationship to the unmodified spine. These are screenshots of
-the actual WebGL viewer, not separately illustrated replacement models. The
-preceding README and previews are in `source/history/pre-57c-dropoff/`.
+Browser testing used Chromium with SwiftShader under Xvfb and reduced pixel density. Physical devices, other browser engines and live font delivery were not independently tested. Earlier reports/previews are historical, not claims about tests rerun for this release.
