@@ -1,0 +1,40 @@
+PASS Lighting selection never modifies the source geometry
+PASS Repeated construction selects identical window indices
+PASS All 12 residential blocks receive a fixed selection
+PASS Block 1 illuminates rounded 20% of its glazing
+PASS Block 2 illuminates rounded 20% of its glazing
+PASS Block 3 illuminates rounded 20% of its glazing
+PASS Block 4 illuminates rounded 20% of its glazing
+PASS Block 5 illuminates rounded 20% of its glazing
+PASS Block 6 illuminates rounded 20% of its glazing
+PASS Block 7 illuminates rounded 20% of its glazing
+PASS Block 101 illuminates rounded 20% of its glazing
+PASS Block 102 illuminates rounded 20% of its glazing
+PASS Block 103 illuminates rounded 20% of its glazing
+PASS Block 201 illuminates rounded 20% of its glazing
+PASS Block 202 illuminates rounded 20% of its glazing
+PASS Whole-neighbourhood illuminated fraction is within 0.1 percentage points of 20%
+PASS Banks has exactly 1010 selected out of 5050 existing glazings
+PASS Every selected instance is residential glazing, not train/HMC/glazed core
+PASS There are no duplicate selected indices
+PASS All window flags are binary and masks match instance lengths
+PASS Half-height and unchanged central full-height low-rise windows remain eligible
+PASS All 704 half-height low-rise openings are preserved
+PASS Time gate at 419 minutes is false
+PASS Time gate at 420 minutes is true
+PASS Time gate at 450 minutes is true
+PASS Time gate at 480 minutes is true
+PASS Time gate at 481 minutes is false
+PASS Time gate at 485 minutes is false
+PASS Time gate at 960 minutes is false
+PASS Time gate at 1079 minutes is false
+PASS Time gate at 1080 minutes is true
+PASS Time gate at 1110 minutes is true
+PASS Time gate at 1140 minutes is true
+PASS Time gate at 1141 minutes is false
+PASS Non-finite / nonnumeric time values cannot switch lights on
+PASS All 1740 month/slider combinations use the same inclusive time rule
+PASS Default April 4pm has no apartment lights
+PASS Window schedule is independent of daylight/horizon
+PASS Five-window fixture chooses exactly one glazing
+COMPLETE 39 checks [{"block":1,"total":1350,"illuminated":270},{"block":2,"total":298,"illuminated":60},{"block":3,"total":302,"illuminated":60},{"block":4,"total":1370,"illuminated":274},{"block":5,"total":178,"illuminated":36},{"block":6,"total":182,"illuminated":36},{"block":7,"total":1370,"illuminated":274},{"block":101,"total":1508,"illuminated":302},{"block":102,"total":740,"illuminated":148},{"block":103,"total":984,"illuminated":197},{"block":201,"total":1352,"illuminated":270},{"block":202,"total":1344,"illuminated":269}]

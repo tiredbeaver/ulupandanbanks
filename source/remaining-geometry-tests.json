@@ -1,0 +1,249 @@
+{
+  "checks": [
+    {
+      "test": "Catalogue contains exactly 1,330 unique residential flats",
+      "pass": true
+    },
+    {
+      "test": "Requested seven blocks appear in exact order",
+      "pass": true
+    },
+    {
+      "test": "57A total reconciles to source schedule",
+      "pass": true
+    },
+    {
+      "test": "57A stack columns are sorted ascending",
+      "pass": true
+    },
+    {
+      "test": "57B total reconciles to source schedule",
+      "pass": true
+    },
+    {
+      "test": "57B stack columns are sorted ascending",
+      "pass": true
+    },
+    {
+      "test": "57C total reconciles to source schedule",
+      "pass": true
+    },
+    {
+      "test": "57C stack columns are sorted ascending",
+      "pass": true
+    },
+    {
+      "test": "57D total reconciles to source schedule",
+      "pass": true
+    },
+    {
+      "test": "57D stack columns are sorted ascending",
+      "pass": true
+    },
+    {
+      "test": "58A total reconciles to source schedule",
+      "pass": true
+    },
+    {
+      "test": "58A stack columns are sorted ascending",
+      "pass": true
+    },
+    {
+      "test": "58B total reconciles to source schedule",
+      "pass": true
+    },
+    {
+      "test": "58B stack columns are sorted ascending",
+      "pass": true
+    },
+    {
+      "test": "58C total reconciles to source schedule",
+      "pass": true
+    },
+    {
+      "test": "58C stack columns are sorted ascending",
+      "pass": true
+    },
+    {
+      "test": "57A excludes sky terraces at 17 and 34",
+      "pass": true
+    },
+    {
+      "test": "57D excludes sky terraces at 17 and 34",
+      "pass": true
+    },
+    {
+      "test": "58C excludes sky terraces at 17 and 34",
+      "pass": true
+    },
+    {
+      "test": "Upper floors above the lower wings are not selectable",
+      "pass": true
+    },
+    {
+      "test": "Delayed-start stacks begin at level 8, not level 2",
+      "pass": true
+    },
+    {
+      "test": "Every Banks glazing instance has an explicit block/floor/stack owner",
+      "pass": true
+    },
+    {
+      "test": "All 5,050 Banks glazing groups are mapped",
+      "pass": true
+    },
+    {
+      "test": "Each flat illuminates all and only its three or four scheduled windows",
+      "pass": true
+    },
+    {
+      "test": "Half-height windows are also mapped",
+      "pass": true
+    },
+    {
+      "test": "Default empty records are unavailable",
+      "pass": true
+    },
+    {
+      "test": "Record parsing true",
+      "pass": true
+    },
+    {
+      "test": "Record parsing false",
+      "pass": true
+    },
+    {
+      "test": "Record parsing \"Available\"",
+      "pass": true
+    },
+    {
+      "test": "Record parsing \"Unavailable\"",
+      "pass": true
+    },
+    {
+      "test": "Record parsing {\"available\":true}",
+      "pass": true
+    },
+    {
+      "test": "Record parsing {\"available\":false}",
+      "pass": true
+    },
+    {
+      "test": "Record parsing {\"status\":\"Available\"}",
+      "pass": true
+    },
+    {
+      "test": "Record parsing {\"status\":\"Unavailable\"}",
+      "pass": true
+    },
+    {
+      "test": "Record parsing null",
+      "pass": true
+    },
+    {
+      "test": "Record parsing {}",
+      "pass": true
+    },
+    {
+      "test": "Record parsing 1",
+      "pass": true
+    },
+    {
+      "test": "Record parsing \"unknown\"",
+      "pass": true
+    },
+    {
+      "test": "Root SSE put loads a snapshot",
+      "pass": true
+    },
+    {
+      "test": "Nested SSE patch honours false",
+      "pass": true
+    },
+    {
+      "test": "Multipath SSE patch applies all affected cells",
+      "pass": true
+    },
+    {
+      "test": "Deleted record becomes unavailable",
+      "pass": true
+    },
+    {
+      "test": "Unsafe SSE paths cannot mutate object prototypes",
+      "pass": true
+    },
+    {
+      "test": "Sidebar order is Sun, Remaining units, Explore a block, Representation",
+      "pass": true
+    },
+    {
+      "test": "Only four Viewpoint presets remain",
+      "pass": true
+    },
+    {
+      "test": "April 18:30 uses the existing solar calculation",
+      "pass": true
+    },
+    {
+      "test": "box scene geometry byte-for-byte preserved",
+      "pass": true
+    },
+    {
+      "test": "cylinder scene geometry byte-for-byte preserved",
+      "pass": true
+    },
+    {
+      "test": "sphere scene geometry byte-for-byte preserved",
+      "pass": true
+    },
+    {
+      "test": "All static triangles preserved",
+      "pass": true
+    },
+    {
+      "test": "All scene labels preserved",
+      "pass": true
+    },
+    {
+      "test": "All selectable bounds preserved",
+      "pass": true
+    },
+    {
+      "test": "Unit hover ownership unchanged",
+      "pass": true
+    },
+    {
+      "test": "Original Sun 20% lighting selection unchanged",
+      "pass": true
+    },
+    {
+      "test": "Initial load performs no write or seed operation",
+      "pass": true
+    },
+    {
+      "test": "Null/empty snapshot permits editing after successful read",
+      "pass": true
+    },
+    {
+      "test": "Single-cell PATCH persists available",
+      "pass": true
+    },
+    {
+      "test": "Second click persists explicit unavailable",
+      "pass": true
+    },
+    {
+      "test": "Invalid/terrace units cannot be written",
+      "pass": true
+    },
+    {
+      "test": "Rejected write reverts optimistic illumination and disables further editing",
+      "pass": true
+    },
+    {
+      "test": "Disposing store closes listeners and timers",
+      "pass": true
+    }
+  ],
+  "allPassed": true
+}

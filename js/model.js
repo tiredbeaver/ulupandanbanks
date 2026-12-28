@@ -148,17 +148,18 @@
     scene.orientedBox([q[0]+u[0]*x+n[0]*off,y,q[1]+u[1]*x+n[1]*off],ww,hh,dd,u,n,col,cat,b,mat);
     scene.unitByInstance=scene.unitByInstance||{box:[]};
     scene.unitByInstance.box[index]=o.unit;
+    return index;
    };
    for(let f=pair.firstResidential;f<=pair.storeys;f++){
     if(!valid(f))continue;let y=F(f),bottom=y+sill;
-    B(0,bottom+h/2,w,h,.06,(f+index)%7===0?C.glass2:C.glass,2,1,.042);
+    const glazingInstance=B(0,bottom+h/2,w,h,.06,(f+index)%7===0?C.glass2:C.glass,2,1,.042);
     // A window bank is one opening; the fine internal members are mullions, not extra windows.
     for(let side of [-1,1])B(side*w/2,bottom+h/2,.065,h+.12,.115,C.charcoal,3,0,.095);
     for(let level of [bottom,bottom+h])B(0,level,w+.10,.065,.115,C.charcoal,3,0,.095);
     let panes=w>2.4?3:2;for(let k=1;k<panes;k++)B(-w/2+k*w/panes,bottom+h/2,.032,h,.07,'#8b9489',3,0,.085);
     if(!front)B(0,bottom-.04,w+.20,.10,.20,C.trim,3,0,.13);
     if(front&&pair.facade==='vertical')B(0,y+2.84,w+.30,.105,.16,C.trim,3,0,.16);
-    scene.windowAudit.push({id:o.id,block:pair.block,pair:pair.units.join('/'),unit:o.unit,level:f,kind:o.kind,face:o.face,normal:n,outwardDot:dot(n,out),position:[q[0],bottom+h/2,q[1]],width:w,height:h,sourceStatus:o.sourceStatus});
+    scene.windowAudit.push({instanceIndex:glazingInstance,id:o.id,block:pair.block,pair:pair.units.join('/'),unit:o.unit,level:f,kind:o.kind,face:o.face,normal:n,outwardDot:dot(n,out),position:[q[0],bottom+h/2,q[1]],width:w,height:h,sourceStatus:o.sourceStatus});
    }
    // Align elevation trim to actual openings rather than an independent fake-window grid.
    if(front&&pair.facade==='vertical'){

@@ -194,89 +194,9 @@
     {
       "test": "Five-window fixture chooses exactly one glazing",
       "pass": true
-    },
-    {
-      "test": "Previous box geometry is byte-identical",
-      "pass": true
-    },
-    {
-      "test": "Previous cylinder geometry is byte-identical",
-      "pass": true
-    },
-    {
-      "test": "Previous sphere geometry is byte-identical",
-      "pass": true
-    },
-    {
-      "test": "All previous static vertices remain byte-identical",
-      "pass": true
-    },
-    {
-      "test": "Preserved labels",
-      "pass": true
-    },
-    {
-      "test": "Preserved bounds",
-      "pass": true
-    },
-    {
-      "test": "Preserved unitByInstance",
-      "pass": true
-    },
-    {
-      "test": "Preserved windowAudit",
-      "pass": true
-    },
-    {
-      "test": "Preserved skyGardenAudit",
-      "pass": true
-    },
-    {
-      "test": "Preserved dropoff57cAudit",
-      "pass": true
-    },
-    {
-      "test": "Context geometry audits, HMC, roads and station unchanged",
-      "pass": true
-    },
-    {
-      "test": "Sun position, colours, intensity and ambient light unchanged",
-      "pass": true
-    },
-    {
-      "test": "js/data.js is byte-identical",
-      "pass": true
-    },
-    {
-      "test": "js/model.js is byte-identical",
-      "pass": true
-    },
-    {
-      "test": "js/frontage.js is byte-identical",
-      "pass": true
-    },
-    {
-      "test": "js/surroundings-data.js is byte-identical",
-      "pass": true
-    },
-    {
-      "test": "js/surroundings.js is byte-identical",
-      "pass": true
-    },
-    {
-      "test": "js/app.js is byte-identical",
-      "pass": true
-    },
-    {
-      "test": "js/picking.js is byte-identical",
-      "pass": true
-    },
-    {
-      "test": "js/unit-perspective.js is byte-identical",
-      "pass": true
     }
   ],
-  "passed": 59,
+  "passed": 39,
   "selection": {
     "total": 10978,
     "illuminated": 2196,

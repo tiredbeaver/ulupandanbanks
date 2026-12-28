@@ -1,0 +1,30 @@
+{
+  "edition": "Remaining units",
+  "baseline": "Ulu_Pandan_Banks_Window_Lighting.zip",
+  "newGeometryCatalogueStateChecks": 61,
+  "actualWebGLNativeRESTSSEBrowserChecks": 62,
+  "existingRegressionChecks": 171,
+  "modelGeometry": "Unchanged; explicit glazing ownership metadata and uploaded emissive flags added.",
+  "database": {
+    "type": "Firebase Realtime Database",
+    "url": "https://upb-v1-default-rtdb.firebaseio.com",
+    "path": "availability/{block}/{floor}/{stack}",
+    "productionReachability": "Could not resolve or fetch supplied production hostname in the execution environment.",
+    "productionPermissionsVerified": false,
+    "productionRecordsMutated": false,
+    "functionalTestBackend": "Local isolated REST/SSE test server; native fetch/PATCH/EventSource, not the production endpoint."
+  },
+  "browserMethod": "Real Chromium WebGL2 / SwiftShader under Xvfb; real native fetch, PATCH and EventSource against local REST/SSE test double. Production endpoint not mutated. Test DPR 0.45 and shadow map 512; external fonts blocked.",
+  "preview": "Local test availability explicitly marked in desktop preview images; not actual remaining inventory.",
+  "packageChecks": {
+    "uniqueHtmlIDs": 138,
+    "localScriptsPresent": 15,
+    "viewpointPresets": 4,
+    "fontFilesBundled": 0
+  },
+  "limitations": [
+    "Live production Firebase permissions unverified.",
+    "No physical-device or other-engine certification.",
+    "Font requests blocked in deterministic browser tests."
+  ]
+}

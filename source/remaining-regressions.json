@@ -1,0 +1,44 @@
+[
+  {
+    "suite": "test-sky-gardens",
+    "pass": true,
+    "checks": 24,
+    "log": "remaining-regression-test-sky-gardens.log"
+  },
+  {
+    "suite": "test-solar",
+    "pass": true,
+    "checks": 30,
+    "log": "remaining-regression-test-solar.log"
+  },
+  {
+    "suite": "test-surroundings",
+    "pass": true,
+    "checks": 25,
+    "log": "remaining-regression-test-surroundings.log"
+  },
+  {
+    "suite": "test-unit-picker",
+    "pass": true,
+    "checks": 10,
+    "log": "remaining-regression-test-unit-picker.log"
+  },
+  {
+    "suite": "test-unit-tooltip",
+    "pass": true,
+    "checks": 22,
+    "log": "remaining-regression-test-unit-tooltip.log"
+  },
+  {
+    "suite": "test-window-layout",
+    "pass": true,
+    "checks": 21,
+    "log": "remaining-regression-test-window-layout.log"
+  },
+  {
+    "suite": "test-window-lighting",
+    "pass": true,
+    "checks": 39,
+    "log": "remaining-regression-test-window-lighting.log"
+  }
+]

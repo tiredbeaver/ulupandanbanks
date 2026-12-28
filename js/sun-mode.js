@@ -19,6 +19,7 @@
    $('sunModeButton').disabled=false;this.readout();this.updatePanel();
   }
   enter(){
+   this.beforeEnter?.();
    if(this.active){this.setMinimised(false);return;}
    this.active=true;this.minimised=false;
    $('sidebar').classList.remove('open');

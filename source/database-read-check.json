@@ -1,0 +1,7 @@
+{
+  "endpoint": "https://upb-v1-default-rtdb.firebaseio.com/availability.json",
+  "productionRead": "not verified: hostname could not resolve from container; web fetch also failed",
+  "productionWrites": "not attempted; no production records changed",
+  "testMethod": "Native browser REST PATCH and SSE against an isolated local test double",
+  "note": "Configuration points at the supplied endpoint. Access from the deployed browser depends on the database rules/authentication."
+}

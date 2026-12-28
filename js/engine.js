@@ -165,20 +165,25 @@ window.UPB = window.UPB || {};
    this.upload(scene);this.setupTextures();gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);this.resize();
   }
   upload(scene){
-   const gl=this.gl;this.windowLighting=windowLightingSelection(scene);
+   const gl=this.gl;this.windowLighting=windowLightingSelection(scene);this.availabilityLighting=null;
+   const owners=new Map((scene.windowAudit||[]).filter(w=>Number.isInteger(w.instanceIndex)).map(w=>[w.instanceIndex,`${w.block}/${w.level}/${w.unit}`]));
    for(const [name,all] of Object.entries(scene.instances)){
-    if(!all.length)continue;const groups=new Map();
+    if(!all.length)continue;const groups=new Map(),references=new Map();
     for(let i=0;i<all.length;i+=19){const key=all[i+17];if(!groups.has(key))groups.set(key,[]);const row=all.slice(i,i+19);
-     if(Math.round(row[15])===1&&Math.round(row[16])===2&&row[17]>0)row[18]=this.windowLighting.masks[name][i/19];
+     if(Math.round(row[15])===1&&Math.round(row[16])===2&&row[17]>0){
+      row[18]=this.windowLighting.masks[name][i/19];
+      if(!references.has(key))references.set(key,[]);
+      references.get(key).push({offset:groups.get(key).length+18,defaultLit:row[18],unitKey:name==='box'?(owners.get(i/19)||null):null});
+     }
      groups.get(key).push(...row);
     }
     for(const [block,arr] of groups){
      const vao=gl.createVertexArray();gl.bindVertexArray(vao);
      const verts=primitive(name),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
      for(const [i,n,off] of [[0,3,0],[1,3,3],[2,2,6]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,32,off*4);}
-     const inst=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,inst);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
+     const inst=gl.createBuffer(),instanceData=new Float32Array(arr);gl.bindBuffer(gl.ARRAY_BUFFER,inst);gl.bufferData(gl.ARRAY_BUFFER,instanceData,gl.DYNAMIC_DRAW);
      for(const [i,n,off] of [[3,3,0],[4,3,3],[5,3,6],[6,3,9],[7,3,12],[8,4,15]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,76,off*4);gl.vertexAttribDivisor(i,1);}
-     this.meshes.push({vao,vertices:verts.length/8,count:arr.length/19,instanced:true,block});
+     this.meshes.push({vao,vertices:verts.length/8,count:arr.length/19,instanced:true,block,instanceBuffer:inst,instanceData,glazingRefs:references.get(block)||[]});
     }
    }
    const groups=new Map(),transparent=[];
@@ -263,6 +268,24 @@ window.UPB = window.UPB || {};
    }
    const all=make();for(const b of [banks,context])if(b.min.every(Number.isFinite)){put(all,b.min);put(all,b.max);}if(!banks.min.every(Number.isFinite)){banks.min=[-200,-8,-200];banks.max=[200,145,200];}if(!all.min.every(Number.isFinite)){all.min=[...banks.min];all.max=[...banks.max];}
    return {banks,all};
+  }
+  setAvailabilityWindows(keys){
+   // null restores the original deterministic 20% selection. An empty Set means
+   // availability mode with every flat unlit, including all uneditable context.
+   const active=keys!==null,selected=active?new Set(keys):null,gl=this.gl;let lit=0,mapped=0,changed=0;
+   for(const mesh of this.meshes){
+    if(!mesh.instanced||!mesh.glazingRefs?.length)continue;let dirty=false;
+    for(const ref of mesh.glazingRefs){
+     if(ref.unitKey)mapped++;
+     const value=active?(ref.unitKey&&selected.has(ref.unitKey)?1:0):ref.defaultLit;
+     if(value)lit++;
+     if(mesh.instanceData[ref.offset]!==value){mesh.instanceData[ref.offset]=value;dirty=true;changed++;}
+    }
+    if(dirty){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.instanceBuffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,mesh.instanceData);}
+   }
+   gl.bindBuffer(gl.ARRAY_BUFFER,null);
+   this.availabilityLighting=active?{availableKeys:[...selected],mappedGlazing:mapped,illuminatedGlazing:lit,changedFlags:changed}:null;
+   this.request();return this.availabilityLighting;
   }
   setSolarLight(light){
    // Kept outside renderer.state: unit-view state restoration must not revert

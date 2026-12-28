@@ -1,0 +1,62 @@
+PASS Catalogue contains exactly 1,330 unique residential flats
+PASS Requested seven blocks appear in exact order
+PASS 57A total reconciles to source schedule
+PASS 57A stack columns are sorted ascending
+PASS 57B total reconciles to source schedule
+PASS 57B stack columns are sorted ascending
+PASS 57C total reconciles to source schedule
+PASS 57C stack columns are sorted ascending
+PASS 57D total reconciles to source schedule
+PASS 57D stack columns are sorted ascending
+PASS 58A total reconciles to source schedule
+PASS 58A stack columns are sorted ascending
+PASS 58B total reconciles to source schedule
+PASS 58B stack columns are sorted ascending
+PASS 58C total reconciles to source schedule
+PASS 58C stack columns are sorted ascending
+PASS 57A excludes sky terraces at 17 and 34
+PASS 57D excludes sky terraces at 17 and 34
+PASS 58C excludes sky terraces at 17 and 34
+PASS Upper floors above the lower wings are not selectable
+PASS Delayed-start stacks begin at level 8, not level 2
+PASS Every Banks glazing instance has an explicit block/floor/stack owner
+PASS All 5,050 Banks glazing groups are mapped
+PASS Each flat illuminates all and only its three or four scheduled windows
+PASS Half-height windows are also mapped
+PASS Default empty records are unavailable
+PASS Record parsing true
+PASS Record parsing false
+PASS Record parsing "Available"
+PASS Record parsing "Unavailable"
+PASS Record parsing {"available":true}
+PASS Record parsing {"available":false}
+PASS Record parsing {"status":"Available"}
+PASS Record parsing {"status":"Unavailable"}
+PASS Record parsing null
+PASS Record parsing {}
+PASS Record parsing 1
+PASS Record parsing "unknown"
+PASS Root SSE put loads a snapshot
+PASS Nested SSE patch honours false
+PASS Multipath SSE patch applies all affected cells
+PASS Deleted record becomes unavailable
+PASS Unsafe SSE paths cannot mutate object prototypes
+PASS Sidebar order is Sun, Remaining units, Explore a block, Representation
+PASS Only four Viewpoint presets remain
+PASS April 18:30 uses the existing solar calculation
+PASS box scene geometry byte-for-byte preserved
+PASS cylinder scene geometry byte-for-byte preserved
+PASS sphere scene geometry byte-for-byte preserved
+PASS All static triangles preserved
+PASS All scene labels preserved
+PASS All selectable bounds preserved
+PASS Unit hover ownership unchanged
+PASS Original Sun 20% lighting selection unchanged
+PASS Initial load performs no write or seed operation
+PASS Null/empty snapshot permits editing after successful read
+PASS Single-cell PATCH persists available
+PASS Second click persists explicit unavailable
+PASS Invalid/terrace units cannot be written
+PASS Rejected write reverts optimistic illumination and disables further editing
+PASS Disposing store closes listeners and timers
+COMPLETE 61
