@@ -8,7 +8,7 @@
  class RemainingUnits{
   constructor({renderer,model,unitMode,sunMode,toast,config=window.UPB_AVAILABILITY_CONFIG}){
    this.renderer=renderer;this.model=model;this.unitMode=unitMode;this.sunMode=sunMode;this.toast=toast;
-   this.catalog=A.catalogue(model.data);this.store=new A.AvailabilityStore({catalog:this.catalog,config});
+   this.catalog=A.catalogue(model.data);this.auth=new U.EditorAuth(config?.auth||{});this.store=new A.AvailabilityStore({catalog:this.catalog,config,auth:this.auth});
    this.active=false;this.minimised=false;this.editing=false;this.block='';this.cells=new Map();this.savedSun=null;this.lastPhase='off';this.lastLightingSignature=null;this.lastEditMessage='';
    this.fixedSample=U.Solar.sample(4,1110);
    $('remainingModeButton').onclick=()=>this.active?this.exit():this.enter();
@@ -19,10 +19,15 @@
    $('availabilityRetry').onclick=()=>{this.lastEditMessage='';this.store.retry();};
    $('availabilityGrid').addEventListener('keydown',e=>this.gridKey(e));
    this.unsubscribe=this.store.subscribe(()=>{if(this.active)this.applyWindows();this.updateReadout();});
+   this.bindAuthUI();this.unsubscribeAuth=this.auth.subscribe(()=>{
+    if(!this.auth.authorised)this.editing=false;
+    else this.store.writeDenied=false;
+    this.updatePanel();this.updateReadout();
+   });
    // One light owner at a time. This hook preserves independent sun controls.
    this.sunMode.beforeEnter=()=>{if(this.active)this.exit({focus:false,restoreSun:false});};
    $('remainingModeButton').disabled=false;this.updatePanel();this.updateReadout();
-   this.store.start();window.addEventListener('pagehide',()=>this.store.dispose(),{once:true});
+   this.store.start();window.addEventListener('pagehide',()=>{this.auth.dispose();this.store.dispose();},{once:true});
   }
   enter(){
    if(this.active){this.setMinimised(false);return;}
@@ -36,7 +41,7 @@
    $('editAvailability').focus({preventScroll:true});
   }
   exit({focus=true,restoreSun=true}={}){
-   if(!this.active)return;const previous=this.savedSun;this.savedSun=null;this.active=false;this.minimised=false;
+   if(!this.active)return;this.closeAuthDialog();const previous=this.savedSun;this.savedSun=null;this.active=false;this.minimised=false;
    this.renderer.setAvailabilityWindows(null);this.renderer.setSolarLight(null);this.lastLightingSignature=null;
    this.updatePanel();this.updateReadout();
    if(restoreSun&&previous){this.sunMode.setSelection(previous.month,previous.minutes);this.sunMode.enter();this.sunMode.setMinimised(previous.minimised);}
@@ -54,8 +59,49 @@
    if(this.minimised&&inside)$('remainingHUDToggle').focus({preventScroll:true});
   }
   setEditing(value){
+   if(value&&!this.auth.authorised){this.openAuthDialog();return;}
    this.editing=!!value;this.updatePanel();
    if(this.editing)$('availabilityBlock').focus({preventScroll:true});
+  }
+  bindAuthUI(){
+   $('availabilityLock').onclick=()=>{this.lastEditMessage='';this.auth.signOut();$('editAvailability').focus({preventScroll:true});};
+   $('editorAuthClose').onclick=$('editorAuthCancel').onclick=()=>this.closeAuthDialog();
+   $('availabilityAuthDialog').addEventListener('cancel',e=>{e.preventDefault();this.closeAuthDialog();});
+   $('availabilityAuthDialog').addEventListener('close',()=>{this.auth.cancelSignIn();$('editorAuthPassword').value='';});
+   $('editorAuthShowPassword').onclick=()=>{const field=$('editorAuthPassword'),show=field.type==='password';field.type=show?'text':'password';$('editorAuthShowPassword').textContent=show?'Hide':'Show';$('editorAuthShowPassword').setAttribute('aria-label',show?'Hide password':'Show password');$('editorAuthShowPassword').setAttribute('aria-pressed',String(show));};
+   $('editorAuthForm').onsubmit=e=>{e.preventDefault();this.submitAuth();};
+   for(const type of ['pointerdown','keydown'])$('availabilityEditor').addEventListener(type,e=>{if(e.isTrusted)this.auth.touch();});
+  }
+  openAuthDialog(){
+   if(!this.active)return;
+   const ready=this.auth.configured,preset=this.auth.config.editorEmail;
+   $('editorAuthEmailRow').hidden=!!preset;$('editorAuthEmail').required=!preset;
+   $('editorAuthEmail').value=preset||'';$('editorAuthPassword').value='';$('editorAuthPassword').type='password';
+   $('editorAuthShowPassword').textContent='Show';$('editorAuthShowPassword').setAttribute('aria-label','Show password');$('editorAuthShowPassword').setAttribute('aria-pressed','false');
+   $('editorAuthError').textContent='';$('editorAuthSetup').hidden=ready;this.authFormBusy(false);
+   if(!$('availabilityAuthDialog').open)$('availabilityAuthDialog').showModal();
+   (ready?(preset?$('editorAuthPassword'):$('editorAuthEmail')):$('editorAuthCancel')).focus({preventScroll:true});
+  }
+  closeAuthDialog(){
+   this.auth.cancelSignIn();$('editorAuthPassword').value='';
+   if($('availabilityAuthDialog').open)$('availabilityAuthDialog').close();
+   this.authFormBusy(false);
+  }
+  authFormBusy(busy){
+   const disabled=busy||!this.auth.configured;
+   for(const id of ['editorAuthSubmit','editorAuthEmail','editorAuthPassword','editorAuthShowPassword'])$(id).disabled=disabled;
+   $('editorAuthForm').setAttribute('aria-busy',String(busy));$('editorAuthSubmit').textContent=busy?'Checking…':'Unlock editing';
+  }
+  async submitAuth(){
+   if(this.auth.state==='signing-in')return;
+   this.authFormBusy(true);$('editorAuthError').textContent='';
+   let password=$('editorAuthPassword').value;$('editorAuthPassword').value='';
+   try{
+    await this.auth.signIn($('editorAuthEmail').value,password);
+    if(!$('availabilityAuthDialog').open||!this.active)return;
+    this.closeAuthDialog();this.lastEditMessage='';this.setEditing(true);this.updateReadout();
+   }catch(e){if($('availabilityAuthDialog').open){$('editorAuthError').textContent=e.message;}}
+   finally{password='';this.authFormBusy(false);if($('availabilityAuthDialog').open&&this.auth.configured)$('editorAuthPassword').focus({preventScroll:true});}
   }
   setBlock(value){
    this.block=this.catalog.blocks.has(value)?value:'';$('availabilityBlock').value=this.block;
@@ -96,7 +142,7 @@
    this.lastEditMessage='';
    try{const value=!this.store.getValue(id),u=this.catalog.units.get(id),ok=await this.store.setAvailable(id,value);
     if(ok){this.lastEditMessage=`Saved ${u.block} ${A.label(u.floor,u.stack)} as ${this.store.getValue(id)?'available':'unavailable'}.`;this.updateReadout();}
-   }catch(e){this.lastEditMessage=e.status===401||e.status===403?'Save denied. The cell was not confirmed; check Firebase write permissions.':'Save not confirmed. The cell uses the last database value; reconnect to verify.';this.updateReadout();this.toast(this.lastEditMessage);}
+   }catch(e){this.lastEditMessage=e.code?.startsWith('AUTH_')?'Editing is locked. Sign in again; no availability change was saved.':e.status===401||e.status===403?'Save denied. The cell was not confirmed; check database write permissions.':'Save not confirmed. The cell uses the last database value; reconnect to verify.';this.updateReadout();this.toast(this.lastEditMessage);}
   }
   gridKey(e){
    const cell=e.target.closest('.availability-cell');if(!cell||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
@@ -112,6 +158,8 @@
   }
   updateReadout(){
    const s=this.store,n=s.count(),known=s.loaded,good=['live','polling'].includes(s.status);
+   $('availabilityAuthStatus').textContent=this.auth.authorised?'Editor unlocked · this tab only.':(this.auth.configured?this.auth.message:'Viewing only · editor sign-in needs setup.');
+   $('availabilityLock').hidden=!this.auth.authorised;
    $('remainingCount').textContent=known?String(n):'—';$('remainingTotal').textContent=`of ${this.catalog.total.toLocaleString('en-SG')} available`;
    $('remainingCompactValue').textContent=known?`${n} available · ${good?'Apr · 6:30 pm':'connection interrupted'}`:'Availability not loaded';
    $('remainingConnection').textContent=s.writeDenied?'Connected for reading · saving denied. Check editor authentication / database rules.':s.message;
